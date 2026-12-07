@@ -1,0 +1,173 @@
+import { randomUUID } from "node:crypto";
+import { NextResponse } from "next/server";
+import { sql } from "@/lib/db";
+import { sendQuoteNotification } from "@/lib/email";
+import { checkQuoteRateLimit } from "@/lib/rate-limit";
+import {
+  quoteSchema,
+  sanitizeText,
+  validateAttachments,
+  type AttachmentMeta,
+} from "@/lib/validations/quote";
+
+export const runtime = "nodejs";
+
+function createReference() {
+  const date = new Date();
+  const y = date.getFullYear().toString().slice(-2);
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  const rand = Math.floor(Math.random() * 9000 + 1000);
+  return `GK-${y}${m}${d}-${rand}`;
+}
+
+function clientIp(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
+  return request.headers.get("x-real-ip") || "unknown";
+}
+
+export async function POST(request: Request) {
+  try {
+    const rate = await checkQuoteRateLimit(clientIp(request));
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Έχετε υποβάλει πολλά αιτήματα. Δοκιμάστε ξανά σε λίγα λεπτά.",
+        },
+        { status: 429 },
+      );
+    }
+
+    const formData = await request.formData();
+    const honeypot = String(formData.get("website") ?? "");
+    if (honeypot) {
+      return NextResponse.json({
+        ok: true,
+        reference: createReference(),
+      });
+    }
+
+    const raw = {
+      customerName: String(formData.get("customerName") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      projectLocation: String(formData.get("projectLocation") ?? ""),
+      serviceCategory: String(formData.get("serviceCategory") ?? ""),
+      description: String(formData.get("description") ?? ""),
+      budget: String(formData.get("budget") ?? ""),
+      privacyConsent: formData.get("privacyConsent") === "true" ? true : false,
+      website: honeypot,
+    };
+
+    const parsed = quoteSchema.safeParse(raw);
+    if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0] ?? "form");
+        if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+      }
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Ελέγξτε τα πεδία της φόρμας.",
+          fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
+
+    const files = formData
+      .getAll("attachments")
+      .filter((f): f is File => f instanceof File && f.size > 0);
+
+    const attachmentResult = validateAttachments(files);
+    if (!attachmentResult.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: attachmentResult.error,
+          fieldErrors: { attachments: attachmentResult.error },
+        },
+        { status: 400 },
+      );
+    }
+
+    const attachments: AttachmentMeta[] = attachmentResult.attachments;
+    const id = randomUUID();
+    const reference = createReference();
+    const createdAt = new Date().toISOString();
+    const data = parsed.data;
+
+    await sql(
+      `INSERT INTO quotation_requests (
+        id, reference, customer_name, email, phone, service_category,
+        project_location, description, budget, attachments, privacy_consent,
+        status, email_status, created_at, updated_at
+      ) VALUES (
+        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,'NEW','PENDING',$12,$12
+      )`,
+      [
+        id,
+        reference,
+        sanitizeText(data.customerName),
+        sanitizeText(data.email.toLowerCase()),
+        sanitizeText(data.phone),
+        data.serviceCategory,
+        sanitizeText(data.projectLocation),
+        sanitizeText(data.description),
+        data.budget ? sanitizeText(data.budget) : null,
+        JSON.stringify(attachments),
+        true,
+        createdAt,
+      ],
+    );
+
+    const emailResult = await sendQuoteNotification({
+      reference,
+      customerName: data.customerName,
+      email: data.email,
+      phone: data.phone,
+      serviceCategory: data.serviceCategory,
+      projectLocation: data.projectLocation,
+      description: data.description,
+      budget: data.budget || null,
+      attachments,
+      createdAt,
+    });
+
+    if (emailResult.status === "SENT") {
+      await sql(
+        `UPDATE quotation_requests SET email_status = 'SENT', updated_at = now() WHERE id = $1`,
+        [id],
+      );
+    } else if (emailResult.status === "NOT_CONFIGURED") {
+      await sql(
+        `UPDATE quotation_requests SET email_status = 'NOT_CONFIGURED', updated_at = now() WHERE id = $1`,
+        [id],
+      );
+    } else {
+      await sql(
+        `UPDATE quotation_requests SET email_status = 'FAILED', email_error = $2, updated_at = now() WHERE id = $1`,
+        [id, emailResult.error.slice(0, 500)],
+      );
+    }
+
+    return NextResponse.json({
+      ok: true,
+      reference,
+      emailStatus: emailResult.status,
+    });
+  } catch (error) {
+    console.error("quote_submit_error", error instanceof Error ? error.message : "unknown");
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Δεν ήταν δυνατή η καταχώρηση. Δοκιμάστε ξανά αργότερα.",
+      },
+      { status: 500 },
+    );
+  }
+}

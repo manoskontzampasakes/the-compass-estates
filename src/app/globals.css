@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --charcoal: #171b21;
+  --ink: #171b21;
+  --graphite: #222831;
+  --brand: #c92332;
+  --brand-dark: #a01c28;
+  --surface: #f3f4f5;
+  --white: #ffffff;
+  --muted: #77808c;
+  --background: #ffffff;
+  --foreground: #171b21;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(201, 35, 50, 0.18);
+  color: #171b21;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-pad {
+    @apply py-12 sm:py-20 lg:py-28;
+  }
+
+  .container-site {
+    @apply mx-auto max-w-site px-4 sm:px-6 lg:px-8;
+  }
+
+  .hairline {
+    @apply h-px w-12 bg-brand;
+  }
+
+  .mask-reveal {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .mask-reveal-in {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Cinematic overlays */
+.video-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 27, 33, 0.55) 0%,
+    rgba(23, 27, 33, 0.25) 40%,
+    rgba(23, 27, 33, 0.72) 100%
+  );
+}
+
+.editorial-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(23, 27, 33, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(23, 27, 33, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
