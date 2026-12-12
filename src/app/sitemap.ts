@@ -1,23 +1,21 @@
 import type { MetadataRoute } from "next";
 import { company } from "@/data/company";
 import { projects } from "@/data/projects";
-
-const staticRoutes = [
-  "/",
-  "/ypiresies",
-  "/ypiresies/thermomonoseis",
-  "/ypiresies/gypsosanides",
-  "/ypiresies/dapeda-ependiseis",
-  "/ypiresies/chromatismoi",
-  "/ypiresies/skyrodema-ikriomata",
-  "/ypiresies/ydravlikes-egkatastaseis",
-  "/erga",
-  "/etaireia",
-  "/epikoinonia",
-];
+import { services } from "@/data/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const staticRoutes = [
+    "/",
+    "/etaireia",
+    "/ypiresies",
+    ...services.map((service) => service.href),
+    "/erga",
+    "/diadikasia",
+    "/epikoinonia",
+    "/politiki-aporritou",
+  ];
+
   const pages: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
     url: `${company.siteUrl}${path}`,
     lastModified: now,

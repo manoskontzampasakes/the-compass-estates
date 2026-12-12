@@ -1,56 +1,86 @@
+import Image from "next/image";
 import Link from "next/link";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ServiceCard } from "@/components/sections/ServiceCard";
-import { CTASection } from "@/components/sections/CTASection";
-import { Reveal } from "@/components/shared/Reveal";
-import { homeServices } from "@/data/services";
+import { ArrowUpRight } from "lucide-react";
+import { PageHero } from "@/components/shared/PageHero";
+import { DiscussBand } from "@/components/shared/DiscussBand";
+import { images } from "@/data/images";
+import { services } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Υπηρεσίες",
   description:
-    "Ανακαινίσεις και συναφείς εργασίες: εσωτερικές διαμορφώσεις, όψεις, χρωματισμοί, επενδύσεις και εγκαταστάσεις.",
+    "Κατασκευή κατοικιών και κτιρίων, ανακαινίσεις και αναβαθμίσεις ακινήτων. Ανακαλύψτε τις υπηρεσίες του THE COMPASS ESTATES.",
   path: "/ypiresies",
+  image: images.servicesHero,
 });
 
 export default function ServicesPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Υπηρεσίες"
-        title="Οι Υπηρεσίες μας"
-        description="Κυρίως ανακαινίσεις, και οι εργασίες που συνήθως χρειάζονται για να ολοκληρωθεί κάθε παρέμβαση."
-        image="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2000&q=80"
-        imageAlt="Εργασίες ανακαίνισης, ενδεικτική εικόνα"
-        breadcrumbs={[
+      <PageHero
+        eyebrow="Οι υπηρεσίες μας"
+        title="Δημιουργία, κατασκευή και αναβάθμιση χώρων με προοπτική."
+        lede="Κάθε ακίνητο έχει διαφορετικές ανάγκες και κάθε έργο απαιτεί τη δική του προσέγγιση. Οι υπηρεσίες του THE COMPASS ESTATES καλύπτουν διαφορετικά στάδια δημιουργίας και εξέλιξης ενός ακινήτου, από την κατασκευή νέων χώρων έως την αναβάθμιση υφιστάμενων."
+        image={images.servicesHero}
+        imageAlt="Σύγχρονη κατοικία με καθαρή πρόσοψη"
+        crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες" },
         ]}
       />
 
-      <section className="bg-white section-pad">
-        <div className="container-site">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {homeServices.map((service, i) => (
-              <Reveal key={service.slug} delay={i * 50} direction="up">
-                <ServiceCard service={service} className="min-h-[280px]" />
-              </Reveal>
-            ))}
-          </div>
-          <p className="mt-10 text-center text-sm text-muted">
-            Δεν βρίσκετε αυτό που χρειάζεστε;{" "}
-            <Link
-              href="/epikoinonia"
-              className="font-semibold text-brand hover:underline"
-            >
-              Επικοινωνήστε μαζί μας
-            </Link>
-          </p>
+      <section className="bg-paper section-pad">
+        <div className="container-site space-y-20 lg:space-y-28">
+          {services.map((service, index) => {
+            const reversed = index % 2 === 1;
+            return (
+              <article
+                key={service.slug}
+                className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+              >
+                <Link
+                  href={service.href}
+                  aria-label={`Προβολή λεπτομερειών υπηρεσίας: ${service.title}`}
+                  className={`group relative block aspect-[4/5] overflow-hidden bg-charcoal sm:aspect-[16/11] lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
+                >
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.03]"
+                    style={{ objectPosition: service.focal }}
+                  />
+                </Link>
+                <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
+                  <p className="font-serif text-3xl text-bronze">{service.index}</p>
+                  <h2 className="display mt-4 text-4xl sm:text-5xl">
+                    <Link href={service.href} className="hover:text-bronze">
+                      {service.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-5 text-base leading-relaxed text-muted">
+                    {service.description}
+                  </p>
+                  <Link
+                    href={service.href}
+                    className="mt-6 inline-flex items-center gap-2 text-sm tracking-wide"
+                  >
+                    Δείτε την υπηρεσία
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.25} />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
+        <p className="container-site mt-16 max-w-2xl text-base leading-relaxed text-muted">
+          Η κατάλληλη λύση ξεκινά πάντα από την κατανόηση του έργου.
+        </p>
       </section>
 
-      <CTASection />
+      <DiscussBand />
     </>
   );
 }

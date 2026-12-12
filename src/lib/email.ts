@@ -64,7 +64,7 @@ function buildBusinessEmailHtml(payload: QuoteEmailPayload) {
       <table role="presentation" width="100%" style="max-width:640px;background:#ffffff;border:1px solid #e8e8e4;border-radius:12px;overflow:hidden;">
         <tr>
           <td style="background:#171A1F;padding:28px 32px;">
-            <div style="color:#C99B50;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;">The Compass Estates</div>
+            <div style="color:#A58B68;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;">The Compass Estates</div>
             <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">Νέο αίτημα προσφοράς</h1>
           </td>
         </tr>
@@ -110,16 +110,16 @@ function buildCustomerConfirmationHtml(payload: QuoteEmailPayload) {
       <table role="presentation" width="100%" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e8e8e4;">
         <tr>
           <td style="background:#171A1F;padding:28px 32px;">
-            <div style="color:#C99B50;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;">The Compass Estates</div>
+            <div style="color:#A58B68;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;">The Compass Estates</div>
             <h1 style="margin:12px 0 0;color:#ffffff;font-size:22px;">Λάβαμε το αίτημά σας</h1>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 32px;line-height:1.7;font-size:15px;color:#252A30;">
             <p style="margin-top:0;">Αγαπητέ/ή ${escapeHtml(payload.customerName)},</p>
-            <p>Ευχαριστούμε για το ενδιαφέρον σας. Το αίτημα προσφοράς καταχωρήθηκε με αριθμό αναφοράς <strong style="color:#C99B50;">${escapeHtml(payload.reference)}</strong>.</p>
+            <p>Ευχαριστούμε για το ενδιαφέρον σας. Το αίτημα προσφοράς καταχωρήθηκε με αριθμό αναφοράς <strong style="color:#A58B68;">${escapeHtml(payload.reference)}</strong>.</p>
             <p>Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό.</p>
-            <p style="margin-bottom:0;">Με εκτίμηση,<br/>${escapeHtml(company.name)}<br/>${escapeHtml(company.phone)}</p>
+            <p style="margin-bottom:0;">Με εκτίμηση,<br/>${escapeHtml(company.name)}<br/>${company.phone ? escapeHtml(company.phone) : ""}</p>
           </td>
         </tr>
       </table>

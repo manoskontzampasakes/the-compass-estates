@@ -1,16 +1,13 @@
+import nextConfig from "eslint-config-next";
+import nextTypescript from "eslint-config-next/typescript";
+
 /** @type {import("eslint").Linter.Config[]} */
 const eslintConfig = [
   {
     ignores: [".next/**", "node_modules/**", "scripts/**"],
   },
-  {
-    files: ["**/*.{js,jsx,ts,tsx}"],
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
-    },
-    rules: {},
-  },
+  ...nextConfig,
+  ...nextTypescript,
 ];
 
 export default eslintConfig;

@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import { serviceSelectOptions } from "@/data/services";
+import {
+  budgetOptions,
+  projectStageOptions,
+  projectTypeOptions,
+} from "@/data/contactOptions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,10 +18,18 @@ type FormState = "idle" | "loading" | "success" | "error";
 
 export function QuoteRequestForm({
   defaultService,
+  defaultLocation,
+  defaultDescription,
+  defaultStage,
+  defaultBudget,
   className,
   compact = false,
 }: {
   defaultService?: string;
+  defaultLocation?: string;
+  defaultDescription?: string;
+  defaultStage?: string;
+  defaultBudget?: string;
   className?: string;
   compact?: boolean;
 }) {
@@ -48,7 +61,10 @@ export function QuoteRequestForm({
 
       if (!res.ok || !data.ok) {
         setState("error");
-        setError(data.error ?? "Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.");
+        setError(
+          data.error ??
+            "Παρουσιάστηκε ένα πρόβλημα κατά την αποστολή του αιτήματός σας. Ελέγξτε τα στοιχεία σας και δοκιμάστε ξανά.",
+        );
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         return;
       }
@@ -58,7 +74,9 @@ export function QuoteRequestForm({
       form.reset();
     } catch {
       setState("error");
-      setError("Αδυναμία σύνδεσης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.");
+      setError(
+        "Παρουσιάστηκε ένα πρόβλημα κατά την αποστολή του αιτήματός σας. Ελέγξτε τα στοιχεία σας και δοκιμάστε ξανά.",
+      );
     }
   }
 
@@ -66,22 +84,25 @@ export function QuoteRequestForm({
     return (
       <div
         className={cn(
-          "rounded-btn border border-brand/40 bg-surface p-8 text-center",
+          "border border-bronze/40 bg-ivory p-8 text-center",
           className,
         )}
         role="status"
       >
-        <CheckCircle2 className="mx-auto h-12 w-12 text-brand" />
-        <h3 className="mt-4 text-xl font-bold text-charcoal">
-          Το αίτημά σας καταχωρήθηκε
+        <CheckCircle2 className="mx-auto h-10 w-10 text-bronze" strokeWidth={1.25} />
+        <h3 className="mt-4 font-serif text-3xl text-charcoal">
+          Το αίτημά σας καταχωρήθηκε.
         </h3>
-        <p className="mt-2 text-muted">
-          Αριθμός αναφοράς:{" "}
-          <span className="font-semibold text-charcoal">{reference}</span>
-        </p>
         <p className="mt-3 text-sm text-muted">
-          Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό.
+          Σας ευχαριστούμε για την επικοινωνία. Το μήνυμά σας παραλήφθηκε και θα
+          εξετάσουμε τις πληροφορίες που μας στείλατε.
         </p>
+        {reference ? (
+          <p className="mt-3 text-sm text-muted">
+            Αριθμός αναφοράς:{" "}
+            <span className="font-semibold text-charcoal">{reference}</span>
+          </p>
+        ) : null}
         <Button
           type="button"
           className="mt-6"
@@ -100,7 +121,7 @@ export function QuoteRequestForm({
     <form
       onSubmit={onSubmit}
       className={cn(
-        "relative rounded-card border border-charcoal/10 bg-white p-5 sm:p-8 shadow-soft",
+        "relative border border-charcoal/10 bg-paper p-5 sm:p-8",
         compact && "border-0 p-0 shadow-none",
         className,
       )}
@@ -108,9 +129,12 @@ export function QuoteRequestForm({
     >
       {!compact ? (
         <div className="mb-6">
-          <h3 className="text-xl font-bold text-charcoal">Ζήτηση Προσφοράς</h3>
-          <p className="mt-1 text-sm text-muted">
-            Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας.
+          <h3 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+            Περιγράψτε μας το έργο σας.
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Συμπληρώστε τα παρακάτω στοιχεία και δώστε μας μια πρώτη εικόνα για
+            αυτό που θέλετε να δημιουργήσετε.
           </p>
         </div>
       ) : null}
@@ -126,6 +150,7 @@ export function QuoteRequestForm({
             name="customerName"
             autoComplete="name"
             required
+            placeholder="Το ονοματεπώνυμό σας"
             aria-invalid={!!fieldErrors.customerName}
           />
         </Field>
@@ -136,6 +161,7 @@ export function QuoteRequestForm({
             type="tel"
             autoComplete="tel"
             required
+            placeholder="Το τηλέφωνό σας"
             aria-invalid={!!fieldErrors.phone}
           />
         </Field>
@@ -146,39 +172,43 @@ export function QuoteRequestForm({
             type="email"
             autoComplete="email"
             required
+            placeholder="Το email σας"
             aria-invalid={!!fieldErrors.email}
           />
         </Field>
         <Field
           id="projectLocation"
-          label="Περιοχή *"
+          label="Περιοχή ακινήτου *"
           error={fieldErrors.projectLocation}
         >
           <Input
             id="projectLocation"
             name="projectLocation"
             required
+            key={defaultLocation ?? "location"}
+            defaultValue={defaultLocation ?? ""}
+            placeholder="Πόλη ή περιοχή"
             aria-invalid={!!fieldErrors.projectLocation}
           />
         </Field>
         <Field
           id="serviceCategory"
-          label="Είδος εργασίας *"
+          label="Τύπος έργου *"
           error={fieldErrors.serviceCategory}
-          className="sm:col-span-2"
         >
           <select
             id="serviceCategory"
             name="serviceCategory"
             required
+            key={defaultService ?? "none"}
             defaultValue={defaultService ?? ""}
-            className="flex h-12 w-full rounded-md border border-charcoal/15 bg-white px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="flex h-12 w-full border border-charcoal/15 bg-paper px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
             aria-invalid={!!fieldErrors.serviceCategory}
           >
             <option value="" disabled>
-              Επιλέξτε υπηρεσία
+              Επιλέξτε μια επιλογή
             </option>
-            {serviceSelectOptions.map((opt) => (
+            {projectTypeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -186,8 +216,50 @@ export function QuoteRequestForm({
           </select>
         </Field>
         <Field
+          id="projectStage"
+          label="Σε ποιο στάδιο βρίσκεται το έργο;"
+          error={fieldErrors.projectStage}
+        >
+          <select
+            id="projectStage"
+            name="projectStage"
+            key={defaultStage ?? "stage"}
+            defaultValue={defaultStage ?? ""}
+            className="flex h-12 w-full border border-charcoal/15 bg-paper px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+            aria-invalid={!!fieldErrors.projectStage}
+          >
+            <option value="">Επιλέξτε μια επιλογή</option>
+            {projectStageOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field
+          id="budget"
+          label="Ενδεικτικός προϋπολογισμός (προαιρετικό)"
+          error={fieldErrors.budget}
+          className="sm:col-span-2"
+        >
+          <select
+            id="budget"
+            name="budget"
+            key={defaultBudget ?? "budget"}
+            defaultValue={defaultBudget ?? ""}
+            className="flex h-12 w-full border border-charcoal/15 bg-paper px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+            aria-invalid={!!fieldErrors.budget}
+          >
+            {budgetOptions.map((opt) => (
+              <option key={opt.value || "none"} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field
           id="description"
-          label="Περιγραφή εργασιών *"
+          label="Περιγραφή έργου *"
           error={fieldErrors.description}
           className="sm:col-span-2"
         >
@@ -195,21 +267,17 @@ export function QuoteRequestForm({
             id="description"
             name="description"
             required
-            placeholder="Περιγράψτε συνοπτικά την ανακαίνιση ή τις εργασίες που σας ενδιαφέρουν..."
+            key={defaultDescription ?? "description"}
+            defaultValue={defaultDescription ?? ""}
+            placeholder="Περιγράψτε μας την ιδέα σας, τις ανάγκες σας και ό,τι θεωρείτε σημαντικό να γνωρίζουμε..."
             aria-invalid={!!fieldErrors.description}
           />
         </Field>
         <Field
-          id="budget"
-          label="Εκτιμώμενος προϋπολογισμός (προαιρετικό)"
-          error={fieldErrors.budget}
-        >
-          <Input id="budget" name="budget" placeholder="π.χ. έως 10.000€" />
-        </Field>
-        <Field
           id="attachments"
-          label="Αρχεία / φωτογραφίες (προαιρετικό)"
+          label="Αρχεία (προαιρετικό)"
           error={fieldErrors.attachments}
+          className="sm:col-span-2"
         >
           <Input
             id="attachments"
@@ -220,12 +288,13 @@ export function QuoteRequestForm({
             className="pt-2.5 file:mr-3 file:rounded file:border-0 file:bg-surface file:px-3 file:py-1 file:text-xs file:font-semibold"
           />
           <p className="mt-1 text-xs text-muted">
-            Έως 5 αρχεία · JPG, PNG, WEBP ή PDF · μέγ. 5MB το καθένα
+            Ανεβάστε φωτογραφίες, σχέδια ή σχετικά έγγραφα. Μπορείτε να
+            επισυνάψετε υλικό που βοηθά στην κατανόηση του ακινήτου ή του έργου
+            σας. Έως 5 αρχεία · JPG, PNG, WEBP ή PDF · μέγ. 5MB το καθένα.
           </p>
         </Field>
       </div>
 
-      {/* Honeypot */}
       <div className="absolute -left-[9999px] opacity-0" aria-hidden>
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -237,35 +306,50 @@ export function QuoteRequestForm({
           name="privacyConsent"
           value="true"
           required
-          className="mt-1 h-4 w-4 rounded border-charcoal/30 text-brand focus:ring-brand"
+          className="mt-1 h-4 w-4 border-charcoal/30 accent-bronze"
         />
         <span>
-          Συμφωνώ με την επεξεργασία των προσωπικών μου δεδομένων για την
-          εξυπηρέτηση του αιτήματος προσφοράς. *
+          Έχω διαβάσει και αποδέχομαι την{" "}
+          <Link
+            href="/politiki-aporritou"
+            className="underline decoration-bronze underline-offset-4"
+          >
+            Πολιτική Απορρήτου
+          </Link>{" "}
+          και συμφωνώ με την επεξεργασία των στοιχείων μου για την επικοινωνία
+          σχετικά με το αίτημά μου.
         </span>
       </label>
       {fieldErrors.privacyConsent ? (
-        <p className="mt-1 text-sm text-red-600">{fieldErrors.privacyConsent}</p>
+        <p className="mt-1 text-sm text-[#7A3B34]">{fieldErrors.privacyConsent}</p>
       ) : null}
 
       {state === "error" && error ? (
         <div
-          className="mt-4 flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="mt-4 flex items-start gap-2 border border-[#7A3B34]/30 bg-[#F3E8E4] px-3 py-2 text-sm text-[#7A3B34]"
           role="alert"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{error}</span>
+          <div>
+            <p className="font-medium">Δεν ήταν δυνατή η αποστολή.</p>
+            <p className="mt-1">{error}</p>
+          </div>
         </div>
       ) : null}
 
-      <Button type="submit" size="lg" className="mt-6 w-full sm:w-auto" disabled={state === "loading"}>
+      <Button
+        type="submit"
+        size="lg"
+        className="mt-6 w-full sm:w-auto"
+        disabled={state === "loading"}
+      >
         {state === "loading" ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
             Αποστολή...
           </>
         ) : (
-          "Αποστολή Αιτήματος"
+          "Αποστολή αιτήματος"
         )}
       </Button>
     </form>
@@ -289,7 +373,7 @@ function Field({
     <div className={cn("space-y-2", className)}>
       <Label htmlFor={id}>{label}</Label>
       {children}
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="text-sm text-[#7A3B34]">{error}</p> : null}
     </div>
   );
 }

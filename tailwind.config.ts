@@ -9,54 +9,79 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: "#171B21",
-        ink: "#171B21",
-        graphite: "#222831",
+        charcoal: "#171A1D",
+        ink: "#171A1D",
+        ivory: "#E9E4DA",
+        paper: "#F7F6F2",
+        bronze: {
+          DEFAULT: "#A58B68",
+          deep: "#8C7456",
+        },
+        sage: "#777D70",
+        stone: "#B8B5AE",
+        muted: "#4A4F48",
         brand: {
-          DEFAULT: "#C92332",
-          dark: "#A01C28",
-          soft: "#F8E9EB",
+          DEFAULT: "#A58B68",
+          dark: "#8C7456",
+          soft: "#E9E4DA",
         },
-        /** @deprecated alias: prefer brand */
+        surface: "#F7F6F2",
+        graphite: "#24282d",
+        night: {
+          950: "#0A0F15",
+          900: "#0E141B",
+          850: "#121A23",
+          800: "#16202B",
+          700: "#1F2B38",
+          600: "#2A3847",
+        },
         gold: {
-          DEFAULT: "#C92332",
-          light: "#E0454C",
+          DEFAULT: "#C9A675",
+          light: "#E2C89F",
+          deep: "#A8865A",
         },
-        surface: "#F3F4F5",
-        muted: "#77808C",
+        mist: "#ECE7DE",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        serif: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "1180px",
-        cinematic: "1320px",
-      },
-      boxShadow: {
-        card: "0 12px 40px rgba(23, 27, 33, 0.08)",
-        soft: "0 6px 20px rgba(23, 27, 33, 0.06)",
-        nav: "0 8px 24px rgba(23, 27, 33, 0.18)",
+        site: "1440px",
       },
       borderRadius: {
-        btn: "10px",
-        card: "12px",
+        btn: "0.625rem",
+        card: "1.25rem",
+      },
+      boxShadow: {
+        soft: "0 18px 40px rgba(23, 26, 29, 0.08)",
+        card: "0 18px 40px rgba(23, 26, 29, 0.12)",
+        nav: "0 10px 30px rgba(23, 26, 29, 0.18)",
+      },
+      transitionDuration: {
+        400: "400ms",
       },
       transitionTimingFunction: {
-        premium: "cubic-bezier(0.22, 1, 0.36, 1)",
+        premium: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      letterSpacing: {
+        brand: "0.22em",
       },
       keyframes: {
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(24px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
-        "line-grow": {
-          from: { transform: "scaleX(0)" },
-          to: { transform: "scaleX(1)" },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both",
-        "line-grow": "line-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "accordion-down":
+          "accordion-down 280ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "accordion-up": "accordion-up 220ms cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

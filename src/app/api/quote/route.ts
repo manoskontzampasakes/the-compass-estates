@@ -18,7 +18,7 @@ function createReference() {
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");
   const rand = Math.floor(Math.random() * 9000 + 1000);
-  return `GK-${y}${m}${d}-${rand}`;
+  return `CE-${y}${m}${d}-${rand}`;
 }
 
 function clientIp(request: Request) {
@@ -56,6 +56,7 @@ export async function POST(request: Request) {
       email: String(formData.get("email") ?? ""),
       projectLocation: String(formData.get("projectLocation") ?? ""),
       serviceCategory: String(formData.get("serviceCategory") ?? ""),
+      projectStage: String(formData.get("projectStage") ?? ""),
       description: String(formData.get("description") ?? ""),
       budget: String(formData.get("budget") ?? ""),
       privacyConsent: formData.get("privacyConsent") === "true" ? true : false,
@@ -100,6 +101,9 @@ export async function POST(request: Request) {
     const reference = createReference();
     const createdAt = new Date().toISOString();
     const data = parsed.data;
+    const descriptionWithStage = data.projectStage
+      ? `Στάδιο έργου: ${sanitizeText(data.projectStage)}\n\n${sanitizeText(data.description)}`
+      : sanitizeText(data.description);
 
     await sql(
       `INSERT INTO quotation_requests (
@@ -117,7 +121,7 @@ export async function POST(request: Request) {
         sanitizeText(data.phone),
         data.serviceCategory,
         sanitizeText(data.projectLocation),
-        sanitizeText(data.description),
+        descriptionWithStage,
         data.budget ? sanitizeText(data.budget) : null,
         JSON.stringify(attachments),
         true,
@@ -132,7 +136,7 @@ export async function POST(request: Request) {
       phone: data.phone,
       serviceCategory: data.serviceCategory,
       projectLocation: data.projectLocation,
-      description: data.description,
+      description: descriptionWithStage,
       budget: data.budget || null,
       attachments,
       createdAt,

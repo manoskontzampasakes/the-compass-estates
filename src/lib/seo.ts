@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import { company } from "@/data/company";
+import { images } from "@/data/images";
 
 export function createMetadata({
   title,
   description,
   path = "/",
   image,
+  absolute = false,
 }: {
   title: string;
   description: string;
   path?: string;
   image?: string;
+  absolute?: boolean;
 }): Metadata {
   const url = `${company.siteUrl}${path}`;
-  const ogImage =
-    image ??
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80";
+  const ogImage = image ?? images.hero;
 
   return {
-    title,
+    title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {

@@ -33,7 +33,7 @@ export function Breadcrumbs({
                   href={item.href}
                   className={cn(
                     "transition-colors",
-                    light ? "hover:text-white" : "hover:text-brand",
+                    light ? "hover:text-white" : "hover:text-bronze",
                   )}
                 >
                   {item.label}

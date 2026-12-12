@@ -1,86 +1,172 @@
-export const company = {
-  name: "The Compass Estates",
-  legalName: "The Compass Estates",
-  tagline: "Luxury homes & real estate experiences",
-  logoSrc: "/images/logo.png",
-  logoLightSrc: "/images/logo-light.png",
+function publicEnv(name: string): string | null {
+  const value = process.env[name]?.trim();
+  return value ? value : null;
+}
 
-  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "+30 210 000 0000",
-  email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "hello@thecompassestates.com",
-  address:
-    process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? "Athens, Greece",
-  hours: [
-    { days: "Monday-Friday", time: "09:00-18:00" },
-    { days: "Saturday", time: "By appointment" },
-    { days: "Sunday", time: "Closed" },
-  ],
-  mapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=23.70%2C37.96%2C23.76%2C38.00&layer=mapnik",
-  mapLink: "https://www.openstreetmap.org/#map=14/37.9838/23.7275",
+export const company = {
+  name: "THE COMPASS ESTATES",
+  legalName: "THE COMPASS ESTATES",
+  tagline: "Από μια ιδέα στη σχεδιασμένη υλοποίηση.",
+  taglineEn: "From an idea to designed delivery.",
+  phone: publicEnv("NEXT_PUBLIC_COMPANY_PHONE"),
+  email: publicEnv("NEXT_PUBLIC_COMPANY_EMAIL"),
+  address: publicEnv("NEXT_PUBLIC_COMPANY_ADDRESS"),
   siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ??
+    publicEnv("NEXT_PUBLIC_SITE_URL") ??
     "https://the-compass-estates.vercel.app",
-  social: {},
   aboutShort:
-    "The Compass Estates is a real estate brand focused on distinctive homes, thoughtful presentation, and a clear path from discovery to closing.",
+    "Το THE COMPASS ESTATES δραστηριοποιείται στην κατασκευή κατοικιών και κτιρίων, στις ανακαινίσεις και στην αναβάθμιση ακινήτων. Ανακαλύψτε τις υπηρεσίες μας.",
   philosophy:
-    "We guide every search with clarity, care, and a strong sense of place, so the right property feels inevitable.",
+    "Πρώτα καταλαβαίνουμε τον χώρο. Μετά δημιουργούμε κάτι που αξίζει να κατοικηθεί.",
+  positioning:
+    "Το THE COMPASS ESTATES δραστηριοποιείται στον χώρο των κατασκευών, της αναβάθμισης κατοικιών και κτιρίων και της αξιοποίησης ακινήτων. Κάθε έργο ξεκινά από την κατανόηση των αναγκών, των δυνατοτήτων του χώρου και του αποτελέσματος που επιδιώκει ο ιδιοκτήτης.",
+  footerDescription:
+    "Από την κατασκευή νέων χώρων έως την αναβάθμιση υφιστάμενων ακινήτων, προσεγγίζουμε κάθε έργο με σκέψη, οργάνωση και προσοχή στη λεπτομέρεια.",
+} as const;
+
+export const cta = {
+  primary: "Συζητήστε το έργο σας",
+  secondary: "Ανακαλύψτε τις υπηρεσίες μας",
+  contact: "Επικοινωνήστε μαζί μας",
+  learnMore: "Ανακαλύψτε περισσότερα",
+  startTalk: "Ξεκινήστε τη συζήτηση",
 } as const;
 
 export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/ypiresies", label: "Services", hasDropdown: true },
-  { href: "/erga", label: "Properties" },
-  { href: "/etaireia", label: "About" },
-  { href: "/epikoinonia", label: "Contact" },
+  { href: "/", label: "Αρχική" },
+  { href: "/etaireia", label: "Η Εταιρεία" },
+  { href: "/ypiresies/kataskevi-ktirion", label: "Κατασκευές" },
+  { href: "/ypiresies/anaptyxi-akiniton", label: "Ανάπτυξη Ακινήτων" },
+  { href: "/ypiresies", label: "Υπηρεσίες", hasDropdown: true },
+  { href: "/erga", label: "Έργα" },
+  { href: "/epikoinonia", label: "Επικοινωνία" },
 ] as const;
 
-export const trustHighlights = [
+/** Corporate registry details, as supplied by the company. */
+export const corporate = {
+  legalName: "THE COMPASS ESTATES ΜΟΝΟΠΡΟΣΩΠΗ Α.Ε.",
+  descriptor: "Constructions & Developments",
+  seat: "Χαϊδάρι, Αττική",
+  founded: "04/12/2026",
+  activity:
+    "Κατασκευή κτιρίων για κατοικίες και μη, αγοραπωλησία ιδιόκτητων ακινήτων και εκμίσθωση & διαχείριση ιδιόκτητων ή μισθωμένων ακινήτων.",
+} as const;
+
+export const principles = [
   {
-    title: "Curated listings",
-    description: "Homes selected for quality, location, and lasting value.",
-    icon: "shield" as const,
+    step: "01",
+    title: "Κατανόηση",
+    description:
+      "Πριν από οποιαδήποτε πρόταση, χρειάζεται να κατανοήσουμε τι θέλετε να δημιουργήσετε και ποιες ανάγκες πρέπει να καλυφθούν.",
   },
   {
-    title: "Local expertise",
-    description: "Market knowledge that turns options into clear decisions.",
-    icon: "hardhat" as const,
+    step: "02",
+    title: "Σκέψη με προοπτική",
+    description:
+      "Εξετάζουμε όχι μόνο την εικόνα ενός χώρου, αλλά και τον τρόπο που θα λειτουργεί και θα χρησιμοποιείται στο μέλλον.",
   },
   {
-    title: "Transparent process",
-    description: "Clear communication from first viewing to handover.",
-    icon: "calendar" as const,
+    step: "03",
+    title: "Οργάνωση",
+    description:
+      "Κάθε έργο χρειάζεται σαφή κατεύθυνση, σωστή επικοινωνία και προσοχή στις επιμέρους απαιτήσεις του.",
   },
   {
-    title: "End-to-end support",
-    description: "Guidance across search, negotiation, and closing.",
-    icon: "leaf" as const,
+    step: "04",
+    title: "Προσοχή στη λεπτομέρεια",
+    description:
+      "Η συνολική ποιότητα ενός χώρου διαμορφώνεται από πολλές μικρές αποφάσεις. Καθεμία έχει τη δική της σημασία.",
+  },
+] as const;
+
+export const aboutGuides = [
+  {
+    title: "Σκοπός",
+    description:
+      "Κάθε επιλογή πρέπει να εξυπηρετεί μια πραγματική ανάγκη και να συμβάλλει στον στόχο του έργου.",
+  },
+  {
+    title: "Λειτουργικότητα",
+    description:
+      "Ένας όμορφος χώρος πρέπει να είναι και πρακτικός. Η καθημερινή χρήση του είναι βασικό κριτήριο.",
+  },
+  {
+    title: "Συνέπεια",
+    description:
+      "Η επικοινωνία, η οργάνωση και η σαφήνεια στο συμφωνημένο αντικείμενο αποτελούν σημαντικά στοιχεία μιας συνεργασίας.",
+  },
+  {
+    title: "Προσοχή",
+    description:
+      "Οι λεπτομέρειες δεν είναι διακοσμητικό στοιχείο. Συμβάλλουν στη συνολική ποιότητα και στην ταυτότητα ενός χώρου.",
   },
 ] as const;
 
 export const processSteps = [
   {
     step: "01",
-    title: "Discovery",
+    title: "Πρώτη επικοινωνία",
     description:
-      "We learn what you need: lifestyle, budget, timeline, and non-negotiables.",
+      "Μοιράζεστε μαζί μας την ιδέα, τις ανάγκες και τις προσδοκίες σας.",
+    detail:
+      "Μας περιγράφετε την ιδέα σας, το ακίνητο και αυτό που θέλετε να πετύχετε. Δεν είναι απαραίτητο να έχετε όλες τις λεπτομέρειες έτοιμες. Αρκεί να γνωρίζουμε την αρχική κατεύθυνση.",
+    points: [
+      "Περιοχή ακινήτου.",
+      "Τύπος έργου.",
+      "Βασικές ανάγκες.",
+      "Διαθέσιμες φωτογραφίες ή σχέδια.",
+    ],
+    pointsLabel: "Τι βοηθά",
   },
   {
     step: "02",
-    title: "Shortlist",
+    title: "Κατανόηση του έργου",
     description:
-      "You receive a focused set of properties that match the brief.",
+      "Εξετάζουμε τα χαρακτηριστικά του ακινήτου, το αντικείμενο των εργασιών και τις βασικές απαιτήσεις.",
+    detail:
+      "Συζητάμε τα χαρακτηριστικά του ακινήτου, την έκταση των εργασιών και τις απαιτήσεις που συνδέονται με το έργο. Στόχος είναι να αποκτήσουμε μια σαφέστερη εικόνα πριν προταθούν τα επόμενα βήματα.",
+    points: [
+      "Υφιστάμενη κατάσταση.",
+      "Σκοπός και χρήση.",
+      "Έκταση εργασιών.",
+      "Πιθανοί περιορισμοί.",
+    ],
+    pointsLabel: "Τι εξετάζουμε",
   },
   {
     step: "03",
-    title: "Viewings",
+    title: "Πρόταση κατεύθυνσης",
     description:
-      "We arrange visits and help you compare options with clear notes.",
+      "Συζητάμε τις πιθανές λύσεις, το εύρος των εργασιών και τα επόμενα βήματα.",
+    detail:
+      "Με βάση τα διαθέσιμα δεδομένα, συζητάμε το αντικείμενο, τις πιθανές λύσεις και τις απαιτήσεις που πρέπει να ληφθούν υπόψη. Οι λεπτομέρειες, το κόστος και το χρονοδιάγραμμα καθορίζονται ανάλογα με το συγκεκριμένο έργο και το συμφωνημένο αντικείμενο.",
+    points: [
+      "Προσδιορισμός εργασιών.",
+      "Συζήτηση επιλογών.",
+      "Διευκρίνιση απαιτήσεων.",
+      "Συμφωνία επόμενων βημάτων.",
+    ],
+    pointsLabel: "Τι ακολουθεί",
   },
   {
     step: "04",
-    title: "Closing",
+    title: "Υλοποίηση",
     description:
-      "We support negotiation and next steps through a confident handover.",
+      "Εφόσον συμφωνηθεί η συνεργασία και καθοριστεί το αντικείμενο, προχωράμε στην υλοποίηση σύμφωνα με όσα έχουν συμφωνηθεί.",
+    detail:
+      "Εφόσον συμφωνηθεί η συνεργασία, ξεκινά η υλοποίηση σύμφωνα με το αντικείμενο που έχει καθοριστεί. Η επικοινωνία και η σαφήνεια σχετικά με τις εργασίες παραμένουν σημαντικά στοιχεία σε όλη τη διάρκεια του έργου.",
+    points: [
+      "Σαφές αντικείμενο.",
+      "Συνεννόηση.",
+      "Παρακολούθηση των συμφωνημένων εργασιών, στο πλαίσιο της πραγματικής αρμοδιότητας της εταιρείας.",
+      "Προσοχή στο αποτέλεσμα.",
+    ],
+    pointsLabel: "Τι μετράει",
   },
 ] as const;
+
+export const placeholderContact = {
+  phone: "[Τηλέφωνο — προς συμπλήρωση]",
+  email: "[Email — προς συμπλήρωση]",
+  address: "[Διεύθυνση — προς συμπλήρωση]",
+} as const;

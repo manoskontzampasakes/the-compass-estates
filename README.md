@@ -1,25 +1,16 @@
 # The Compass Estates
 
-Website starter for **The Compass Estates**, forked from the Gkioka Construction site template. Use this repo freely; it does not affect the Gkioka project.
+Website for The Compass Estates, a studio for residential construction, buildings, renovations, and property development.
 
-## Stack
-
-- Next.js (App Router) + TypeScript
-- Tailwind CSS
-- Postgres via Cursor Apps Database (`pg` + local PGlite fallback)
-- Resend for inquiry email notifications (optional)
-
-## Local development
+## Develop
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
-Dev server: http://localhost:4317
+The site runs at http://localhost:4317.
 
-## Notes
+Contact details, the public URL, and email delivery come from environment variables. Copy `.env.example` to `.env.local`. Leave the contact variables empty until real details exist. The interface then shows configuration placeholders instead of invented phone numbers, emails, or addresses.
 
-- Brand copy starts as English placeholders; replace logos in `public/images/` and content in `src/data/`.
-- Routes still use the original Greek path names (`/ypiresies`, `/erga`, …); rename them when you reshape the IA.
+Photography in the project index is marked as indicative direction material until it is replaced with documented company work.

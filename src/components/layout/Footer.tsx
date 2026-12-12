@@ -1,96 +1,116 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { company, navLinks } from "@/data/company";
-import { homeServices } from "@/data/services";
-import { Logo } from "@/components/shared/Logo";
+import { Building2, CalendarDays, Mail, MapPin, Phone } from "lucide-react";
+import { company, corporate, navLinks } from "@/data/company";
+import { services } from "@/data/services";
+import { CompassMark, Logo } from "@/components/shared/Logo";
 import { formatPhoneHref } from "@/lib/utils";
 
+const linkClass =
+  "text-sm text-mist/70 transition-colors duration-200 hover:text-gold-light";
+
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-site px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-          <div className="sm:col-span-2 lg:col-span-4">
-            <Logo light />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75 sm:mt-6">
-              {company.aboutShort}
-            </p>
-            <div className="mt-5 hairline sm:mt-6" />
-          </div>
+    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-night-950 text-mist">
+      <CompassMark className="pointer-events-none absolute -right-24 -top-10 h-[420px] w-[420px] opacity-[0.05] lg:-right-10" />
 
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-              Πλοήγηση
-            </h3>
-            <ul className="mt-4 space-y-2.5 sm:mt-5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/80 transition hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-              Υπηρεσίες
-            </h3>
-            <ul className="mt-4 space-y-2.5 sm:mt-5">
-              {homeServices.slice(0, 6).map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    href={service.href}
-                    className="text-sm text-white/80 transition hover:text-white"
-                  >
-                    {service.shortTitle}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sm:col-span-2 lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-              Επικοινωνία
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/80 sm:mt-5">
-              <li>
-                <a
-                  href={formatPhoneHref(company.phone)}
-                  className="inline-flex items-center gap-2 transition hover:text-white"
-                >
-                  <Phone className="h-4 w-4 text-brand" />
+      <div className="container-site relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-20">
+        <div className="sm:col-span-2 lg:col-span-4">
+          <Logo />
+          <p className="mt-7 max-w-sm text-sm leading-relaxed text-mist/65">
+            Κατασκευάζουμε, αναπτύσσουμε και αξιοποιούμε ακίνητα με τεχνική
+            αρτιότητα, επενδυτική προοπτική και μακροχρόνια αξία.
+          </p>
+          <ul className="mt-6 space-y-2.5 text-sm text-mist/75">
+            {company.phone && (
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 text-gold" strokeWidth={1.25} />
+                <a href={formatPhoneHref(company.phone)} className="hover:text-gold-light">
                   {company.phone}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`mailto:${company.email}`}
-                  className="inline-flex min-w-0 items-center gap-2 break-all transition hover:text-white"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-brand" />
+            )}
+            {company.email && (
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 text-gold" strokeWidth={1.25} />
+                <a href={`mailto:${company.email}`} className="break-all hover:text-gold-light">
                   {company.email}
                 </a>
               </li>
-              <li className="inline-flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                <span>{company.address}</span>
-              </li>
-            </ul>
-          </div>
+            )}
+          </ul>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:mt-14 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {company.name}. Με επιφύλαξη παντός
-            δικαιώματος.
+        <nav className="lg:col-span-2" aria-label="Πλοήγηση υποσέλιδου">
+          <p className="text-[13px] font-medium text-mist">Πλοήγηση</p>
+          <ul className="mt-5 space-y-2.5">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/diadikasia" className={linkClass}>
+                Η Διαδικασία
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-2">
+          <p className="text-[13px] font-medium text-mist">Δραστηριότητες</p>
+          <ul className="mt-5 space-y-2.5">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={service.href} className={linkClass}>
+                  {service.shortTitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="sm:col-span-2 lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-10">
+          <p className="text-[13px] font-medium text-mist">Στοιχεία Εταιρείας</p>
+          <p className="mt-5 text-sm font-semibold tracking-[0.02em] text-mist">
+            {corporate.legalName}
           </p>
-          <p>{company.tagline}</p>
+          <ul className="mt-4 space-y-3.5 text-sm text-mist/70">
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.25} />
+              <span>
+                Έδρα: {company.address ?? corporate.seat}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.25} />
+              <span>Ημερομηνία σύστασης: {corporate.founded}</span>
+            </li>
+            <li className="flex gap-3">
+              <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.25} />
+              <span className="leading-relaxed">
+                Αντικείμενο δραστηριότητας: {corporate.activity}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="relative border-t border-white/[0.07]">
+        <div className="container-site flex flex-col gap-3 py-6 text-xs text-mist/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {corporate.legalName} — {corporate.descriptor}. Με
+            επιφύλαξη παντός δικαιώματος.
+          </p>
+          <Link
+            href="/politiki-aporritou"
+            className="transition-colors duration-200 hover:text-gold-light"
+          >
+            Πολιτική Απορρήτου
+          </Link>
         </div>
       </div>
     </footer>

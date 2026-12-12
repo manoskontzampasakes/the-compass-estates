@@ -88,10 +88,10 @@ export function Reveal({
     <div
       ref={ref}
       className={cn(
-        "will-change-transform transition-all duration-700 ease-premium",
+        "transition-[opacity,transform] duration-700 ease-premium",
         visible || reduceMotion
-          ? "translate-x-0 translate-y-0 scale-100 opacity-100"
-          : hiddenByDirection[direction],
+          ? "opacity-100"
+          : cn("will-change-transform", hiddenByDirection[direction]),
         className,
       )}
       style={{ transitionDelay: reduceMotion ? undefined : `${delay}ms` }}

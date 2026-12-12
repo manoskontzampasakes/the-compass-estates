@@ -1,241 +1,240 @@
 import type { ServiceSlug } from "./services";
+import { photo } from "./images";
 
-export type ProjectSegment = "katoikies" | "epaggelmatikoi" | "eidikes";
+export type ProjectCategory =
+  | "katoikies"
+  | "ktiria"
+  | "anakainiseis"
+  | "epaggelmatikoi";
 
 export type Project = {
   slug: string;
   title: string;
   summary: string;
   description: string;
+  idea: string;
+  approach: string;
   scope: string[];
-  category: ServiceSlug;
+  category: ProjectCategory;
   categoryLabel: string;
-  segment: ProjectSegment;
-  /** Demo content only, not presented as completed company projects */
-  isDemo: true;
-  location?: string;
+  service: ServiceSlug;
+  /** Photographic direction only. Not a completed company project. */
+  placeholder: true;
+  featured: boolean;
   coverImage: string;
   coverAlt: string;
+  focal: string;
   gallery: { src: string; alt: string }[];
-  beforeAfter?: {
-    before: { src: string; alt: string };
-    after: { src: string; alt: string };
-  };
 };
 
 export const projects: Project[] = [
   {
-    slug: "demo-thermomonosi-katoikia",
-    title: "Ενδεικτική θερμομόνωση κατοικίας",
+    slug: "sygchroni-katoikia",
+    title: "Σύγχρονη Κατοικία",
     summary:
-      "Παράδειγμα εργασιών εξωτερικής θερμομόνωσης στο πλαίσιο ανακαίνισης όψης.",
+      "Μια κατοικία με έμφαση στις καθαρές γραμμές, τη φυσική φωτεινότητα και τη σύνδεση των εσωτερικών χώρων με το εξωτερικό περιβάλλον.",
     description:
-      "Ενδεικτικό demo περιεχόμενο για θερμομόνωση ως μέρος ανακαίνισης. Δεν αντιπροσωπεύει ολοκληρωμένο έργο της εταιρείας.",
+      "Κάθε χώρος έχει τις δικές του απαιτήσεις. Η συγκεκριμένη κατεύθυνση εξετάζει πώς η λειτουργία, η αισθητική και τα χαρακτηριστικά του ακινήτου μπορούν να συνδυαστούν σε ένα συνεκτικό αποτέλεσμα.",
+    idea: "Η προσέγγιση ξεκινά από τον σκοπό του ακινήτου και τον τρόπο με τον οποίο πρόκειται να χρησιμοποιηθεί. Η διάταξη, οι επιφάνειες, το φυσικό φως και η σχέση των επιμέρους χώρων διαμορφώνουν τη συνολική εμπειρία.",
+    approach:
+      "Αντί για αποσπασματικές επιλογές, εξετάζεται η συνολική εικόνα του έργου. Κάθε στοιχείο πρέπει να συμβάλλει στη λειτουργία και στην ταυτότητα του χώρου.",
     scope: [
-      "Προετοιμασία εξωτερικών επιφανειών",
-      "Εργασίες θερμομόνωσης όψης",
-      "Τελική επένδυση επιφανειών",
+      "Κατοικία με καθαρές γραμμές",
+      "Φυσική φωτεινότητα",
+      "Σύνδεση εσωτερικού και εξωτερικού",
     ],
-    category: "thermomonoseis",
-    categoryLabel: "Θερμομονώσεις",
-    segment: "katoikies",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Κατοικία, ενδεικτική φωτογραφία ανακαίνισης",
+    category: "katoikies",
+    categoryLabel: "Κατοικία",
+    service: "kataskevi-katoikion",
+    placeholder: true,
+    featured: true,
+    coverImage: photo("photo-1600607687644-c7171b42498f"),
+    coverAlt: "Ενδεικτική εικόνα σύγχρονης κατοικίας με διπλό ύψος",
+    focal: "center 40%",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Εξωτερική όψη κατοικίας",
+        src: photo("photo-1631679706909-1844bbd07221"),
+        alt: "Ενδεικτικό καθιστικό με λιτή επίπλωση",
       },
       {
-        src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
-        alt: "Λεπτομέρεια όψης",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
-        alt: "Πρόσοψη κτιρίου",
+        src: photo("photo-1502672260266-1c1ef2d93688"),
+        alt: "Ενδεικτικός εσωτερικός χώρος με φυσικό φως",
       },
     ],
   },
   {
-    slug: "demo-psevdorofi-salon",
-    title: "Ενδεικτική ψευδοροφή εσωτερικού χώρου",
+    slug: "ktirio-katoikion",
+    title: "Κτίριο Κατοικιών",
     summary:
-      "Παράδειγμα εσωτερικής διαμόρφωσης με ψευδοροφή σε ανακαίνιση.",
+      "Μια προσέγγιση κτιριακού σχεδιασμού που εξετάζει τη λειτουργικότητα των επιμέρους χώρων και τη συνοχή του συνόλου.",
     description:
-      "Demo παρουσίαση εσωτερικής ανακαίνισης με γυψοσανίδα και ψευδοροφή. Το περιεχόμενο είναι ενδεικτικό.",
+      "Κάθε χώρος έχει τις δικές του απαιτήσεις. Η συγκεκριμένη κατεύθυνση εξετάζει πώς η λειτουργία, η αισθητική και τα χαρακτηριστικά του ακινήτου μπορούν να συνδυαστούν σε ένα συνεκτικό αποτέλεσμα.",
+    idea: "Η προσέγγιση ξεκινά από τον σκοπό του ακινήτου και τον τρόπο με τον οποίο πρόκειται να χρησιμοποιηθεί. Η διάταξη, οι επιφάνειες, το φυσικό φως και η σχέση των επιμέρους χώρων διαμορφώνουν τη συνολική εμπειρία.",
+    approach:
+      "Αντί για αποσπασματικές επιλογές, εξετάζεται η συνολική εικόνα του έργου. Κάθε στοιχείο πρέπει να συμβάλλει στη λειτουργία και στην ταυτότητα του χώρου.",
     scope: [
-      "Διαμόρφωση ψευδοροφής",
-      "Τοποθέτηση σκελετού και πλακών",
-      "Ενσωμάτωση φωτισμού όπου χρειάζεται",
+      "Κτίριο κατοικιών",
+      "Λειτουργικότητα επιμέρους χώρων",
+      "Συνοχή του συνόλου",
     ],
-    category: "gypsosanides",
-    categoryLabel: "Γυψοσανίδες",
-    segment: "epaggelmatikoi",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Εσωτερικός χώρος, ενδεικτική φωτογραφία ανακαίνισης",
+    category: "ktiria",
+    categoryLabel: "Κτίριο",
+    service: "kataskevi-ktirion",
+    placeholder: true,
+    featured: true,
+    coverImage: photo("photo-1460317442991-0ec209397118"),
+    coverAlt: "Ενδεικτική εικόνα κτιρίου κατοικιών",
+    focal: "center 30%",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ψευδοροφή σε εσωτερικό χώρο",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ανανεωμένος εσωτερικός χώρος",
+        src: photo("photo-1486406146926-c627a92ad1ab"),
+        alt: "Ενδεικτική γυάλινη πρόσοψη κτιρίου",
       },
     ],
   },
   {
-    slug: "demo-mpanio-ependyseis",
-    title: "Ενδεικτική ανανέωση χώρου υγιεινής",
+    slug: "esoteriki-anakainisi",
+    title: "Εσωτερική Αναβάθμιση",
     summary:
-      "Παράδειγμα επενδύσεων σε χώρο υγιεινής στο πλαίσιο ανακαίνισης.",
+      "Η ανανέωση ενός υφιστάμενου χώρου με στόχο μια πιο σύγχρονη αισθητική και μια καλύτερη καθημερινή εμπειρία.",
     description:
-      "Demo περιεχόμενο για αισθητική κατεύθυνση επενδύσεων δαπέδων και τοίχων σε ανακαίνιση. Δεν πρόκειται για πραγματικό ολοκληρωμένο έργο της εταιρείας.",
+      "Κάθε χώρος έχει τις δικές του απαιτήσεις. Η συγκεκριμένη κατεύθυνση εξετάζει πώς η λειτουργία, η αισθητική και τα χαρακτηριστικά του ακινήτου μπορούν να συνδυαστούν σε ένα συνεκτικό αποτέλεσμα.",
+    idea: "Η προσέγγιση ξεκινά από τον σκοπό του ακινήτου και τον τρόπο με τον οποίο πρόκειται να χρησιμοποιηθεί. Η διάταξη, οι επιφάνειες, το φυσικό φως και η σχέση των επιμέρους χώρων διαμορφώνουν τη συνολική εμπειρία.",
+    approach:
+      "Αντί για αποσπασματικές επιλογές, εξετάζεται η συνολική εικόνα του έργου. Κάθε στοιχείο πρέπει να συμβάλλει στη λειτουργία και στην ταυτότητα του χώρου.",
     scope: [
-      "Επένδυση δαπέδου",
-      "Επένδυση τοίχων",
-      "Φινίρισμα επιφανειών",
+      "Ανανέωση υφιστάμενου χώρου",
+      "Σύγχρονη αισθητική",
+      "Βελτίωση καθημερινής εμπειρίας",
     ],
-    category: "dapeda-ependiseis",
-    categoryLabel: "Δάπεδα & Επενδύσεις",
-    segment: "katoikies",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Χώρος υγιεινής, ενδεικτική φωτογραφία ανακαίνισης",
+    category: "anakainiseis",
+    categoryLabel: "Ανακαίνιση",
+    service: "anakainiseis",
+    placeholder: true,
+    featured: true,
+    coverImage: photo("photo-1600566753086-00f18fb6b3ea"),
+    coverAlt: "Ενδεικτική κουζίνα με φυσική πέτρα",
+    focal: "center 60%",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
-        alt: "Επενδύσεις σε χώρο υγιεινής",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=80",
-        alt: "Υλικά δαπέδου",
-      },
-    ],
-    beforeAfter: {
-      before: {
-        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
-        alt: "Ενδεικτική εικόνα πριν, demo",
-      },
-      after: {
-        src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
-        alt: "Ενδεικτική εικόνα μετά, demo",
-      },
-    },
-  },
-  {
-    slug: "demo-ikriomata-opsi",
-    title: "Ενδεικτικές εργασίες ικριωμάτων",
-    summary:
-      "Παράδειγμα ικριωμάτων όταν η ανακαίνιση ή οι εργασίες όψης το απαιτούν.",
-    description:
-      "Demo παρουσίαση ικριωμάτων ως υποστήριξη εργασιών ανακαίνισης/όψης. Οι φωτογραφίες είναι ενδεικτικές και δεν αντιστοιχούν σε συγκεκριμένο έργο της εταιρείας.",
-    scope: [
-      "Τοποθέτηση ικριωμάτων",
-      "Υποστήριξη εργασιών όψης",
-      "Οργάνωση πρόσβασης σε ύψος",
-    ],
-    category: "ikriomata",
-    categoryLabel: "Ικριώματα",
-    segment: "eidikes",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Ικριώματα, ενδεικτική φωτογραφία",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ικριώματα σε πρόσοψη",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80",
-        alt: "Εργασίες σε ύψος, ενδεικτική εικόνα",
+        src: photo("photo-1600121848594-d8644e57abab"),
+        alt: "Ενδεικτικό υπνοδωμάτιο σε ήπια παλέτα",
       },
     ],
   },
   {
-    slug: "demo-chromatismos-esoterikou",
-    title: "Ενδεικτικός εσωτερικός χρωματισμός",
+    slug: "epaggelmatikos-choros",
+    title: "Επαγγελματικός Χώρος",
     summary:
-      "Παράδειγμα ανανέωσης εσωτερικών χώρων με χρωματισμό σε ανακαίνιση.",
+      "Ένας χώρος σχεδιασμένος γύρω από τη χρήση, τη λειτουργικότητα και την εικόνα που θέλει να επικοινωνήσει μια επιχείρηση.",
     description:
-      "Ενδεικτικό demo για χρωματισμούς ως μέρος ανακαίνισης. Το υλικό είναι διακοσμητικό και δεν παρουσιάζεται ως ολοκληρωμένο έργο της εταιρείας.",
+      "Κάθε χώρος έχει τις δικές του απαιτήσεις. Η συγκεκριμένη κατεύθυνση εξετάζει πώς η λειτουργία, η αισθητική και τα χαρακτηριστικά του ακινήτου μπορούν να συνδυαστούν σε ένα συνεκτικό αποτέλεσμα.",
+    idea: "Η προσέγγιση ξεκινά από τον σκοπό του ακινήτου και τον τρόπο με τον οποίο πρόκειται να χρησιμοποιηθεί. Η διάταξη, οι επιφάνειες, το φυσικό φως και η σχέση των επιμέρους χώρων διαμορφώνουν τη συνολική εμπειρία.",
+    approach:
+      "Αντί για αποσπασματικές επιλογές, εξετάζεται η συνολική εικόνα του έργου. Κάθε στοιχείο πρέπει να συμβάλλει στη λειτουργία και στην ταυτότητα του χώρου.",
     scope: [
-      "Προετοιμασία επιφανειών",
-      "Εσωτερικός χρωματισμός",
-      "Τελικό φινίρισμα",
+      "Χώρος εργασίας",
+      "Λειτουργικότητα",
+      "Εικόνα επιχείρησης",
     ],
-    category: "chromatismoi",
-    categoryLabel: "Χρωματισμοί",
-    segment: "katoikies",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Χρωματισμός, ενδεικτική φωτογραφία ανακαίνισης",
+    category: "epaggelmatikoi",
+    categoryLabel: "Επαγγελματικός Χώρος",
+    service: "anakainiseis",
+    placeholder: true,
+    featured: true,
+    coverImage: photo("photo-1497366216548-37526070297c"),
+    coverAlt: "Ενδεικτικός επαγγελματικός χώρος με φυσικό φως",
+    focal: "center 45%",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1400&q=80",
-        alt: "Χρωματισμός τοίχου",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ανανεωμένος εσωτερικός χώρος",
+        src: photo("photo-1497366811353-6870744d04b2"),
+        alt: "Ενδεικτική αίθουσα εργασίας",
       },
     ],
   },
   {
-    slug: "demo-ydravliki-anakenisi",
-    title: "Ενδεικτικές υδραυλικές εργασίες",
+    slug: "katoikia-kai-ypaithros",
+    title: "Κατοικία & Τοπίο",
     summary:
-      "Παράδειγμα υδραυλικών εργασιών στο πλαίσιο ανακαίνισης.",
+      "Μια προσέγγιση που αντιμετωπίζει την κατοικία και τον εξωτερικό της χώρο ως ένα ενιαίο περιβάλλον.",
     description:
-      "Demo περιεχόμενο για υδραυλικές εργασίες ύδρευσης και αποχέτευσης σε ανακαίνιση. Δεν πρόκειται για τεκμηριωμένο έργο της εταιρείας.",
+      "Κάθε χώρος έχει τις δικές του απαιτήσεις. Η συγκεκριμένη κατεύθυνση εξετάζει πώς η λειτουργία, η αισθητική και τα χαρακτηριστικά του ακινήτου μπορούν να συνδυαστούν σε ένα συνεκτικό αποτέλεσμα.",
+    idea: "Η προσέγγιση ξεκινά από τον σκοπό του ακινήτου και τον τρόπο με τον οποίο πρόκειται να χρησιμοποιηθεί. Η διάταξη, οι επιφάνειες, το φυσικό φως και η σχέση των επιμέρους χώρων διαμορφώνουν τη συνολική εμπειρία.",
+    approach:
+      "Αντί για αποσπασματικές επιλογές, εξετάζεται η συνολική εικόνα του έργου. Κάθε στοιχείο πρέπει να συμβάλλει στη λειτουργία και στην ταυτότητα του χώρου.",
     scope: [
-      "Εργασίες ύδρευσης",
-      "Εργασίες αποχέτευσης",
-      "Ένταξη σε πλαίσιο ανακαίνισης",
+      "Κατοικία και εξωτερικός χώρος",
+      "Ενιαίο περιβάλλον",
+      "Σχέση με το τοπίο",
     ],
-    category: "ydravlikes-egkatastaseis",
-    categoryLabel: "Υδραυλικά",
-    segment: "epaggelmatikoi",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Υδραυλικές εργασίες, ενδεικτική φωτογραφία",
+    category: "katoikies",
+    categoryLabel: "Κατοικία",
+    service: "kataskevi-katoikion",
+    placeholder: true,
+    featured: false,
+    coverImage: photo("photo-1605276374104-dee2a0ed3cd6"),
+    coverAlt: "Ενδεικτική κατοικία με αυλή και χαμηλό όγκο",
+    focal: "center 50%",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80",
-        alt: "Υδραυλικές σωληνώσεις",
+        src: photo("photo-1600585152220-90363fe7e115"),
+        alt: "Ενδεικτική όψη κατοικίας με βλάστηση",
       },
+    ],
+  },
+  {
+    slug: "anavathmisi-opsis",
+    title: "Αναβάθμιση Όψης",
+    summary:
+      "Η ανανέωση της εξωτερικής εικόνας ενός ακινήτου μέσα από παρεμβάσεις που αναδεικνύουν τον χαρακτήρα του.",
+    description:
+      "Κάθε χώρος έχει τις δικές του απαιτήσεις. Η συγκεκριμένη κατεύθυνση εξετάζει πώς η λειτουργία, η αισθητική και τα χαρακτηριστικά του ακινήτου μπορούν να συνδυαστούν σε ένα συνεκτικό αποτέλεσμα.",
+    idea: "Η προσέγγιση ξεκινά από τον σκοπό του ακινήτου και τον τρόπο με τον οποίο πρόκειται να χρησιμοποιηθεί. Η διάταξη, οι επιφάνειες, το φυσικό φως και η σχέση των επιμέρους χώρων διαμορφώνουν τη συνολική εμπειρία.",
+    approach:
+      "Αντί για αποσπασματικές επιλογές, εξετάζεται η συνολική εικόνα του έργου. Κάθε στοιχείο πρέπει να συμβάλλει στη λειτουργία και στην ταυτότητα του χώρου.",
+    scope: [
+      "Εξωτερική εικόνα ακινήτου",
+      "Παρεμβάσεις όψης",
+      "Ανάδειξη χαρακτήρα",
+    ],
+    category: "anakainiseis",
+    categoryLabel: "Ανακαίνιση",
+    service: "anakainiseis",
+    placeholder: true,
+    featured: false,
+    coverImage: photo("photo-1464146072230-91cabc968266"),
+    coverAlt: "Ενδεικτική όψη κατοικίας με ήπιο τοπίο",
+    focal: "center 40%",
+    gallery: [
       {
-        src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
-        alt: "Χώρος υγιεινής",
+        src: photo("photo-1600047508788-786f3865b4b9"),
+        alt: "Ενδεικτική εξωτερική γωνία κατοικίας",
       },
     ],
   },
 ];
 
+export const projectFilters = [
+  { value: "all", label: "Όλα" },
+  { value: "katoikies", label: "Κατοικίες" },
+  { value: "ktiria", label: "Κτίρια" },
+  { value: "anakainiseis", label: "Ανακαινίσεις" },
+  { value: "epaggelmatikoi", label: "Επαγγελματικοί Χώροι" },
+] as const;
+
 export function getProjectBySlug(slug: string) {
-  return projects.find((p) => p.slug === slug);
+  return projects.find((project) => project.slug === slug);
 }
 
-export function getProjectsByCategory(category: string) {
-  if (!category || category === "all") return projects;
-  return projects.filter(
-    (p) => p.category === category || p.segment === category,
-  );
+export function getFeaturedProjects() {
+  return projects.filter((project) => project.featured);
 }
 
 export function getRelatedProjects(slug: string, limit = 3) {
   const current = getProjectBySlug(slug);
   if (!current) return projects.slice(0, limit);
   return projects
-    .filter((p) => p.slug !== slug)
+    .filter((project) => project.slug !== slug)
     .sort((a, b) => {
       const aScore = a.category === current.category ? 1 : 0;
       const bScore = b.category === current.category ? 1 : 0;
@@ -243,10 +242,3 @@ export function getRelatedProjects(slug: string, limit = 3) {
     })
     .slice(0, limit);
 }
-
-export const projectFilters = [
-  { value: "all", label: "Όλα" },
-  { value: "katoikies", label: "Κατοικίες" },
-  { value: "epaggelmatikoi", label: "Επαγγελματικοί Χώροι" },
-  { value: "eidikes", label: "Ειδικές Κατασκευές" },
-] as const;

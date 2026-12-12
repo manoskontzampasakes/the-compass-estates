@@ -3,20 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --charcoal: #171b21;
-  --ink: #171b21;
-  --graphite: #222831;
-  --brand: #c92332;
-  --brand-dark: #a01c28;
-  --surface: #f3f4f5;
-  --white: #ffffff;
-  --muted: #77808c;
-  --background: #ffffff;
-  --foreground: #171b21;
+  --charcoal: #171a1d;
+  --ivory: #e9e4da;
+  --paper: #f7f6f2;
+  --bronze: #a58b68;
+  --sage: #777d70;
+  --stone: #b8b5ae;
+  --background: #f7f6f2;
+  --foreground: #171a1d;
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #a58b68 #e9e4da;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,14 +36,20 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-manrope), system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: rgba(201, 35, 50, 0.18);
-  color: #171b21;
+  background: rgba(165, 139, 104, 0.35);
+  color: #171a1d;
+}
+
+:focus-visible {
+  outline: 2px solid #a58b68;
+  outline-offset: 3px;
 }
 
 @layer utilities {
@@ -53,51 +58,197 @@ body {
   }
 
   .section-pad {
-    @apply py-12 sm:py-20 lg:py-28;
+    @apply py-20 sm:py-28 lg:py-36;
   }
 
   .container-site {
-    @apply mx-auto max-w-site px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
 
-  .hairline {
-    @apply h-px w-12 bg-brand;
-  }
-
-  .mask-reveal {
-    clip-path: inset(0 0 100% 0);
-  }
-
-  .mask-reveal-in {
-    clip-path: inset(0 0 0 0);
+  .display {
+    @apply font-serif font-medium tracking-[-0.03em] text-balance leading-[0.96];
   }
 }
 
-/* Cinematic overlays */
-.video-scrim {
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-accordion-up {
+  animation: accordion-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line {
+    animation: none;
+    transform: none;
+  }
+}
+
+.hero-scrim {
   background: linear-gradient(
     180deg,
-    rgba(23, 27, 33, 0.55) 0%,
-    rgba(23, 27, 33, 0.25) 40%,
-    rgba(23, 27, 33, 0.72) 100%
+    rgba(23, 26, 29, 0.55) 0%,
+    rgba(23, 26, 29, 0.12) 30%,
+    rgba(23, 26, 29, 0.35) 58%,
+    rgba(23, 26, 29, 0.88) 100%
   );
 }
 
-.editorial-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(23, 27, 33, 0.04) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(23, 27, 33, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+@media (min-width: 1024px) {
+  .hero-scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(23, 26, 29, 0.82) 0%,
+        rgba(23, 26, 29, 0.45) 44%,
+        rgba(23, 26, 29, 0.12) 72%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(23, 26, 29, 0.48) 0%,
+        transparent 34%,
+        rgba(23, 26, 29, 0.42) 100%
+      );
+  }
 }
 
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ---------- Compass dark architectural system ---------- */
+@layer utilities {
+  .h-display {
+    @apply font-display font-light tracking-[-0.02em] text-balance leading-[1.06];
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.34em] text-gold;
+  }
+
+  .gold-fill {
+    background-image: linear-gradient(135deg, #e6cfa8 0%, #c9a675 48%, #a8865a 100%);
+  }
+
+  .surface-night {
+    background-color: #0e141b;
+    background-image:
+      radial-gradient(120% 80% at 100% 0%, rgba(201, 166, 117, 0.06), transparent 55%),
+      linear-gradient(180deg, #111922 0%, #0e141b 100%);
+  }
+
+  .hairline {
+    @apply border-white/[0.08];
+  }
 }
 
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
+.hero-night-scrim {
+  background:
+    linear-gradient(180deg, rgba(10, 15, 21, 0.72) 0%, rgba(10, 15, 21, 0.1) 22%, rgba(10, 15, 21, 0.25) 60%, rgba(14, 20, 27, 1) 100%),
+    linear-gradient(90deg, rgba(10, 15, 21, 0.78) 0%, rgba(10, 15, 21, 0.38) 42%, rgba(10, 15, 21, 0) 70%);
+}
+
+.img-fade-right {
+  mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
+}
+
+.img-fade-left {
+  mask-image: linear-gradient(270deg, #000 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(270deg, #000 50%, transparent 100%);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes compass-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes compass-facet {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.compass-draw path[data-stroke] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: compass-draw 1400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+.compass-draw path[data-facet] {
+  opacity: 0;
+  animation: compass-facet 900ms cubic-bezier(0.16, 1, 0.3, 1) 900ms forwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-draw path[data-stroke] {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .compass-draw path[data-facet] {
+    animation: none;
+    opacity: 1;
+  }
+  .page-enter {
+    animation: none;
+  }
 }

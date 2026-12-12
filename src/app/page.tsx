@@ -1,66 +1,34 @@
-import { HomeHero } from "@/components/sections/HomeHero";
-import { HomeServices } from "@/components/sections/HomeServices";
-import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
-import { ApproachSteps } from "@/components/sections/ApproachSteps";
-import { CTASection } from "@/components/sections/CTASection";
-import { company } from "@/data/company";
-import { homeServices } from "@/data/services";
-import { projects } from "@/data/projects";
+import { Hero } from "@/components/compass/Hero";
+import { Intro, VisitorPaths } from "@/components/compass/Intro";
+import { Lifecycle } from "@/components/compass/Lifecycle";
+import { Properties, SelectedProjects } from "@/components/compass/Properties";
+import { AreaMap, Owners } from "@/components/compass/Owners";
+import { Approach, Faq, FinalCta, Journal } from "@/components/compass/Closing";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: `${company.name} | Ανακαινίσεις & Κατασκευαστικές Εργασίες`,
+  title: "THE COMPASS ESTATES | Κατασκευές & Ανάπτυξη Ακινήτων",
   description:
-    "Ολοκληρωμένες κατασκευαστικές λύσεις με έμφαση στην ποιότητα, τη λεπτομέρεια και την αξιοπιστία.",
+    "Η THE COMPASS ESTATES – Constructions & Developments δραστηριοποιείται στην κατασκευή κτιρίων, στην ανάπτυξη και αγοραπωλησία ακινήτων και στην εκμίσθωση και διαχείριση ακινήτων στην Αττική.",
   path: "/",
+  absolute: true,
 });
-
-const interactiveServices = (() => {
-  const bySlug = Object.fromEntries(homeServices.map((s) => [s.slug, s]));
-  const order = [
-    "thermomonoseis",
-    "gypsosanides",
-    "dapeda-ependiseis",
-    "chromatismoi",
-    "skyrodemata",
-    "ydravlikes-egkatastaseis",
-    "eidikes-kataskeves",
-  ] as const;
-  return order
-    .map((slug) => bySlug[slug])
-    .filter(Boolean)
-    .map((s) => {
-      if (s.slug === "skyrodemata") {
-        return {
-          ...s,
-          shortTitle: "Σκυροδέματα & Ικριώματα",
-          title: "Σκυροδέματα & Ικριώματα",
-        };
-      }
-      if (s.slug === "gypsosanides") {
-        return {
-          ...s,
-          shortTitle: "Γυψοσανίδες & Ψευδοροφές",
-        };
-      }
-      if (s.slug === "ydravlikes-egkatastaseis") {
-        return {
-          ...s,
-          shortTitle: "Υδραυλικές Εγκαταστάσεις",
-        };
-      }
-      return s;
-    });
-})();
 
 export default function HomePage() {
   return (
-    <>
-      <HomeHero />
-      <HomeServices services={interactiveServices} />
-      <ProjectShowcase projects={projects} />
-      <ApproachSteps />
-      <CTASection />
-    </>
+    <div className="bg-night-900 text-mist">
+      <Hero />
+      <VisitorPaths />
+      <Intro />
+      <Lifecycle />
+      <Properties />
+      <SelectedProjects />
+      <Owners />
+      <AreaMap />
+      <Approach />
+      <Journal />
+      <Faq />
+      <FinalCta />
+    </div>
   );
 }

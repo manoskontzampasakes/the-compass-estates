@@ -1,100 +1,159 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Award, Handshake, Wrench } from "lucide-react";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
-import { ApproachSteps } from "@/components/sections/ApproachSteps";
-import { CTASection } from "@/components/sections/CTASection";
-import { Reveal } from "@/components/shared/Reveal";
-import { Button } from "@/components/ui/button";
-import { company } from "@/data/company";
+import { PageHero } from "@/components/shared/PageHero";
+import { DiscussBand } from "@/components/shared/DiscussBand";
+import { PrinciplesSection } from "@/components/home/PrinciplesSection";
+import { images } from "@/data/images";
+import { aboutGuides, company, cta } from "@/data/company";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Η Εταιρεία",
   description:
-    "Γνωρίστε τη The Compass Estates, ανακαινίσεις και συναφείς κατασκευαστικές εργασίες με προσοχή στη λεπτομέρεια.",
+    "Γνωρίστε τη φιλοσοφία και την προσέγγιση του THE COMPASS ESTATES στη δημιουργία, την κατασκευή και την αναβάθμιση χώρων.",
   path: "/etaireia",
+  image: images.companyHero,
 });
 
 export default function AboutPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Η Εταιρεία"
-        title="Η The Compass Estates"
-        description="Ασχολούμαστε κυρίως με ανακαινίσεις χώρων, καλύπτοντας και τις εργασίες που χρειάζονται για να ολοκληρωθεί κάθε παρέμβαση."
-        image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Εργασίες ανακαίνισης, ενδεικτική εικόνα"
-        breadcrumbs={[
+      <PageHero
+        eyebrow="About The Compass Estates"
+        title="Δημιουργούμε χώρους με προοπτική."
+        lede="Πιστεύουμε ότι κάθε ακίνητο μπορεί να εξελιχθεί όταν αντιμετωπίζεται με κατανόηση, σωστή κατεύθυνση και προσοχή στις λεπτομέρειες που κάνουν τη διαφορά."
+        image={images.companyHero}
+        imageAlt="Σύγχρονη κατοικία με ήρεμη πρόσοψη και κήπο"
+        crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Εταιρεία" },
         ]}
       />
 
-      <section className="bg-white section-pad">
-        <div className="container-site">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal direction="up">
-              <Image
-                src={company.logoSrc}
-                alt={company.name}
-                width={240}
-                height={62}
-                className="mb-6 h-11 w-auto object-contain"
-              />
-              <div className="hairline mb-5" />
-              <h2 className="text-[clamp(1.55rem,4vw,2.35rem)] font-semibold tracking-[-0.02em] text-charcoal">
-                Ανακαινίσεις με μέτρο και προσοχή
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted">
-                {company.aboutShort}
-              </p>
-              <p className="mt-4 leading-relaxed text-muted">
-                {company.philosophy}
-              </p>
-              <Button asChild className="mt-8">
-                <Link href="/epikoinonia">Επικοινωνήστε μαζί μας</Link>
-              </Button>
-            </Reveal>
-            <Reveal delay={100} direction="up">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-card shadow-card sm:aspect-[5/4] lg:aspect-[4/5]">
-                <Image
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
-                  alt="Σύγχρονη αρχιτεκτονική, ενδεικτική εικόνα"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            </Reveal>
+      <section className="bg-paper section-pad">
+        <div className="container-site grid items-start gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="font-serif text-3xl leading-snug tracking-[-0.03em] sm:text-4xl">
+              Η αξία ενός χώρου βρίσκεται στον τρόπο που λειτουργεί για τους
+              ανθρώπους του.
+            </h2>
+          </div>
+          <div className="space-y-5 text-base leading-[1.75] text-muted lg:col-span-6 lg:col-start-7">
+            <p>
+              Ένας χώρος δεν είναι απλώς μια κατασκευή. Είναι το περιβάλλον
+              μέσα στο οποίο εκτυλίσσεται η καθημερινότητα, η εργασία και η ζωή.
+            </p>
+            <p>
+              Αυτή η σκέψη βρίσκεται στο επίκεντρο της προσέγγισής μας. Μας
+              ενδιαφέρει να κατανοούμε τον σκοπό κάθε έργου πριν εξετάσουμε τις
+              πιθανές λύσεις.
+            </p>
+            <p>
+              Είτε πρόκειται για μια νέα κατοικία είτε για την αναβάθμιση ενός
+              υφιστάμενου ακινήτου, η αφετηρία είναι η ίδια: να αναγνωρίσουμε τι
+              χρειάζεται ο χώρος και τι θέλουμε να πετύχουμε μέσα από αυτόν.
+            </p>
+          </div>
+        </div>
+
+        <div className="container-site mt-16 grid gap-4 lg:mt-24 lg:grid-cols-12">
+          <figure className="relative aspect-[4/5] overflow-hidden bg-charcoal lg:col-span-5">
+            <Image
+              src={images.about}
+              alt="Εσωτερικό κατοικίας με ξύλο, ουδέτερα υφάσματα και φυσικό φως"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </figure>
+          <figure className="relative flex aspect-[4/5] items-end overflow-hidden bg-charcoal lg:col-span-7 lg:aspect-auto">
+            <Image
+              src={images.aboutWide}
+              alt="Κατοικία με μεγάλα υαλοστάσια και ήσυχη γεωμετρία"
+              fill
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-transparent" />
+            <figcaption className="relative z-10 max-w-md p-8 font-serif text-3xl leading-snug text-ivory sm:text-4xl">
+              {company.tagline}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="bg-ivory section-pad">
+        <div className="container-site grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="display text-[clamp(2.1rem,4vw,3.6rem)]">
+              Δεν ξεκινάμε από μια έτοιμη λύση. Ξεκινάμε από τις σωστές
+              ερωτήσεις.
+            </h2>
+          </div>
+          <div className="space-y-5 text-base leading-[1.75] text-muted lg:col-span-6 lg:col-start-7">
+            <p>
+              Ποιες ανάγκες πρέπει να καλυφθούν; Πώς χρησιμοποιείται ο χώρος;
+              Ποιες δυνατότητες υπάρχουν; Ποιοι περιορισμοί πρέπει να ληφθούν
+              υπόψη;
+            </p>
+            <p>
+              Οι απαντήσεις σε αυτά τα ερωτήματα βοηθούν να διαμορφωθεί μια
+              προσέγγιση με πραγματικό νόημα για το συγκεκριμένο έργο.
+            </p>
+            <p>
+              Για εμάς, η σωστή κατεύθυνση έχει σημασία όσο και η ίδια η
+              υλοποίηση.
+            </p>
           </div>
         </div>
       </section>
 
-      <FeatureIconRow
-        items={[
-          {
-            title: "Ποιότητα σε κάθε έργο",
-            description: "Προσεκτική εκτέλεση και σεβασμός στις λεπτομέρειες.",
-            icon: Award,
-          },
-          {
-            title: "Συνέπεια & Εμπιστοσύνη",
-            description: "Σαφής ενημέρωση και οργανωμένη συνεργασία.",
-            icon: Handshake,
-          },
-          {
-            title: "Προσαρμοσμένες λύσεις",
-            description: "Η προσέγγιση προσαρμόζεται στις ανάγκες κάθε χώρου.",
-            icon: Wrench,
-          },
-        ]}
-      />
+      <section className="bg-paper section-pad">
+        <div className="container-site">
+          <h2 className="display max-w-2xl text-[clamp(2.1rem,4vw,3.4rem)]">
+            Τι μας καθοδηγεί
+          </h2>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {aboutGuides.map((item) => (
+              <div key={item.title}>
+                <h3 className="font-serif text-2xl tracking-[-0.03em]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <ApproachSteps />
-      <CTASection />
+      <PrinciplesSection />
+
+      <section className="bg-paper section-pad">
+        <div className="container-site max-w-3xl">
+          <h2 className="display text-[clamp(2.1rem,4vw,3.5rem)]">
+            Η κατεύθυνση έχει σημασία. Το αποτέλεσμα ακόμη περισσότερο.
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-muted">
+            Το THE COMPASS ESTATES δημιουργήθηκε γύρω από μια απλή ιδέα: κάθε
+            ακίνητο αξίζει να εξετάζεται με βάση τις πραγματικές του
+            δυνατότητες.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Αυτός είναι ο τρόπος με τον οποίο προσεγγίζουμε κάθε νέα συζήτηση
+            και κάθε πιθανό έργο.
+          </p>
+          <Link
+            href="/epikoinonia"
+            className="mt-8 inline-flex h-12 items-center bg-charcoal px-6 text-sm font-medium tracking-wide text-ivory transition-colors hover:bg-bronze hover:text-charcoal"
+          >
+            Ας γνωριστούμε
+          </Link>
+        </div>
+      </section>
+
+      <DiscussBand ctaLabel={cta.contact} />
     </>
   );
 }

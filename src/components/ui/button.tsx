@@ -4,22 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-btn text-sm font-semibold tracking-wide transition-all duration-300 ease-premium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium tracking-wide transition-colors duration-300 ease-premium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         brand:
-          "bg-brand text-white hover:bg-brand-dark hover:shadow-soft active:translate-y-px",
+          "bg-bronze text-charcoal hover:bg-bronze-deep",
         gold:
-          "bg-brand text-white hover:bg-brand-dark hover:shadow-soft active:translate-y-px",
+          "bg-bronze text-charcoal hover:bg-bronze-deep",
         outline:
-          "border border-white/85 bg-transparent text-white hover:border-white hover:bg-white/10",
-        dark: "bg-ink text-white hover:bg-charcoal",
-        ghost: "bg-transparent text-charcoal hover:bg-surface",
+          "border border-ivory/70 bg-transparent text-ivory hover:bg-ivory hover:text-charcoal",
+        dark: "bg-charcoal text-ivory hover:bg-bronze hover:text-charcoal",
+        ghost: "bg-transparent text-charcoal hover:bg-ivory",
         outlineDark:
-          "border border-charcoal/20 bg-transparent text-charcoal hover:border-brand hover:text-brand",
+          "border border-charcoal/20 bg-transparent text-charcoal hover:border-bronze",
         outlineBrand:
-          "border border-brand bg-transparent text-brand hover:bg-brand hover:text-white",
+          "border border-bronze bg-transparent text-charcoal hover:bg-bronze",
       },
       size: {
         default: "h-12 px-6 py-3",

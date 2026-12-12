@@ -1,48 +1,50 @@
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ProjectGallery } from "@/components/sections/ProjectGallery";
-import { CTASection } from "@/components/sections/CTASection";
-import { Reveal } from "@/components/shared/Reveal";
+import { PageHero } from "@/components/shared/PageHero";
+import { DiscussBand } from "@/components/shared/DiscussBand";
+import { ProjectBrowser } from "@/components/project/ProjectBrowser";
+import { images } from "@/data/images";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Έργα",
+  title: "Έργα & Κατευθύνσεις",
   description:
-    "Ενδεικτικές παρουσιάσεις εργασιών ανακαίνισης. Το περιεχόμενο σημειώνεται ως demo.",
+    "Εξερευνήστε ενδεικτικές κατευθύνσεις κατασκευής, κατοικιών, κτιρίων και αναβαθμίσεων χώρων.",
   path: "/erga",
+  image: images.projectsHero,
 });
 
 export default function ProjectsPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Portfolio"
-        title="Τα Έργα μας"
-        description="Παραδείγματα κατηγοριών εργασιών ανακαίνισης. Όλα τα έργα σε αυτή τη σελίδα είναι demo περιεχόμενο."
-        image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Ενδεικτική φωτογραφία χώρου"
-        breadcrumbs={[
+      <PageHero
+        eyebrow="Projects & Possibilities"
+        title="Ενδεικτικές κατευθύνσεις για χώρους με προοπτική."
+        lede="Κάθε έργο διαμορφώνεται από τις ανάγκες, τα χαρακτηριστικά και τον σκοπό του ακινήτου. Εξερευνήστε διαφορετικές κατευθύνσεις κατασκευής και αναβάθμισης, από κατοικίες έως κτιριακούς και επαγγελματικούς χώρους."
+        image={images.projectsHero}
+        imageAlt="Κατοικία με κεραμοσκεπή και ήσυχο κήπο, ενδεικτική φωτογραφία"
+        crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Έργα" },
         ]}
       />
 
-      <section className="bg-white section-pad">
+      <section className="bg-paper section-pad">
         <div className="container-site">
-          <Reveal>
-            <div className="mb-8 rounded-card border border-brand/25 bg-brand-soft px-4 py-3.5 text-sm text-charcoal">
-              <strong className="text-brand">Σημείωση:</strong> Οι παρουσιάσεις
-              είναι ενδεικτικές (demo) και δεν αντιπροσωπεύουν ολοκληρωμένα
-              πραγματικά έργα της εταιρείας.
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <ProjectGallery />
-          </Reveal>
+          <p className="max-w-2xl text-base leading-relaxed text-muted">
+            Διαφορετικοί χώροι. Διαφορετικές δυνατότητες. Οι εικόνες και οι
+            παρουσιάσεις αποτελούν ενδεικτικό υλικό και δεν παρουσιάζονται ως
+            ολοκληρωμένα έργα της εταιρείας.
+          </p>
+          <div className="mt-10">
+            <ProjectBrowser />
+          </div>
         </div>
       </section>
 
-      <CTASection />
+      <DiscussBand
+        title="Έχετε στο μυαλό σας έναν παρόμοιο χώρο;"
+        text="Πείτε μας τι θέλετε να δημιουργήσετε ή να αναβαθμίσετε και ας συζητήσουμε τις δυνατότητες του δικού σας ακινήτου."
+        ctaLabel="Συζητήστε το έργο σας"
+      />
     </>
   );
 }
