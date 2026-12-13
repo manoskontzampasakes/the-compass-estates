@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
-                01 — Ποια δεδομένα συλλέγονται
+                01 · Ποια δεδομένα συλλέγονται
               </h2>
               <p className="mt-3">
                 Μέσω της φόρμας επικοινωνίας ενδέχεται να συλλέγονται στοιχεία
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
-                02 — Γιατί χρησιμοποιούνται τα δεδομένα
+                02 · Γιατί χρησιμοποιούνται τα δεδομένα
               </h2>
               <p className="mt-3">Τα στοιχεία που παρέχετε μπορούν να χρησιμοποιηθούν για:</p>
               <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
-                03 — Προστασία και πρόσβαση
+                03 · Προστασία και πρόσβαση
               </h2>
               <p className="mt-3">
                 Τα προσωπικά δεδομένα πρέπει να είναι προσβάσιμα μόνο από
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
-                04 — Δικαιώματα χρήστη
+                04 · Δικαιώματα χρήστη
               </h2>
               <p className="mt-3">
                 Ανάλογα με την εφαρμοστέα νομοθεσία και τις προϋποθέσεις της,
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
-                05 — Επικοινωνία
+                05 · Επικοινωνία
               </h2>
               <p className="mt-3">
                 Για ερωτήσεις σχετικά με την επεξεργασία προσωπικών δεδομένων

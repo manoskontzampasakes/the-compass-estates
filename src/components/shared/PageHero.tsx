@@ -22,7 +22,7 @@ export function PageHero({
   cta?: { href: string; label: string };
 }) {
   return (
-    <section className="relative flex min-h-[34rem] items-end bg-night-950 lg:min-h-[72vh] lg:max-h-[820px]">
+    <section className="relative flex min-h-[32rem] items-end overflow-hidden bg-night-950 lg:min-h-[72vh] lg:max-h-[820px]">
       <Image
         src={image}
         alt={imageAlt}
@@ -33,15 +33,16 @@ export function PageHero({
         style={{ objectPosition: focal }}
       />
       <div className="hero-scrim absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/70 to-night-950/30 sm:hidden" />
       <div className="container-site relative z-10 pb-12 pt-32 sm:pb-16 lg:pb-20">
         <Breadcrumbs items={crumbs} light />
         {eyebrow ? (
-          <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.28em] text-gold">
+          <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.24em] text-gold-light sm:tracking-[0.28em] sm:text-gold">
             {eyebrow}
           </p>
         ) : null}
         <h1
-          className={`display max-w-4xl text-[clamp(2.6rem,6vw,5rem)] text-mist ${eyebrow ? "mt-4" : "mt-6"}`}
+          className={`display max-w-4xl text-[clamp(2.3rem,6vw,5rem)] text-mist ${eyebrow ? "mt-4" : "mt-6"}`}
         >
           {title}
         </h1>

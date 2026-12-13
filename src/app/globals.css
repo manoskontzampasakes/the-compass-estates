@@ -282,3 +282,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .map-pulse { animation: none; opacity: 0.5; }
 }
+
+/* Attica map: keep the HQ label legible when the map is phone-sized. */
+@media (max-width: 639px) {
+  .hq-label {
+    transform: translate(26px, -46px) scale(1.7);
+  }
+}

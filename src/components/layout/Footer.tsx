@@ -6,7 +6,7 @@ import { CompassMark, Logo } from "@/components/shared/Logo";
 import { formatPhoneHref } from "@/lib/utils";
 
 const linkClass =
-  "text-sm text-mist/70 transition-colors duration-200 hover:text-gold-light";
+  "inline-flex min-h-[40px] items-center text-sm text-mist/70 transition-colors duration-200 hover:text-gold-light lg:min-h-0";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,8 +15,8 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-night-950 text-mist">
       <CompassMark className="pointer-events-none absolute -right-24 -top-10 h-[420px] w-[420px] opacity-[0.05] lg:-right-10" />
 
-      <div className="container-site relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-20">
-        <div className="sm:col-span-2 lg:col-span-4">
+      <div className="container-site relative grid grid-cols-2 gap-x-6 gap-y-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
+        <div className="col-span-2 lg:col-span-4">
           <Logo />
           <p className="mt-7 max-w-sm text-sm leading-relaxed text-mist/65">
             Κατασκευάζουμε, αναπτύσσουμε και αξιοποιούμε ακίνητα με τεχνική
@@ -44,7 +44,7 @@ export function Footer() {
 
         <nav className="lg:col-span-2" aria-label="Πλοήγηση υποσέλιδου">
           <p className="text-[13px] font-medium text-mist">Πλοήγηση</p>
-          <ul className="mt-5 space-y-2.5">
+          <ul className="mt-3 lg:mt-5 lg:space-y-2.5">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -62,7 +62,7 @@ export function Footer() {
 
         <div className="lg:col-span-2">
           <p className="text-[13px] font-medium text-mist">Δραστηριότητες</p>
-          <ul className="mt-5 space-y-2.5">
+          <ul className="mt-3 lg:mt-5 lg:space-y-2.5">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={service.href} className={linkClass}>
@@ -73,7 +73,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="sm:col-span-2 lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-10">
+        <div className="col-span-2 lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-10">
           <p className="text-[13px] font-medium text-mist">Στοιχεία Εταιρείας</p>
           <p className="mt-5 text-sm font-semibold tracking-[0.02em] text-mist">
             {corporate.legalName}
@@ -102,12 +102,12 @@ export function Footer() {
       <div className="relative border-t border-white/[0.07]">
         <div className="container-site flex flex-col gap-3 py-6 text-xs text-mist/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {corporate.legalName} — {corporate.descriptor}. Με
+            © {year} {corporate.legalName} · {corporate.descriptor}. Με
             επιφύλαξη παντός δικαιώματος.
           </p>
           <Link
             href="/politiki-aporritou"
-            className="transition-colors duration-200 hover:text-gold-light"
+            className="inline-flex min-h-[40px] items-center transition-colors duration-200 hover:text-gold-light lg:min-h-0"
           >
             Πολιτική Απορρήτου
           </Link>

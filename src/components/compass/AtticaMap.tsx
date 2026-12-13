@@ -69,8 +69,8 @@ export function AtticaMap() {
       className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28 lg:py-32"
       aria-labelledby="perioxi-title"
     >
-      <div className="container-site relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
+      <div className="container-site relative grid gap-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+        <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
           <Reveal>
             <Eyebrow>Προσανατολισμός</Eyebrow>
             <h2
@@ -88,11 +88,14 @@ export function AtticaMap() {
             </p>
           </Reveal>
 
+        </div>
+
+        <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
           <Reveal delay={90}>
             <div
               role="tablist"
               aria-label="Τομείς της Αττικής"
-              className="mt-9 flex flex-wrap gap-2"
+              className="flex flex-wrap gap-2 lg:mt-9"
             >
               {order.map((key) => (
                 <button
@@ -103,7 +106,7 @@ export function AtticaMap() {
                   onClick={() => setActive(key)}
                   onMouseEnter={() => setActive(key)}
                   className={cn(
-                    "inline-flex h-9 items-center gap-2 border px-3.5 text-[13px] transition-colors duration-200",
+                    "inline-flex h-10 items-center gap-2 border px-3.5 text-[13px] transition-colors duration-200 lg:h-9",
                     active === key
                       ? "border-gold bg-gold/10 text-gold-light"
                       : "border-white/[0.12] text-mist/70 hover:border-gold/50 hover:text-mist",
@@ -144,7 +147,7 @@ export function AtticaMap() {
           </Reveal>
         </div>
 
-        <div ref={ref} className="relative lg:col-span-7">
+        <div ref={ref} className="relative order-2 -mx-3 sm:mx-0 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
           <div
             ref={boxRef}
             className="relative"
@@ -239,7 +242,7 @@ export function AtticaMap() {
                   className="fill-gold"
                 />
                 <circle cy="-32" r="6" className="fill-night-950" />
-                <g transform="translate(26 -46)">
+                <g transform="translate(26 -46)" className="hq-label">
                   <rect width="168" height="40" className="fill-night-950/90 stroke-gold/50" />
                   <text x="14" y="26" className="fill-mist text-[17px]" style={{ fontFamily: "var(--font-manrope)" }}>
                     Έδρα · Χαϊδάρι
@@ -257,7 +260,7 @@ export function AtticaMap() {
               </div>
             )}
           </div>
-          <p className="mt-3 text-right text-[11px] text-mist/35">
+          <p className="mt-3 px-3 text-right text-[11px] text-mist/35 sm:px-0">
             Όρια δήμων: geoBoundaries (CC0)
           </p>
         </div>

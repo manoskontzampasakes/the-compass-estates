@@ -116,7 +116,7 @@ export function Hero() {
           <p
             {...fade(
               120,
-              "flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.38em] text-mist/85 sm:text-xs",
+              "flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.22em] text-mist/85 sm:text-xs sm:tracking-[0.38em]",
             )}
           >
             <span>Κατασκευές</span>
@@ -130,7 +130,7 @@ export function Hero() {
             as="h1"
             active={entered}
             delay={240}
-            className="h-display mt-6 max-w-[21ch] text-[clamp(2.3rem,5.4vw,4.9rem)] text-mist"
+            className="h-display mt-6 max-w-[21ch] text-[clamp(2.05rem,5.4vw,4.9rem)] text-mist"
             lines={["Σύγχρονες Κατασκευές", "& Ανάπτυξη Ακινήτων"]}
           />
 

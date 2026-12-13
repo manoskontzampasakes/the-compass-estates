@@ -45,7 +45,7 @@ export function ServiceDetail({
               {service.detail.map((section, index) => (
                 <div key={section.title}>
                   <p className="font-serif text-gold">
-                    0{index + 1} — {section.title}
+                    0{index + 1} · {section.title}
                   </p>
                   <p className="mt-3 text-base leading-[1.8] text-mist/70">
                     {section.body}

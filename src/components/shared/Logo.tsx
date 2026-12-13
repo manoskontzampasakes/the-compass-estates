@@ -68,7 +68,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="THE COMPASS ESTATES — Μετάβαση στην αρχική σελίδα"
+      aria-label="THE COMPASS ESTATES, μετάβαση στην αρχική σελίδα"
       className={cn(
         "group inline-flex items-center gap-3 text-mist sm:gap-3.5",
         className,

@@ -243,7 +243,7 @@ export function Faq() {
           </p>
           <Link
             href="/epikoinonia"
-            className="mt-8 inline-flex items-center gap-2 text-sm text-gold-light hover:text-gold"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-gold-light hover:text-gold"
           >
             Έχετε άλλη ερώτηση; Γράψτε μας
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

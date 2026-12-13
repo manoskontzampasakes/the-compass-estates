@@ -202,7 +202,7 @@ export function QuoteRequestForm({
             required
             key={defaultService ?? "none"}
             defaultValue={defaultService ?? ""}
-            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-sm text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-base text-mist [color-scheme:dark] sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
             aria-invalid={!!fieldErrors.serviceCategory}
           >
             <option value="" disabled>
@@ -225,7 +225,7 @@ export function QuoteRequestForm({
             name="projectStage"
             key={defaultStage ?? "stage"}
             defaultValue={defaultStage ?? ""}
-            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-sm text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-base text-mist [color-scheme:dark] sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
             aria-invalid={!!fieldErrors.projectStage}
           >
             <option value="">Επιλέξτε μια επιλογή</option>
@@ -247,7 +247,7 @@ export function QuoteRequestForm({
             name="budget"
             key={defaultBudget ?? "budget"}
             defaultValue={defaultBudget ?? ""}
-            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-sm text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-base text-mist [color-scheme:dark] sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
             aria-invalid={!!fieldErrors.budget}
           >
             {budgetOptions.map((opt) => (
@@ -285,7 +285,7 @@ export function QuoteRequestForm({
             type="file"
             accept="image/jpeg,image/png,image/webp,application/pdf"
             multiple
-            className="pt-2.5 file:mr-3 file:rounded file:border-0 file:bg-night-850/70 file:px-3 file:py-1 file:text-xs file:font-semibold"
+            className="h-auto py-2.5 text-sm text-mist/70 file:mr-3 file:cursor-pointer file:border-0 file:bg-gold file:px-4 file:py-2 file:text-xs file:font-semibold file:text-night-950"
           />
           <p className="mt-1 text-xs text-mist/70">
             Ανεβάστε φωτογραφίες, σχέδια ή σχετικά έγγραφα. Μπορείτε να
@@ -306,7 +306,7 @@ export function QuoteRequestForm({
           name="privacyConsent"
           value="true"
           required
-          className="mt-1 h-4 w-4 border-white/30 accent-bronze"
+          className="mt-0.5 h-5 w-5 shrink-0 border-white/30 accent-gold"
         />
         <span>
           Έχω διαβάσει και αποδέχομαι την{" "}

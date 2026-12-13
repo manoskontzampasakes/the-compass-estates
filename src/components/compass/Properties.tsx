@@ -58,7 +58,7 @@ export function Properties() {
           <Reveal delay={90}>
             <Link
               href="/epikoinonia?service=anazitisi"
-              className="group inline-flex items-center gap-3 text-sm text-gold-light"
+              className="group inline-flex min-h-[44px] items-center gap-3 text-sm text-gold-light"
             >
               <span className="relative">
                 Δείτε τις δυνατότητες
@@ -99,7 +99,7 @@ export function Properties() {
                         {item.tags.map((tag) => (
                           <li
                             key={tag}
-                            className="border border-white/[0.1] px-2.5 py-1 text-[11px] tracking-[0.04em] text-mist/60"
+                            className="border border-white/[0.1] px-2.5 py-1 text-xs tracking-[0.02em] text-mist/65 sm:text-[11px]"
                           >
                             {tag}
                           </li>
