@@ -78,7 +78,7 @@ export function ServiceProcess({
   );
 
   return (
-    <section ref={ref} className="overflow-hidden bg-charcoal text-ivory section-pad">
+    <section ref={ref} className="overflow-hidden bg-night-950 text-mist section-pad">
       <div className="container-site">
         <div
           className={cn(
@@ -88,7 +88,7 @@ export function ServiceProcess({
               : "translate-y-8 opacity-0",
           )}
         >
-          <p className="text-[11px] uppercase tracking-[0.22em] text-bronze">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-gold">
             Η προσέγγισή μας
           </p>
           <h2 className="display mt-4 text-[clamp(2.1rem,4vw,3.6rem)]">
@@ -98,12 +98,12 @@ export function ServiceProcess({
 
         <div className="relative mt-14 lg:mt-20">
           <div
-            className="pointer-events-none absolute left-0 top-5 hidden h-px w-full bg-ivory/15 lg:block"
+            className="pointer-events-none absolute left-0 top-5 hidden h-px w-full bg-night-850/15 lg:block"
             aria-hidden
           />
           <div
             className={cn(
-              "pointer-events-none absolute left-0 top-5 hidden h-px origin-left bg-bronze lg:block",
+              "pointer-events-none absolute left-0 top-5 hidden h-px origin-left bg-gold lg:block",
               "transition-transform duration-[1100ms] ease-premium",
               active || reduceMotion ? "scale-x-100" : "scale-x-0",
             )}
@@ -126,14 +126,14 @@ export function ServiceProcess({
                     : `${220 + index * 130}ms`,
                 }}
               >
-                <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center bg-charcoal font-serif text-lg text-bronze">
+                <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center bg-night-950 font-serif text-lg text-gold">
                   0{index + 1}
                 </span>
-                <h3 className="mt-6 font-serif text-xl tracking-[-0.02em] text-ivory">
+                <h3 className="mt-6 font-serif text-xl tracking-[-0.02em] text-mist">
                   {step.title}
                 </h3>
                 {step.description ? (
-                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivory/75">
+                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist/75">
                     {step.description}
                   </p>
                 ) : null}

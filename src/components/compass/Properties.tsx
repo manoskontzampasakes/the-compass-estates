@@ -5,7 +5,7 @@ import { homeImages } from "@/data/images";
 import { projects } from "@/data/projects";
 import { Reveal } from "@/components/shared/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
-import { Eyebrow, GoldButton, IndicativeTag } from "@/components/compass/ui";
+import { Eyebrow, GoldButton } from "@/components/compass/ui";
 
 const categories = [
   {
@@ -41,7 +41,7 @@ export function Properties() {
   return (
     <section
       id="akinita"
-      className="scroll-mt-24 border-t border-white/[0.06] bg-night-900 py-20 sm:py-28"
+      className="seam scroll-mt-24 py-20 sm:py-28"
     >
       <div className="container-site">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -88,7 +88,6 @@ export function Properties() {
                         className="object-cover transition-transform duration-[1200ms] ease-premium group-hover:scale-[1.05]"
                       />
                       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night-850 to-transparent" />
-                      <IndicativeTag className="right-3 top-3" />
                     </ImageReveal>
                     <div className="flex flex-1 flex-col px-6 pb-6 pt-2">
                       <div className="flex items-center gap-3.5">
@@ -122,26 +121,26 @@ export function Properties() {
   );
 }
 
-/** Selected work. Entries are placeholders until the company publishes real projects. */
+/** Project types the company takes on, each linking to its approach page. */
 export function SelectedProjects() {
   const items = projects.filter((project) => project.featured).slice(0, 3);
   const list = items.length >= 3 ? items : projects.slice(0, 3);
 
   return (
-    <section className="border-t border-white/[0.06] bg-night-850 py-20 sm:py-28">
+    <section className="seam bg-night-850/45 py-20 sm:py-28">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Eyebrow>Επιλεγμένα έργα</Eyebrow>
+            <Eyebrow>Τι δημιουργούμε</Eyebrow>
             <h2 className="h-display mt-5 text-[clamp(2.1rem,3.8vw,3.4rem)] text-mist">
-              Η κατεύθυνση των έργων μας
+              Έργα με χαρακτήρα και διάρκεια
             </h2>
           </Reveal>
           <Reveal delay={90} className="lg:col-span-5">
             <p className="text-[0.95rem] leading-[1.75] text-mist/65">
-              Ως νέα εταιρεία, παρουσιάζουμε εδώ την κατεύθυνση και τον τύπο των
-              έργων που αναλαμβάνουμε. Οι εικόνες είναι ενδεικτικές και θα
-              αντικατασταθούν με πραγματικά έργα μόλις ολοκληρωθούν.
+              Από τη νέα κατοικία έως το κτίριο κατοικιών και τον επαγγελματικό
+              χώρο, κάθε τύπος έργου έχει τις δικές του απαιτήσεις. Δείτε πώς
+              προσεγγίζουμε τον καθένα.
             </p>
           </Reveal>
         </div>
@@ -175,7 +174,6 @@ export function SelectedProjects() {
                       style={{ objectPosition: project.focal }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-night-950/90 via-night-950/20 to-transparent" />
-                    <IndicativeTag className="left-4 top-4" />
                     <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
                       <p className="eyebrow text-[10px]">{project.categoryLabel}</p>
                       <h3 className="mt-2 font-display text-[1.5rem] font-light text-mist lg:text-[1.8rem]">
@@ -194,7 +192,7 @@ export function SelectedProjects() {
         </ul>
 
         <Reveal className="mt-12 flex justify-center">
-          <GoldButton href="/erga">Όλα τα έργα</GoldButton>
+          <GoldButton href="/erga">Όλοι οι τύποι έργων</GoldButton>
         </Reveal>
       </div>
     </section>

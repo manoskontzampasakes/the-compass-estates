@@ -22,7 +22,7 @@ export function PageHero({
   cta?: { href: string; label: string };
 }) {
   return (
-    <section className="relative flex min-h-[34rem] items-end bg-charcoal lg:min-h-[72vh] lg:max-h-[820px]">
+    <section className="relative flex min-h-[34rem] items-end bg-night-950 lg:min-h-[72vh] lg:max-h-[820px]">
       <Image
         src={image}
         alt={imageAlt}
@@ -36,24 +36,24 @@ export function PageHero({
       <div className="container-site relative z-10 pb-12 pt-32 sm:pb-16 lg:pb-20">
         <Breadcrumbs items={crumbs} light />
         {eyebrow ? (
-          <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.28em] text-bronze">
+          <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.28em] text-gold">
             {eyebrow}
           </p>
         ) : null}
         <h1
-          className={`display max-w-4xl text-[clamp(2.6rem,6vw,5rem)] text-ivory ${eyebrow ? "mt-4" : "mt-6"}`}
+          className={`display max-w-4xl text-[clamp(2.6rem,6vw,5rem)] text-mist ${eyebrow ? "mt-4" : "mt-6"}`}
         >
           {title}
         </h1>
         {lede ? (
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-mist/85 sm:text-lg">
             {lede}
           </p>
         ) : null}
         {cta ? (
           <Link
             href={cta.href}
-            className="mt-8 inline-flex h-12 items-center bg-bronze px-6 text-sm font-medium tracking-wide text-charcoal transition-colors hover:bg-ivory"
+            className="mt-8 inline-flex h-12 items-center bg-gold px-6 text-sm font-medium tracking-wide text-night-950 transition-colors hover:brightness-110"
           >
             {cta.label}
           </Link>

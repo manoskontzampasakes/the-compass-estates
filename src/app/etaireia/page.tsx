@@ -30,7 +30,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="font-serif text-3xl leading-snug tracking-[-0.03em] sm:text-4xl">
@@ -38,7 +38,7 @@ export default function AboutPage() {
               ανθρώπους του.
             </h2>
           </div>
-          <div className="space-y-5 text-base leading-[1.75] text-muted lg:col-span-6 lg:col-start-7">
+          <div className="space-y-5 text-base leading-[1.75] text-mist/70 lg:col-span-6 lg:col-start-7">
             <p>
               Ένας χώρος δεν είναι απλώς μια κατασκευή. Είναι το περιβάλλον
               μέσα στο οποίο εκτυλίσσεται η καθημερινότητα, η εργασία και η ζωή.
@@ -57,7 +57,7 @@ export default function AboutPage() {
         </div>
 
         <div className="container-site mt-16 grid gap-4 lg:mt-24 lg:grid-cols-12">
-          <figure className="relative aspect-[4/5] overflow-hidden bg-charcoal lg:col-span-5">
+          <figure className="relative aspect-[4/5] overflow-hidden bg-night-950 lg:col-span-5">
             <Image
               src={images.about}
               alt="Εσωτερικό κατοικίας με ξύλο, ουδέτερα υφάσματα και φυσικό φως"
@@ -66,7 +66,7 @@ export default function AboutPage() {
               className="object-cover"
             />
           </figure>
-          <figure className="relative flex aspect-[4/5] items-end overflow-hidden bg-charcoal lg:col-span-7 lg:aspect-auto">
+          <figure className="relative flex aspect-[4/5] items-end overflow-hidden bg-night-950 lg:col-span-7 lg:aspect-auto">
             <Image
               src={images.aboutWide}
               alt="Κατοικία με μεγάλα υαλοστάσια και ήσυχη γεωμετρία"
@@ -74,15 +74,15 @@ export default function AboutPage() {
               sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-transparent" />
-            <figcaption className="relative z-10 max-w-md p-8 font-serif text-3xl leading-snug text-ivory sm:text-4xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-night-950/75 via-night-950/15 to-transparent" />
+            <figcaption className="relative z-10 max-w-md p-8 font-serif text-3xl leading-snug text-mist sm:text-4xl">
               {company.tagline}
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="bg-ivory section-pad">
+      <section className="bg-night-850/70 section-pad">
         <div className="container-site grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="display text-[clamp(2.1rem,4vw,3.6rem)]">
@@ -90,7 +90,7 @@ export default function AboutPage() {
               ερωτήσεις.
             </h2>
           </div>
-          <div className="space-y-5 text-base leading-[1.75] text-muted lg:col-span-6 lg:col-start-7">
+          <div className="space-y-5 text-base leading-[1.75] text-mist/70 lg:col-span-6 lg:col-start-7">
             <p>
               Ποιες ανάγκες πρέπει να καλυφθούν; Πώς χρησιμοποιείται ο χώρος;
               Ποιες δυνατότητες υπάρχουν; Ποιοι περιορισμοί πρέπει να ληφθούν
@@ -108,7 +108,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site">
           <h2 className="display max-w-2xl text-[clamp(2.1rem,4vw,3.4rem)]">
             Τι μας καθοδηγεί
@@ -119,7 +119,7 @@ export default function AboutPage() {
                 <h3 className="font-serif text-2xl tracking-[-0.03em]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
+                <p className="mt-3 text-sm leading-relaxed text-mist/70">
                   {item.description}
                 </p>
               </div>
@@ -130,23 +130,23 @@ export default function AboutPage() {
 
       <PrinciplesSection />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site max-w-3xl">
           <h2 className="display text-[clamp(2.1rem,4vw,3.5rem)]">
             Η κατεύθυνση έχει σημασία. Το αποτέλεσμα ακόμη περισσότερο.
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-muted">
+          <p className="mt-6 text-base leading-relaxed text-mist/70">
             Το THE COMPASS ESTATES δημιουργήθηκε γύρω από μια απλή ιδέα: κάθε
             ακίνητο αξίζει να εξετάζεται με βάση τις πραγματικές του
             δυνατότητες.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-muted">
+          <p className="mt-4 text-base leading-relaxed text-mist/70">
             Αυτός είναι ο τρόπος με τον οποίο προσεγγίζουμε κάθε νέα συζήτηση
             και κάθε πιθανό έργο.
           </p>
           <Link
             href="/epikoinonia"
-            className="mt-8 inline-flex h-12 items-center bg-charcoal px-6 text-sm font-medium tracking-wide text-ivory transition-colors hover:bg-bronze hover:text-charcoal"
+            className="mt-8 inline-flex h-12 items-center gold-fill px-6 text-sm font-medium tracking-wide text-night-950 transition-colors hover:brightness-110"
           >
             Ας γνωριστούμε
           </Link>

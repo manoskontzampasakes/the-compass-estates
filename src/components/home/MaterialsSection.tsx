@@ -6,17 +6,17 @@ import { ImageReveal } from "@/components/motion/ImageReveal";
 
 export function MaterialsSection() {
   return (
-    <section id="ylika" className="scroll-mt-24 bg-paper section-pad">
+    <section id="ylika" className="scroll-mt-24 bg-night-900/60 section-pad">
       <div className="container-site">
         <Reveal>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-bronze">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-gold">
             Η σημασία της λεπτομέρειας
           </p>
           <h2 className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.4vw,3.9rem)]">
             Η ποιότητα ενός χώρου βρίσκεται και σε όσα δεν φαίνονται με την
             πρώτη ματιά.
           </h2>
-          <div className="mt-5 max-w-2xl space-y-4 text-base leading-relaxed text-muted">
+          <div className="mt-5 max-w-2xl space-y-4 text-base leading-relaxed text-mist/70">
             <p>
               Οι επιφάνειες, οι υφές, τα υλικά, το φως και οι αναλογίες
               επηρεάζουν τον τρόπο που αντιλαμβανόμαστε έναν χώρο.
@@ -34,11 +34,11 @@ export function MaterialsSection() {
           </div>
           <Link
             href="/epikoinonia"
-            className="mt-8 inline-flex h-12 items-center bg-charcoal px-6 text-sm font-medium tracking-wide text-ivory transition-colors hover:bg-bronze hover:text-charcoal"
+            className="mt-8 inline-flex h-12 items-center gold-fill px-6 text-sm font-medium tracking-wide text-night-950 transition-colors hover:brightness-110"
           >
             Συζητήστε τις ιδέες σας
           </Link>
-          <p className="mt-4 text-sm text-muted">
+          <p className="mt-4 text-sm text-mist/70">
             Ενδεικτική βιβλιοθήκη επιφανειών. Δεν πρόκειται για κατάλογο
             προμηθευτών ή εγκεκριμένων υλικών της εταιρείας.
           </p>
@@ -51,7 +51,7 @@ export function MaterialsSection() {
                 <ImageReveal
                   wipe={index % 2 === 0 ? "up" : "left"}
                   delay={40}
-                  className="aspect-[4/3] bg-charcoal"
+                  className="aspect-[4/3] bg-night-950"
                 >
                   <Image
                     src={material.image}
@@ -64,10 +64,10 @@ export function MaterialsSection() {
                 <h3 className="mt-5 font-serif text-2xl tracking-[-0.03em]">
                   {material.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-relaxed text-mist/70">
                   {material.description}
                 </p>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-bronze">
+                <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-gold">
                   {material.application}
                 </p>
               </article>

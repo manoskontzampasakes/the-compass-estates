@@ -9,13 +9,13 @@
   --bronze: #a58b68;
   --sage: #777d70;
   --stone: #b8b5ae;
-  --background: #f7f6f2;
-  --foreground: #171a1d;
+  --background: #0e141b;
+  --foreground: #ece7de;
 }
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #a58b68 #e9e4da;
+  scrollbar-color: #a8865a #0e141b;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -43,12 +43,12 @@ body {
 }
 
 ::selection {
-  background: rgba(165, 139, 104, 0.35);
-  color: #171a1d;
+  background: rgba(201, 166, 117, 0.35);
+  color: #ece7de;
 }
 
 :focus-visible {
-  outline: 2px solid #a58b68;
+  outline: 2px solid #c9a675;
   outline-offset: 3px;
 }
 
@@ -66,7 +66,7 @@ body {
   }
 
   .display {
-    @apply font-serif font-medium tracking-[-0.03em] text-balance leading-[0.96];
+    @apply font-display font-light tracking-[-0.02em] text-balance leading-[1.05];
   }
 }
 
@@ -251,4 +251,34 @@ body {
   .page-enter {
     animation: none;
   }
+}
+
+@keyframes map-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Soft seam between sections: a hairline that fades out at both ends. */
+.seam {
+  position: relative;
+}
+.seam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1200px, 86vw);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(201, 166, 117, 0.28), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pulse { animation: none; opacity: 0.5; }
 }

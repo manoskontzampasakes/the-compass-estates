@@ -14,17 +14,17 @@ const spans = [
 
 export function ServicesSection() {
   return (
-    <section id="ypiresies" className="scroll-mt-24 bg-ivory section-pad">
+    <section id="ypiresies" className="scroll-mt-24 bg-night-850/70 section-pad">
       <div className="container-site">
         <Reveal>
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-bronze">
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold">
             Τι κάνουμε
           </p>
           <h2 className="display mt-4 max-w-3xl text-[clamp(2.3rem,4.6vw,4.15rem)]">
             Οι δυνατότητες ενός ακινήτου δεν σταματούν σε αυτό που βλέπουμε
             σήμερα.
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-mist/70">
             Αναλαμβάνουμε έργα που αφορούν τη δημιουργία, την κατασκευή και την
             αναβάθμιση χώρων, με προσέγγιση προσαρμοσμένη στις ανάγκες και στα
             χαρακτηριστικά κάθε ακινήτου.
@@ -40,7 +40,7 @@ export function ServicesSection() {
             >
               <Link
                 href={service.href}
-                className="group relative flex h-full min-h-[22rem] overflow-hidden bg-charcoal text-ivory"
+                className="group relative flex h-full min-h-[22rem] overflow-hidden bg-night-950 text-mist"
                 aria-label={`Προβολή λεπτομερειών υπηρεσίας: ${service.title}`}
               >
                 <Image
@@ -55,19 +55,19 @@ export function ServicesSection() {
                   className="object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.04]"
                   style={{ objectPosition: service.focal }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/15 to-charcoal/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/15 to-night-950/10" />
                 <div className="relative z-10 mt-auto flex w-full items-end justify-between gap-6 p-6 sm:p-8">
                   <div>
-                    <p className="font-serif text-2xl text-bronze">
+                    <p className="font-serif text-2xl text-gold">
                       {service.index}
                     </p>
                     <h3 className="mt-3 font-serif text-3xl leading-none tracking-[-0.03em] sm:text-4xl">
                       {service.title}
                     </h3>
-                    <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/80">
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-mist/80">
                       {service.summary}
                     </p>
-                    <span className="mt-4 inline-flex items-center gap-2 text-sm text-ivory/90">
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm text-mist/90">
                       Ανακαλύψτε περισσότερα
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -75,7 +75,7 @@ export function ServicesSection() {
                       />
                     </span>
                   </div>
-                  <span className="mb-1 inline-flex h-11 w-11 shrink-0 items-center justify-center border border-ivory/40 transition-all duration-400 ease-premium group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-bronze group-hover:bg-bronze group-hover:text-charcoal">
+                  <span className="mb-1 inline-flex h-11 w-11 shrink-0 items-center justify-center border border-mist/40 transition-all duration-400 ease-premium group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold group-hover:bg-gold group-hover:text-mist">
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.25} />
                   </span>
                 </div>

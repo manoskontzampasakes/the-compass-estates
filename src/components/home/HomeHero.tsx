@@ -64,7 +64,7 @@ export function HomeHero() {
   }, [reduced]);
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-charcoal text-ivory">
+    <section className="relative min-h-[100svh] overflow-hidden bg-night-950 text-mist">
       <div className="absolute inset-0">
         <div
           ref={frame}
@@ -92,7 +92,7 @@ export function HomeHero() {
         <div className="container-site pb-12 pt-28 sm:pb-16 lg:pb-20">
           <p
             className={cn(
-              "text-[11px] font-medium uppercase tracking-[0.32em] text-ivory/80 transition-[opacity,transform] ease-premium",
+              "text-[11px] font-medium uppercase tracking-[0.32em] text-mist/80 transition-[opacity,transform] ease-premium",
               entered || reduced
                 ? "translate-y-0 opacity-100"
                 : "translate-y-4 opacity-0",
@@ -109,13 +109,13 @@ export function HomeHero() {
             as="h1"
             active={entered}
             delay={280}
-            className="display mt-5 max-w-[18ch] text-[clamp(2.5rem,6.4vw,5rem)] text-ivory"
+            className="display mt-5 max-w-[18ch] text-[clamp(2.5rem,6.4vw,5rem)] text-mist"
             lines={["Από μια ιδέα", "στη σχεδιασμένη υλοποίηση."]}
           />
 
           <p
             className={cn(
-              "mt-6 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg transition-[opacity,transform] ease-premium",
+              "mt-6 max-w-xl text-base leading-relaxed text-mist/85 sm:text-lg transition-[opacity,transform] ease-premium",
               entered || reduced
                 ? "translate-y-0 opacity-100"
                 : "translate-y-5 opacity-0",
@@ -131,7 +131,7 @@ export function HomeHero() {
           </p>
           <p
             className={cn(
-              "mt-3 max-w-xl text-sm leading-relaxed text-ivory/70 transition-opacity ease-premium",
+              "mt-3 max-w-xl text-sm leading-relaxed text-mist/70 transition-opacity ease-premium",
               entered || reduced ? "opacity-100" : "opacity-0",
             )}
             style={{
@@ -157,20 +157,20 @@ export function HomeHero() {
           >
             <Link
               href="/epikoinonia"
-              className="inline-flex h-12 items-center justify-center bg-bronze px-6 text-sm font-medium tracking-wide text-charcoal transition-colors duration-300 hover:bg-ivory"
+              className="inline-flex h-12 items-center justify-center bg-gold px-6 text-sm font-medium tracking-wide text-night-950 transition-colors duration-300 hover:brightness-110"
             >
               Συζητήστε το έργο σας
             </Link>
             <Link
               href="/etaireia"
-              className="inline-flex h-12 items-center justify-center border border-ivory/50 px-6 text-sm font-medium tracking-wide text-ivory transition-colors duration-300 hover:border-ivory hover:bg-ivory hover:text-charcoal"
+              className="inline-flex h-12 items-center justify-center border border-mist/50 px-6 text-sm font-medium tracking-wide text-mist transition-colors duration-300 hover:border-mist hover:bg-night-850/70 hover:text-mist"
             >
               Ανακαλύψτε την προσέγγισή μας
             </Link>
           </div>
           <p
             className={cn(
-              "mt-5 text-[11px] uppercase tracking-[0.22em] text-ivory/55 transition-opacity",
+              "mt-5 text-[11px] uppercase tracking-[0.22em] text-mist/55 transition-opacity",
               entered || reduced ? "opacity-100" : "opacity-0",
             )}
             style={{ transitionDelay: reduced ? undefined : "900ms" }}

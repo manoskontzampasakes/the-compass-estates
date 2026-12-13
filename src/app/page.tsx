@@ -2,7 +2,8 @@ import { Hero } from "@/components/compass/Hero";
 import { Intro, VisitorPaths } from "@/components/compass/Intro";
 import { Lifecycle } from "@/components/compass/Lifecycle";
 import { Properties, SelectedProjects } from "@/components/compass/Properties";
-import { AreaMap, Owners } from "@/components/compass/Owners";
+import { Owners } from "@/components/compass/Owners";
+import { AtticaMap } from "@/components/compass/AtticaMap";
 import { Approach, Faq, FinalCta, Journal } from "@/components/compass/Closing";
 import { createMetadata } from "@/lib/seo";
 
@@ -16,7 +17,7 @@ export const metadata = createMetadata({
 
 export default function HomePage() {
   return (
-    <div className="bg-night-900 text-mist">
+    <div className="text-mist">
       <Hero />
       <VisitorPaths />
       <Intro />
@@ -24,7 +25,7 @@ export default function HomePage() {
       <Properties />
       <SelectedProjects />
       <Owners />
-      <AreaMap />
+      <AtticaMap />
       <Approach />
       <Journal />
       <Faq />

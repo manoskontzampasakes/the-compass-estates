@@ -44,7 +44,7 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        serif: ["var(--font-display)", "Georgia", "serif"],
+        serif: ["var(--font-manrope)", "system-ui", "sans-serif"],
         display: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       maxWidth: {

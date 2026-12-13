@@ -5,9 +5,9 @@ import { images } from "@/data/images";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Έργα & Κατευθύνσεις",
+  title: "Έργα",
   description:
-    "Εξερευνήστε ενδεικτικές κατευθύνσεις κατασκευής, κατοικιών, κτιρίων και αναβαθμίσεων χώρων.",
+    "Οι τύποι έργων που αναλαμβάνει η THE COMPASS ESTATES: κατοικίες, κτίρια κατοικιών, αναβαθμίσεις και επαγγελματικοί χώροι.",
   path: "/erga",
   image: images.projectsHero,
 });
@@ -17,22 +17,21 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="Projects & Possibilities"
-        title="Ενδεικτικές κατευθύνσεις για χώρους με προοπτική."
+        title="Έργα με χαρακτήρα και διάρκεια."
         lede="Κάθε έργο διαμορφώνεται από τις ανάγκες, τα χαρακτηριστικά και τον σκοπό του ακινήτου. Εξερευνήστε διαφορετικές κατευθύνσεις κατασκευής και αναβάθμισης, από κατοικίες έως κτιριακούς και επαγγελματικούς χώρους."
         image={images.projectsHero}
-        imageAlt="Κατοικία με κεραμοσκεπή και ήσυχο κήπο, ενδεικτική φωτογραφία"
+        imageAlt="Κατοικία με κεραμοσκεπή και ήσυχο κήπο"
         crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Έργα" },
         ]}
       />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site">
-          <p className="max-w-2xl text-base leading-relaxed text-muted">
-            Διαφορετικοί χώροι. Διαφορετικές δυνατότητες. Οι εικόνες και οι
-            παρουσιάσεις αποτελούν ενδεικτικό υλικό και δεν παρουσιάζονται ως
-            ολοκληρωμένα έργα της εταιρείας.
+          <p className="max-w-2xl text-base leading-relaxed text-mist/70">
+            Διαφορετικοί χώροι, διαφορετικές δυνατότητες. Δείτε πώς
+            προσεγγίζουμε κάθε τύπο έργου, από την ιδέα ως την παράδοση.
           </p>
           <div className="mt-10">
             <ProjectBrowser />

@@ -12,13 +12,13 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "rounded-xl border border-dashed border-charcoal/15 bg-surface px-6 py-16 text-center",
+        "rounded-xl border border-dashed border-white/15 bg-night-850/70 px-6 py-16 text-center",
         className,
       )}
     >
-      <h3 className="text-lg font-semibold text-charcoal">{title}</h3>
+      <h3 className="text-lg font-semibold text-mist">{title}</h3>
       {description ? (
-        <p className="mt-2 text-sm text-muted max-w-md mx-auto">{description}</p>
+        <p className="mt-2 text-sm text-mist/70 max-w-md mx-auto">{description}</p>
       ) : null}
     </div>
   );

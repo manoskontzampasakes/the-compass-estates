@@ -84,23 +84,23 @@ export function QuoteRequestForm({
     return (
       <div
         className={cn(
-          "border border-bronze/40 bg-ivory p-8 text-center",
+          "border border-gold/40 bg-night-850/70 p-8 text-center",
           className,
         )}
         role="status"
       >
-        <CheckCircle2 className="mx-auto h-10 w-10 text-bronze" strokeWidth={1.25} />
-        <h3 className="mt-4 font-serif text-3xl text-charcoal">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-gold" strokeWidth={1.25} />
+        <h3 className="mt-4 font-serif text-3xl text-mist">
           Το αίτημά σας καταχωρήθηκε.
         </h3>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-3 text-sm text-mist/70">
           Σας ευχαριστούμε για την επικοινωνία. Το μήνυμά σας παραλήφθηκε και θα
           εξετάσουμε τις πληροφορίες που μας στείλατε.
         </p>
         {reference ? (
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-sm text-mist/70">
             Αριθμός αναφοράς:{" "}
-            <span className="font-semibold text-charcoal">{reference}</span>
+            <span className="font-semibold text-mist">{reference}</span>
           </p>
         ) : null}
         <Button
@@ -121,7 +121,7 @@ export function QuoteRequestForm({
     <form
       onSubmit={onSubmit}
       className={cn(
-        "relative border border-charcoal/10 bg-paper p-5 sm:p-8",
+        "relative border border-white/10 bg-night-900/60 p-5 sm:p-8",
         compact && "border-0 p-0 shadow-none",
         className,
       )}
@@ -129,10 +129,10 @@ export function QuoteRequestForm({
     >
       {!compact ? (
         <div className="mb-6">
-          <h3 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+          <h3 className="font-serif text-3xl tracking-[-0.03em] text-mist">
             Περιγράψτε μας το έργο σας.
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-mist/70">
             Συμπληρώστε τα παρακάτω στοιχεία και δώστε μας μια πρώτη εικόνα για
             αυτό που θέλετε να δημιουργήσετε.
           </p>
@@ -202,7 +202,7 @@ export function QuoteRequestForm({
             required
             key={defaultService ?? "none"}
             defaultValue={defaultService ?? ""}
-            className="flex h-12 w-full border border-charcoal/15 bg-paper px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-sm text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
             aria-invalid={!!fieldErrors.serviceCategory}
           >
             <option value="" disabled>
@@ -225,7 +225,7 @@ export function QuoteRequestForm({
             name="projectStage"
             key={defaultStage ?? "stage"}
             defaultValue={defaultStage ?? ""}
-            className="flex h-12 w-full border border-charcoal/15 bg-paper px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-sm text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
             aria-invalid={!!fieldErrors.projectStage}
           >
             <option value="">Επιλέξτε μια επιλογή</option>
@@ -247,7 +247,7 @@ export function QuoteRequestForm({
             name="budget"
             key={defaultBudget ?? "budget"}
             defaultValue={defaultBudget ?? ""}
-            className="flex h-12 w-full border border-charcoal/15 bg-paper px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+            className="flex h-12 w-full border border-white/15 bg-night-900/60 px-4 text-sm text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
             aria-invalid={!!fieldErrors.budget}
           >
             {budgetOptions.map((opt) => (
@@ -285,9 +285,9 @@ export function QuoteRequestForm({
             type="file"
             accept="image/jpeg,image/png,image/webp,application/pdf"
             multiple
-            className="pt-2.5 file:mr-3 file:rounded file:border-0 file:bg-surface file:px-3 file:py-1 file:text-xs file:font-semibold"
+            className="pt-2.5 file:mr-3 file:rounded file:border-0 file:bg-night-850/70 file:px-3 file:py-1 file:text-xs file:font-semibold"
           />
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 text-xs text-mist/70">
             Ανεβάστε φωτογραφίες, σχέδια ή σχετικά έγγραφα. Μπορείτε να
             επισυνάψετε υλικό που βοηθά στην κατανόηση του ακινήτου ή του έργου
             σας. Έως 5 αρχεία · JPG, PNG, WEBP ή PDF · μέγ. 5MB το καθένα.
@@ -300,19 +300,19 @@ export function QuoteRequestForm({
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <label className="mt-5 flex items-start gap-3 text-sm text-charcoal">
+      <label className="mt-5 flex items-start gap-3 text-sm text-mist">
         <input
           type="checkbox"
           name="privacyConsent"
           value="true"
           required
-          className="mt-1 h-4 w-4 border-charcoal/30 accent-bronze"
+          className="mt-1 h-4 w-4 border-white/30 accent-bronze"
         />
         <span>
           Έχω διαβάσει και αποδέχομαι την{" "}
           <Link
             href="/politiki-aporritou"
-            className="underline decoration-bronze underline-offset-4"
+            className="underline decoration-gold underline-offset-4"
           >
             Πολιτική Απορρήτου
           </Link>{" "}

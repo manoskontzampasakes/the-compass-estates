@@ -4,22 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium tracking-wide transition-colors duration-300 ease-premium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium tracking-wide transition-colors duration-300 ease-premium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         brand:
-          "bg-bronze text-charcoal hover:bg-bronze-deep",
+          "bg-gold text-night-950 hover:bg-gold-deep",
         gold:
-          "bg-bronze text-charcoal hover:bg-bronze-deep",
+          "bg-gold text-night-950 hover:bg-gold-deep",
         outline:
-          "border border-ivory/70 bg-transparent text-ivory hover:bg-ivory hover:text-charcoal",
-        dark: "bg-charcoal text-ivory hover:bg-bronze hover:text-charcoal",
-        ghost: "bg-transparent text-charcoal hover:bg-ivory",
+          "border border-mist/70 bg-transparent text-mist hover:bg-night-850/70 hover:text-mist",
+        dark: "gold-fill text-night-950 hover:brightness-110",
+        ghost: "bg-transparent text-mist hover:bg-night-850/70",
         outlineDark:
-          "border border-charcoal/20 bg-transparent text-charcoal hover:border-bronze",
+          "border border-white/20 bg-transparent text-mist hover:border-gold",
         outlineBrand:
-          "border border-bronze bg-transparent text-charcoal hover:bg-bronze",
+          "border border-gold bg-transparent text-night-950 hover:bg-gold",
       },
       size: {
         default: "h-12 px-6 py-3",

@@ -6,7 +6,7 @@ import { ImageReveal } from "@/components/motion/ImageReveal";
 
 export function ClosingSection() {
   return (
-    <section className="bg-paper">
+    <section className="bg-night-900/60">
       <div className="grid lg:grid-cols-2">
         <div className="flex flex-col justify-end px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
           <div className="mx-auto w-full max-w-xl lg:ml-auto">
@@ -14,13 +14,13 @@ export function ClosingSection() {
               <h2 className="display text-[clamp(2.3rem,4.4vw,4rem)]">
                 Η επόμενη ιδέα σας μπορεί να ξεκινήσει εδώ.
               </h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
+              <p className="mt-6 max-w-md text-base leading-relaxed text-mist/70">
                 Πείτε μας τι έχετε στο μυαλό σας. Θα χαρούμε να γνωρίσουμε το
                 έργο σας και να συζητήσουμε τις δυνατότητές του.
               </p>
               <Link
                 href="/epikoinonia"
-                className="mt-8 inline-flex h-12 items-center bg-charcoal px-6 text-sm font-medium tracking-wide text-ivory transition-colors duration-300 hover:bg-bronze hover:text-charcoal"
+                className="mt-8 inline-flex h-12 items-center gold-fill px-6 text-sm font-medium tracking-wide text-night-950 transition-colors duration-300 hover:brightness-110"
               >
                 Επικοινωνήστε μαζί μας
               </Link>

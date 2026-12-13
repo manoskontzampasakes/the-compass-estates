@@ -46,7 +46,7 @@ const paths = [
 
 export function VisitorPaths() {
   return (
-    <section aria-label="Πώς μπορούμε να βοηθήσουμε" className="bg-night-900 pb-6 pt-14 sm:pt-16">
+    <section aria-label="Πώς μπορούμε να βοηθήσουμε" className="pb-6 pt-14 sm:pt-16">
       <div className="container-site">
         <ul className="grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
           {paths.map((path, index) => {
@@ -93,7 +93,7 @@ export function VisitorPaths() {
 
 export function Intro() {
   return (
-    <section id="eisagosi" className="relative scroll-mt-24 bg-night-900 py-20 sm:py-28 lg:py-32">
+    <section id="eisagosi" className="relative scroll-mt-24 py-20 sm:py-28 lg:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-0">
         <ImageReveal
           wipe="right"

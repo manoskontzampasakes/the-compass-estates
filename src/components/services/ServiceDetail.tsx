@@ -35,19 +35,19 @@ export function ServiceDetail({
         ]}
       />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
-            <p className="font-serif text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.25] tracking-[-0.03em] text-charcoal">
+            <p className="font-serif text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.25] tracking-[-0.03em] text-mist">
               {service.description}
             </p>
             <div className="mt-10 space-y-10">
               {service.detail.map((section, index) => (
                 <div key={section.title}>
-                  <p className="font-serif text-bronze">
+                  <p className="font-serif text-gold">
                     0{index + 1} — {section.title}
                   </p>
-                  <p className="mt-3 text-base leading-[1.8] text-muted">
+                  <p className="mt-3 text-base leading-[1.8] text-mist/70">
                     {section.body}
                   </p>
                 </div>
@@ -57,16 +57,16 @@ export function ServiceDetail({
 
           <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9">
             <Reveal delay={120}>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-bronze">
-                Ενδεικτικό αντικείμενο
+              <p className="text-[11px] uppercase tracking-[0.22em] text-gold">
+                Τι περιλαμβάνει
               </p>
               <ul className="mt-6">
                 {service.applications.map((item, index) => (
                   <li
                     key={item}
-                    className="flex gap-4 border-t border-charcoal/12 py-4 text-[15px] leading-snug text-charcoal"
+                    className="flex gap-4 border-t border-white/12 py-4 text-[15px] leading-snug text-mist"
                   >
-                    <span className="font-serif text-bronze">
+                    <span className="font-serif text-gold">
                       0{index + 1}
                     </span>
                     <span>{item}</span>
@@ -75,11 +75,11 @@ export function ServiceDetail({
               </ul>
               <Link
                 href={`/epikoinonia?service=${service.slug}`}
-                className="mt-8 inline-flex h-12 w-full items-center justify-center bg-charcoal px-6 text-sm font-medium tracking-wide text-ivory transition-colors hover:bg-bronze hover:text-charcoal sm:w-auto"
+                className="mt-8 inline-flex h-12 w-full items-center justify-center gold-fill px-6 text-sm font-medium tracking-wide text-night-950 transition-colors hover:brightness-110 sm:w-auto"
               >
                 {service.ctaLabel}
               </Link>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
+              <p className="mt-4 text-sm leading-relaxed text-mist/70">
                 Περιγράψτε τον χώρο και το εύρος. Θα δούμε μαζί αν αυτό το έργο
                 μας αφορά.
               </p>
@@ -90,22 +90,22 @@ export function ServiceDetail({
 
       <ServiceProcess steps={service.process} />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <h2 className="display max-w-xl text-[clamp(2rem,4vw,3.5rem)]">
                 Οπτική κατεύθυνση
               </h2>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">
-                Ενδεικτικές εικόνες για το χαρακτήρα της υπηρεσίας. Δεν
-                αντιστοιχούν σε συγκεκριμένο έργο.
+              <p className="max-w-sm text-sm leading-relaxed text-mist/70">
+                Η αισθητική και η ποιότητα που επιδιώκουμε σε κάθε έργο
+                αυτής της κατηγορίας.
               </p>
             </div>
           </Reveal>
 
           <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-12 lg:gap-5">
-            <Reveal className="relative min-h-[22rem] overflow-hidden bg-charcoal lg:col-span-7 lg:min-h-[34rem]">
+            <Reveal className="relative min-h-[22rem] overflow-hidden bg-night-950 lg:col-span-7 lg:min-h-[34rem]">
               <Image
                 src={service.gallery[0]?.src ?? service.image}
                 alt={service.gallery[0]?.alt ?? service.imageAlt}
@@ -122,7 +122,7 @@ export function ServiceDetail({
                 <Reveal
                   key={image.src}
                   delay={80 + index * 80}
-                  className="relative min-h-[16rem] overflow-hidden bg-charcoal lg:min-h-[16.25rem]"
+                  className="relative min-h-[16rem] overflow-hidden bg-night-950 lg:min-h-[16.25rem]"
                 >
                   <Image
                     src={image.src}
@@ -138,13 +138,13 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="bg-ivory section-pad">
+      <section className="bg-night-850/70 section-pad">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 className="display text-[clamp(2rem,3.5vw,3.25rem)]">
               Συχνές ερωτήσεις
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist/70">
               Οι απαντήσεις είναι κατευθυντήριες. Το ακριβές εύρος ορίζεται μετά
               την αξιολόγηση κάθε χώρου.
             </p>
@@ -155,7 +155,7 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site">
           <Reveal>
             <div className="flex items-end justify-between gap-6">
@@ -164,7 +164,7 @@ export function ServiceDetail({
               </h2>
               <Link
                 href="/ypiresies"
-                className="hidden items-center gap-2 text-sm tracking-wide text-charcoal sm:inline-flex"
+                className="hidden items-center gap-2 text-sm tracking-wide text-mist sm:inline-flex"
               >
                 Όλες
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.25} />
@@ -177,7 +177,7 @@ export function ServiceDetail({
               <Reveal key={item.slug} delay={index * 70}>
                 <Link
                   href={item.href}
-                  className="group relative block min-h-[22rem] overflow-hidden bg-charcoal text-ivory"
+                  className="group relative block min-h-[22rem] overflow-hidden bg-night-950 text-mist"
                 >
                   <Image
                     src={item.image}
@@ -187,13 +187,13 @@ export function ServiceDetail({
                     className="object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.04]"
                     style={{ objectPosition: item.focal }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/15 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night-950/85 via-night-950/15 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="font-serif text-xl text-bronze">{item.index}</p>
+                    <p className="font-serif text-xl text-gold">{item.index}</p>
                     <h3 className="mt-2 font-serif text-2xl tracking-[-0.03em]">
                       {item.shortTitle}
                     </h3>
-                    <p className="mt-3 line-clamp-2 text-sm text-ivory/75">
+                    <p className="mt-3 line-clamp-2 text-sm text-mist/75">
                       {item.summary}
                     </p>
                   </div>

@@ -87,7 +87,7 @@ export function Hero() {
   });
 
   return (
-    <section className="relative isolate overflow-hidden bg-night-900 text-mist">
+    <section className="relative isolate overflow-hidden text-mist">
       <div className="relative">
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <div

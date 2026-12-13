@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, placeholderContact } from "@/data/company";
+import { company } from "@/data/company";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -10,16 +10,16 @@ export const metadata = createMetadata({
 });
 
 export default function PrivacyPage() {
-  const email = company.email ?? placeholderContact.email;
+  const email = company.email ?? "μέσω της φόρμας επικοινωνίας";
 
   return (
-    <article className="bg-paper pb-24 pt-28 sm:pt-32">
+    <article className="bg-night-900/60 pb-24 pt-28 sm:pt-32">
       <div className="container-site">
         <div className="max-w-3xl">
           <h1 className="display text-[clamp(2.4rem,5vw,4.2rem)]">
             Πολιτική Απορρήτου
           </h1>
-          <div className="mt-10 space-y-8 text-base leading-relaxed text-muted">
+          <div className="mt-10 space-y-8 text-base leading-relaxed text-mist/70">
             <p>
               Η προστασία των προσωπικών σας δεδομένων είναι σημαντική. Η
               παρούσα πολιτική περιγράφει τον τρόπο με τον οποίο συλλέγονται και
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
             </p>
 
             <section>
-              <h2 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+              <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
                 01 — Ποια δεδομένα συλλέγονται
               </h2>
               <p className="mt-3">
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+              <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
                 02 — Γιατί χρησιμοποιούνται τα δεδομένα
               </h2>
               <p className="mt-3">Τα στοιχεία που παρέχετε μπορούν να χρησιμοποιηθούν για:</p>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+              <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
                 03 — Προστασία και πρόσβαση
               </h2>
               <p className="mt-3">
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+              <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
                 04 — Δικαιώματα χρήστη
               </h2>
               <p className="mt-3">
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl tracking-[-0.03em] text-charcoal">
+              <h2 className="font-serif text-3xl tracking-[-0.03em] text-mist">
                 05 — Επικοινωνία
               </h2>
               <p className="mt-3">
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
                     στο{" "}
                     <a
                       href={`mailto:${email}`}
-                      className="text-charcoal underline decoration-bronze underline-offset-4"
+                      className="text-mist underline decoration-gold underline-offset-4"
                     >
                       {email}
                     </a>
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <p className="border-t border-charcoal/10 pt-6 text-sm">
+            <p className="border-t border-white/10 pt-6 text-sm">
               Το παρόν κείμενο αποτελεί αρχικό περιεχόμενο και όχι επιβεβαιωμένη
               νομική γνωμάτευση. Πριν από οριστική δημοσίευση απαιτείται νομικός
               έλεγχος, επιβεβαίωση των πραγματικών ροών δεδομένων και συμπλήρωση
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
             <p>
               <Link
                 href="/epikoinonia"
-                className="text-charcoal underline decoration-bronze underline-offset-4"
+                className="text-mist underline decoration-gold underline-offset-4"
               >
                 Επιστροφή στην επικοινωνία
               </Link>

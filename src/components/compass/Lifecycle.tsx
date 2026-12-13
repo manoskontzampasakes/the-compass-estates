@@ -40,7 +40,7 @@ export function Lifecycle() {
   const [ref, active] = useInViewOnce<HTMLOListElement>(0.2);
 
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.06] bg-night-850 py-20 sm:py-28 lg:py-0">
+    <section className="relative overflow-hidden seam bg-night-850/45 py-20 sm:py-28 lg:py-0">
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[34%] lg:block">
         <Image
           src={homeImages.lifecycle}

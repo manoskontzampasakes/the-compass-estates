@@ -27,8 +27,8 @@ export function ProjectBrowser() {
               className={cn(
                 "h-11 shrink-0 border px-4 text-sm transition-colors",
                 selected
-                  ? "border-charcoal bg-charcoal text-ivory"
-                  : "border-charcoal/20 bg-transparent text-charcoal hover:border-bronze",
+                  ? "border-white/20 bg-night-950 text-mist"
+                  : "border-white/20 bg-transparent text-mist hover:border-gold",
               )}
             >
               {item.label}

@@ -19,15 +19,18 @@ export const images = {
   companyHero: photo("photo-1564013799919-ab600027ffc6", 2000),
 } as const;
 
-/** Homepage imagery derived from the approved design comps (indicative). */
+/** Homepage imagery. Hero and intro come from the approved comps; the rest is licensed photography (Unsplash License). */
 export const homeImages = {
   hero: "/images/home/hero.jpg",
   about: "/images/home/about.jpg",
-  lifecycle: "/images/home/lifecycle.jpg",
-  homes: "/images/home/card-homes.jpg",
-  apartments: "/images/home/card-apartments.jpg",
-  commercial: "/images/home/card-commercial.jpg",
-  map: "/images/home/attica-map.jpg",
-  services: "/images/home/services.jpg",
-  cta: "/images/home/cta.jpg",
+  lifecycle: photo("photo-1786624828906-4d18ef19db66", 1600),
+  homes: photo("photo-1762180075273-0527bdc7fa85", 1200),
+  apartments: photo("photo-1757780993465-7f1923296763", 1200),
+  commercial: photo("photo-1760246964044-1384f71665b9", 1400),
+  services: photo("photo-1767854507594-424e6a844672", 1400),
+  owners: photo("photo-1749290756646-79266d27153a", 1800),
+  cta: photo("photo-1557686583-560ae7baba2a", 2400),
+  journalDevelopment: photo("photo-1730363856885-6f21a0b3a4ca", 1400),
+  journalOwners: photo("photo-1781888688940-5730c3fd5baf", 1400),
+  journalManagement: photo("photo-1758612853656-def5033bccb5", 1400),
 } as const;

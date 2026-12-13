@@ -124,28 +124,28 @@ export function ProjectDiscovery() {
       : answers.area.trim().length >= 2;
 
   return (
-    <section id="anakalypsi" className="scroll-mt-24 bg-charcoal text-ivory section-pad">
+    <section id="anakalypsi" className="scroll-mt-24 bg-night-950 text-mist section-pad">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-bronze">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-gold">
             Ας βρούμε την κατεύθυνση
           </p>
           <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3.8rem)]">
             Έχετε ένα ακίνητο ή μια ιδέα;
           </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-ivory/75">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-mist/75">
             Δεν χρειάζεται να έχετε όλες τις απαντήσεις από την αρχή. Αρκεί να
             γνωρίζετε τι θα θέλατε να αλλάξει, να δημιουργηθεί ή να αξιοποιηθεί.
           </p>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-ivory/75">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-mist/75">
             Πείτε μας λίγα λόγια για το έργο σας και ας ξεκινήσουμε από εκεί.
           </p>
         </Reveal>
 
         <Reveal delay={100} className="lg:col-span-7">
-          <div className="border border-ivory/15 bg-charcoal/40 p-5 sm:p-8">
+          <div className="border border-mist/15 bg-night-950/40 p-5 sm:p-8">
             <div
-              className="h-px w-full bg-ivory/15"
+              className="h-px w-full bg-night-850/15"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
@@ -153,11 +153,11 @@ export function ProjectDiscovery() {
               aria-label="Πρόοδος"
             >
               <div
-                className="h-px origin-left bg-bronze transition-transform duration-500 ease-premium"
+                className="h-px origin-left bg-gold transition-transform duration-500 ease-premium"
                 style={{ transform: `scaleX(${progress / 100})` }}
               />
             </div>
-            <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-ivory/55">
+            <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-mist/55">
               Βήμα {Math.min(step + 1, steps.length + 1)} από {steps.length + 1}
             </p>
 
@@ -183,8 +183,8 @@ export function ProjectDiscovery() {
                         className={cn(
                           "min-h-14 border px-4 py-3 text-left text-sm transition-colors duration-300",
                           isActive
-                            ? "border-bronze bg-bronze/15 text-ivory"
-                            : "border-ivory/20 text-ivory/85 hover:border-ivory/45",
+                            ? "border-gold bg-gold/15 text-night-950"
+                            : "border-mist/20 text-mist/85 hover:border-mist/45",
                         )}
                       >
                         {option.label}
@@ -199,7 +199,7 @@ export function ProjectDiscovery() {
                   Περιγράψτε το έργο σας
                 </h3>
                 <label
-                  className="mt-6 block text-sm text-ivory/70"
+                  className="mt-6 block text-sm text-mist/70"
                   htmlFor="discovery-area"
                 >
                   Περιοχή ακινήτου
@@ -210,12 +210,12 @@ export function ProjectDiscovery() {
                   onChange={(event) =>
                     setAnswers((prev) => ({ ...prev, area: event.target.value }))
                   }
-                  className="mt-2 h-12 w-full border border-ivory/20 bg-transparent px-4 text-sm text-ivory placeholder:text-ivory/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+                  className="mt-2 h-12 w-full border border-mist/20 bg-transparent px-4 text-sm text-mist placeholder:text-mist/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
                   placeholder="Πόλη ή περιοχή"
                   autoComplete="address-level2"
                 />
                 <label
-                  className="mt-5 block text-sm text-ivory/70"
+                  className="mt-5 block text-sm text-mist/70"
                   htmlFor="discovery-notes"
                 >
                   Σύντομη περιγραφή (προαιρετικό)
@@ -227,10 +227,10 @@ export function ProjectDiscovery() {
                     setAnswers((prev) => ({ ...prev, notes: event.target.value }))
                   }
                   rows={4}
-                  className="mt-2 w-full border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50"
+                  className="mt-2 w-full border border-mist/20 bg-transparent px-4 py-3 text-sm text-mist placeholder:text-mist/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
                   placeholder="Περιγράψτε μας την ιδέα σας, τις ανάγκες σας και ό,τι θεωρείτε σημαντικό να γνωρίζουμε..."
                 />
-                <div className="mt-6 border border-ivory/15 bg-ivory/[0.03] p-4 text-sm leading-relaxed text-ivory/80 whitespace-pre-line">
+                <div className="mt-6 border border-mist/15 bg-night-850/[0.03] p-4 text-sm leading-relaxed text-mist/80 whitespace-pre-line">
                   {summary || "Οι απαντήσεις σας θα εμφανιστούν εδώ."}
                 </div>
               </>
@@ -241,7 +241,7 @@ export function ProjectDiscovery() {
                 type="button"
                 onClick={goBack}
                 disabled={step === 0}
-                className="inline-flex h-11 items-center gap-2 border border-ivory/25 px-4 text-sm text-ivory transition-colors enabled:hover:border-ivory/50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-11 items-center gap-2 border border-mist/25 px-4 text-sm text-mist transition-colors enabled:hover:border-mist/50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.25} />
                 Προηγούμενο
@@ -251,7 +251,7 @@ export function ProjectDiscovery() {
                   type="button"
                   onClick={goNext}
                   disabled={!canContinue}
-                  className="inline-flex h-11 items-center gap-2 bg-bronze px-5 text-sm font-medium text-charcoal transition-colors enabled:hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-11 items-center gap-2 bg-gold px-5 text-sm font-medium text-night-950 transition-colors enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Επόμενο
                   <ArrowRight className="h-4 w-4" strokeWidth={1.25} />
@@ -261,7 +261,7 @@ export function ProjectDiscovery() {
                   type="button"
                   onClick={finish}
                   disabled={!canContinue}
-                  className="inline-flex h-11 items-center gap-2 bg-bronze px-5 text-sm font-medium text-charcoal transition-colors enabled:hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-11 items-center gap-2 bg-gold px-5 text-sm font-medium text-night-950 transition-colors enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Περιγράψτε το έργο σας
                   <ArrowRight className="h-4 w-4" strokeWidth={1.25} />

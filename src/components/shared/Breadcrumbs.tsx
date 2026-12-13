@@ -18,7 +18,7 @@ export function Breadcrumbs({
       <ol
         className={cn(
           "flex flex-wrap items-center gap-1 text-sm",
-          light ? "text-white/80" : "text-muted",
+          light ? "text-white/80" : "text-mist/70",
         )}
       >
         {items.map((item, index) => {
@@ -33,7 +33,7 @@ export function Breadcrumbs({
                   href={item.href}
                   className={cn(
                     "transition-colors",
-                    light ? "hover:text-white" : "hover:text-bronze",
+                    light ? "hover:text-white" : "hover:text-gold",
                   )}
                 >
                   {item.label}
@@ -41,7 +41,7 @@ export function Breadcrumbs({
               ) : (
                 <span
                   className={cn(
-                    isLast && (light ? "text-white font-medium" : "text-charcoal font-medium"),
+                    isLast && (light ? "text-white font-medium" : "text-mist font-medium"),
                   )}
                   aria-current={isLast ? "page" : undefined}
                 >

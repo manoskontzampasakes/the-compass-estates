@@ -42,7 +42,7 @@ export function BeforeAfterSlider({
     <div
       ref={track}
       className={cn(
-        "relative aspect-[16/10] touch-none select-none overflow-hidden bg-charcoal",
+        "relative aspect-[16/10] touch-none select-none overflow-hidden bg-night-950",
         className,
       )}
       onPointerDown={(event) => {
@@ -84,19 +84,19 @@ export function BeforeAfterSlider({
       </div>
 
       <div
-        className="absolute inset-y-0 z-10 w-px bg-ivory"
+        className="absolute inset-y-0 z-10 w-px bg-night-850/70"
         style={{ left: `${position}%` }}
         aria-hidden
       >
-        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-ivory/70 bg-charcoal/80 text-ivory">
-          <span className="h-3 w-3 rotate-45 border-b border-r border-ivory/80" />
+        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-mist/70 bg-night-950/80 text-mist">
+          <span className="h-3 w-3 rotate-45 border-b border-r border-mist/80" />
         </span>
       </div>
 
-      <span className="absolute left-4 top-4 z-10 bg-charcoal/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory">
+      <span className="absolute left-4 top-4 z-10 bg-night-950/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-mist">
         {beforeLabel}
       </span>
-      <span className="absolute right-4 top-4 z-10 bg-charcoal/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory">
+      <span className="absolute right-4 top-4 z-10 bg-night-950/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-mist">
         {afterLabel}
       </span>
 

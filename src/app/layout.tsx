@@ -3,6 +3,7 @@ import { EB_Garamond, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CompassBackdrop } from "@/components/compass/CompassBackdrop";
 import { company } from "@/data/company";
 import "./globals.css";
 
@@ -58,17 +59,18 @@ export default function RootLayout({
 
   return (
     <html lang="el" className={`${manrope.variable} ${display.variable}`}>
-      <body className="bg-paper font-sans text-charcoal antialiased">
+      <body className="bg-night-900 font-sans text-mist antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:bg-paper focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:bg-night-950 focus:px-4 focus:py-2"
         >
           Μετάβαση στο περιεχόμενο
         </a>
+        <CompassBackdrop />
         <Navbar />
         <main id="content">{children}</main>
         <Footer />

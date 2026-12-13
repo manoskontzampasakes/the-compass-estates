@@ -44,7 +44,7 @@ export function PrinciplesSection() {
     <section
       id="proseggisi"
       ref={sectionRef}
-      className="scroll-mt-24 overflow-hidden bg-paper section-pad"
+      className="scroll-mt-24 overflow-hidden bg-night-900/60 section-pad"
     >
       <div className="container-site">
         <div
@@ -55,13 +55,13 @@ export function PrinciplesSection() {
               : "translate-y-8 opacity-0",
           )}
         >
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-bronze">
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold">
             Γιατί The Compass
           </p>
           <h2 className="display mt-5 text-[clamp(2.3rem,4.6vw,4.15rem)]">
             Η σωστή κατεύθυνση κάνει τη διαφορά.
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-mist/70">
             Κανένα ακίνητο δεν είναι ίδιο με ένα άλλο. Γι’ αυτό δεν
             αντιμετωπίζουμε κάθε έργο με μια έτοιμη λύση. Ξεκινάμε από τις
             ανάγκες, εξετάζουμε τις δυνατότητες και διαμορφώνουμε μια προσέγγιση
@@ -71,12 +71,12 @@ export function PrinciplesSection() {
 
         <div className="relative mt-16 lg:mt-24">
           <div
-            className="pointer-events-none absolute left-0 top-0 hidden h-px w-full bg-charcoal/10 lg:block"
+            className="pointer-events-none absolute left-0 top-0 hidden h-px w-full bg-night-950/10 lg:block"
             aria-hidden
           />
           <div
             className={cn(
-              "pointer-events-none absolute left-0 top-0 hidden h-px origin-left bg-bronze lg:block",
+              "pointer-events-none absolute left-0 top-0 hidden h-px origin-left bg-gold lg:block",
               "transition-transform duration-[1200ms] ease-premium",
               active || reduceMotion ? "scale-x-100" : "scale-x-0",
             )}
@@ -88,8 +88,8 @@ export function PrinciplesSection() {
               <li
                 key={item.step}
                 className={cn(
-                  "group relative border-b border-charcoal/10 py-10 last:border-b-0",
-                  "lg:border-b-0 lg:border-r lg:border-charcoal/10 lg:py-14 lg:last:border-r-0",
+                  "group relative border-b border-white/10 py-10 last:border-b-0",
+                  "lg:border-b-0 lg:border-r lg:border-white/10 lg:py-14 lg:last:border-r-0",
                   index === 0
                     ? "lg:pr-10"
                     : index === principles.length - 1
@@ -99,7 +99,7 @@ export function PrinciplesSection() {
               >
                 <span
                   className={cn(
-                    "absolute left-0 top-0 hidden h-px w-8 -translate-y-1/2 bg-bronze lg:block",
+                    "absolute left-0 top-0 hidden h-px w-8 -translate-y-1/2 bg-gold lg:block",
                     "transition-[opacity,transform] duration-700 ease-premium",
                     active || reduceMotion
                       ? "scale-x-100 opacity-100"
@@ -129,7 +129,7 @@ export function PrinciplesSection() {
                   <div className="flex items-baseline gap-4 lg:block">
                     <p
                       className={cn(
-                        "font-serif text-[3.25rem] leading-none tracking-[-0.04em] text-bronze sm:text-6xl",
+                        "font-serif text-[3.25rem] leading-none tracking-[-0.04em] text-gold sm:text-6xl",
                         "transition-transform duration-700 ease-premium group-hover:-translate-y-1",
                       )}
                     >
@@ -139,13 +139,13 @@ export function PrinciplesSection() {
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-4 max-w-[18rem] text-sm leading-relaxed text-muted lg:mt-5">
+                  <p className="mt-4 max-w-[18rem] text-sm leading-relaxed text-mist/70 lg:mt-5">
                     {item.description}
                   </p>
                 </div>
 
                 <div
-                  className="mt-8 h-px w-12 origin-left bg-bronze/70 transition-transform duration-700 ease-premium group-hover:scale-x-150 lg:hidden"
+                  className="mt-8 h-px w-12 origin-left bg-gold/70 transition-transform duration-700 ease-premium group-hover:scale-x-150 lg:hidden"
                   aria-hidden
                 />
               </li>

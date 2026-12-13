@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, HardHat, KeyRound, Layers, Plus } from "lucide-react";
 import { homeImages } from "@/data/images";
 import { principles } from "@/data/company";
+import { journal } from "@/data/journal";
 import { Reveal } from "@/components/shared/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Eyebrow, GoldButton, LineButton } from "@/components/compass/ui";
@@ -34,7 +35,7 @@ const services = [
 
 export function Approach() {
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.06] bg-night-850">
+    <section className="relative overflow-hidden seam bg-night-850/45">
       <div className="grid lg:grid-cols-12">
         <ImageReveal
           wipe="right"
@@ -116,27 +117,9 @@ export function Approach() {
   );
 }
 
-const topics = [
-  {
-    kicker: "Ανάπτυξη",
-    title: "Τι εξετάζουμε πριν από την ανάπτυξη ενός οικοπέδου",
-    text: "Θέση, πολεοδομικό πλαίσιο, χρήσεις και σκοπιμότητα: τα πρώτα ερωτήματα κάθε έργου.",
-  },
-  {
-    kicker: "Ιδιοκτήτες",
-    title: "Αντιπαροχή: τι χρειάζεται να γνωρίζει ένας ιδιοκτήτης",
-    text: "Ένας οδηγός για τα βασικά βήματα και τα σημεία που αξίζει να συζητηθούν από την αρχή.",
-  },
-  {
-    kicker: "Διαχείριση",
-    title: "Από την παράδοση στη λειτουργία ενός ακινήτου",
-    text: "Πώς η εκμίσθωση και η διαχείριση συνδέονται με τις αποφάσεις της κατασκευής.",
-  },
-] as const;
-
 export function Journal() {
   return (
-    <section className="border-t border-white/[0.06] bg-night-900 py-20 sm:py-28">
+    <section className="seam py-20 sm:py-28">
       <div className="container-site">
         <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -145,25 +128,46 @@ export function Journal() {
               Σκέψεις για το ακίνητο
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-mist/55">
-            Τα πρώτα κείμενα του journal βρίσκονται σε προετοιμασία.
+          <p className="max-w-sm text-sm leading-relaxed text-mist/60">
+            Σύντομοι οδηγοί για ιδιοκτήτες και επενδυτές, από την πρώτη ιδέα ως
+            τη λειτουργία ενός ακινήτου.
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
-          {topics.map((topic, index) => (
-            <li key={topic.title} className="bg-night-900">
-              <Reveal delay={index * 90} className="flex h-full flex-col p-7 lg:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="eyebrow text-[10px]">{topic.kicker}</span>
-                  <span className="border border-white/[0.12] px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-mist/50">
-                    Σύντομα
-                  </span>
-                </div>
-                <h3 className="mt-8 font-display text-[1.3rem] font-light leading-snug text-mist lg:text-[1.45rem]">
-                  {topic.title}
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-mist/60">{topic.text}</p>
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+          {journal.map((article, index) => (
+            <li key={article.slug}>
+              <Reveal delay={index * 90} className="h-full">
+                <Link
+                  href={`/journal/${article.slug}`}
+                  className="group flex h-full flex-col border border-white/[0.08] bg-night-900/60 transition-[border-color,transform] duration-300 ease-premium hover:-translate-y-1 hover:border-gold/40"
+                >
+                  <ImageReveal wipe="up" delay={index * 90} className="relative aspect-[16/10]">
+                    <Image
+                      src={article.image}
+                      alt={article.imageAlt}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover brightness-[0.85] transition-transform duration-[1200ms] ease-premium group-hover:scale-[1.05]"
+                    />
+                  </ImageReveal>
+                  <div className="flex flex-1 flex-col p-6 lg:p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="eyebrow text-[10px]">{article.kicker}</span>
+                      <span className="text-[11px] text-mist/45">
+                        {article.readingMinutes} λεπτά ανάγνωση
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-[1.3rem] font-light leading-snug text-mist transition-colors duration-200 group-hover:text-gold-light lg:text-[1.4rem]">
+                      {article.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-mist/60">{article.excerpt}</p>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[13px] text-gold-light">
+                      Διαβάστε
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.5} />
+                    </span>
+                  </div>
+                </Link>
               </Reveal>
             </li>
           ))}
@@ -211,7 +215,7 @@ export function Faq() {
   const baseId = useId();
 
   return (
-    <section className="border-t border-white/[0.06] bg-night-850 py-20 sm:py-28">
+    <section className="seam bg-night-850/45 py-20 sm:py-28">
       <div className="container-site grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <Eyebrow>Συχνές ερωτήσεις</Eyebrow>
@@ -295,7 +299,7 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section className="relative isolate overflow-hidden border-t border-white/[0.06] bg-night-900">
+    <section className="relative isolate overflow-hidden seam">
       <ImageReveal wipe="fade" className="absolute inset-0 -z-10" scale>
         <Image
           src={homeImages.cta}

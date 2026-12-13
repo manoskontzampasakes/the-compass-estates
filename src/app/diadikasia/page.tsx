@@ -29,16 +29,16 @@ export default function ProcessPage() {
         title="Από την πρώτη συζήτηση στην υλοποίηση."
         lede="Κάθε έργο έχει τη δική του πορεία. Η διαδικασία μας βασίζεται στην κατανόηση των αναγκών, στη σαφή διαμόρφωση του αντικειμένου και στην οργανωμένη μετάβαση από την ιδέα στις εργασίες."
         image={images.process}
-        imageAlt="Σύγχρονη κατοικία μέσα σε δέντρα, ενδεικτική φωτογραφία"
+        imageAlt="Σύγχρονη κατοικία μέσα σε δέντρα"
         crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Διαδικασία" },
         ]}
       />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="relative min-h-[24rem] overflow-hidden bg-charcoal lg:col-span-5">
+          <div className="relative min-h-[24rem] overflow-hidden bg-night-950 lg:col-span-5">
             <Image
               src={images.study}
               alt="Καθιστικό με μεγάλα υαλοστάσια και ήσυχη επίπλωση"
@@ -49,21 +49,21 @@ export default function ProcessPage() {
           </div>
           <ol className="space-y-10 lg:col-span-6 lg:col-start-7">
             {processSteps.map((step, index) => (
-              <li key={step.step} className="border-t border-charcoal/15 pt-6">
-                <p className="font-serif text-3xl text-bronze">{step.step}</p>
-                <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-bronze">
+              <li key={step.step} className="border-t border-white/15 pt-6">
+                <p className="font-serif text-3xl text-gold">{step.step}</p>
+                <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-gold">
                   {step.title}
                 </p>
                 <h2 className="mt-3 font-serif text-3xl tracking-[-0.03em]">
                   {stepHeadings[index]}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted">
+                <p className="mt-3 text-base leading-relaxed text-mist/70">
                   {step.detail}
                 </p>
-                <p className="mt-5 text-[11px] uppercase tracking-[0.18em] text-bronze">
+                <p className="mt-5 text-[11px] uppercase tracking-[0.18em] text-gold">
                   {step.pointsLabel}
                 </p>
-                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-mist/70">
                   {step.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}

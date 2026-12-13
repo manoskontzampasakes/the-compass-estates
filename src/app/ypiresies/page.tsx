@@ -30,7 +30,7 @@ export default function ServicesPage() {
         ]}
       />
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site space-y-20 lg:space-y-28">
           {services.map((service, index) => {
             const reversed = index % 2 === 1;
@@ -42,7 +42,7 @@ export default function ServicesPage() {
                 <Link
                   href={service.href}
                   aria-label={`Προβολή λεπτομερειών υπηρεσίας: ${service.title}`}
-                  className={`group relative block aspect-[4/5] overflow-hidden bg-charcoal sm:aspect-[16/11] lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
+                  className={`group relative block aspect-[4/5] overflow-hidden bg-night-950 sm:aspect-[16/11] lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
                 >
                   <Image
                     src={service.image}
@@ -54,13 +54,13 @@ export default function ServicesPage() {
                   />
                 </Link>
                 <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
-                  <p className="font-serif text-3xl text-bronze">{service.index}</p>
+                  <p className="font-serif text-3xl text-gold">{service.index}</p>
                   <h2 className="display mt-4 text-4xl sm:text-5xl">
-                    <Link href={service.href} className="hover:text-bronze">
+                    <Link href={service.href} className="hover:text-gold">
                       {service.title}
                     </Link>
                   </h2>
-                  <p className="mt-5 text-base leading-relaxed text-muted">
+                  <p className="mt-5 text-base leading-relaxed text-mist/70">
                     {service.description}
                   </p>
                   <Link
@@ -75,7 +75,7 @@ export default function ServicesPage() {
             );
           })}
         </div>
-        <p className="container-site mt-16 max-w-2xl text-base leading-relaxed text-muted">
+        <p className="container-site mt-16 max-w-2xl text-base leading-relaxed text-mist/70">
           Η κατάλληλη λύση ξεκινά πάντα από την κατανόηση του έργου.
         </p>
       </section>

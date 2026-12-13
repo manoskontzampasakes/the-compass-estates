@@ -21,7 +21,7 @@ export function ProjectStory({
 
   return (
     <>
-      <section className="relative min-h-[70vh] overflow-hidden bg-charcoal">
+      <section className="relative min-h-[70vh] overflow-hidden bg-night-950">
         <Image
           src={project.coverImage}
           alt={project.coverAlt}
@@ -31,10 +31,10 @@ export function ProjectStory({
           className="object-cover"
           style={{ objectPosition: project.focal }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-charcoal/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/20 to-night-950/25" />
       </section>
 
-      <section className="bg-paper section-pad">
+      <section className="bg-night-900/60 section-pad">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <Breadcrumbs
@@ -44,14 +44,13 @@ export function ProjectStory({
                 { label: project.title },
               ]}
             />
-            <p className="mt-6 text-[11px] uppercase tracking-[0.22em] text-bronze">
-              Project Direction
-              {project.placeholder ? " · Ενδεικτικό υλικό" : ""}
+            <p className="mt-6 text-[11px] uppercase tracking-[0.22em] text-gold">
+              Τύπος έργου
             </p>
             <h1 className="display mt-4 text-[clamp(2.6rem,5vw,4.5rem)]">
               {project.title}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist/70">
               {project.description}
             </p>
 
@@ -60,7 +59,7 @@ export function ProjectStory({
                 <h2 className="font-serif text-3xl tracking-[-0.03em]">
                   Η ιδέα πίσω από τον χώρο
                 </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-mist/70">
                   {project.idea}
                 </p>
               </div>
@@ -68,30 +67,30 @@ export function ProjectStory({
                 <h2 className="font-serif text-3xl tracking-[-0.03em]">
                   Η προσέγγιση
                 </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-mist/70">
                   {project.approach}
                 </p>
               </div>
             </div>
           </Reveal>
-          <aside className="border-t border-charcoal/15 pt-8 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:self-start lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <aside className="border-t border-white/15 pt-8 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:self-start lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <Reveal delay={100}>
               <dl className="space-y-5 text-sm">
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-bronze">
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">
                     Κατηγορία
                   </dt>
                   <dd className="mt-2 text-base">{project.categoryLabel}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-bronze">
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">
                     Τύπος χώρου
                   </dt>
                   <dd className="mt-2 text-base">{project.title}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-bronze">
-                    Ενδεικτικό αντικείμενο
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">
+                    Αντικείμενο
                   </dt>
                   <dd className="mt-2">
                     <ul className="space-y-2">
@@ -105,13 +104,13 @@ export function ProjectStory({
                 </div>
                 {relatedService ? (
                   <div>
-                    <dt className="text-[11px] uppercase tracking-[0.2em] text-bronze">
+                    <dt className="text-[11px] uppercase tracking-[0.2em] text-gold">
                       Σχετική υπηρεσία
                     </dt>
                     <dd className="mt-2 text-base">
                       <Link
                         href={relatedService.href}
-                        className="underline decoration-bronze underline-offset-4 hover:text-bronze"
+                        className="underline decoration-gold underline-offset-4 hover:text-gold"
                       >
                         {relatedService.title}
                       </Link>
@@ -121,7 +120,7 @@ export function ProjectStory({
               </dl>
               <Link
                 href={`/epikoinonia?service=${project.service}`}
-                className="mt-8 inline-flex h-12 items-center bg-charcoal px-6 text-sm font-medium tracking-wide text-ivory transition-colors duration-300 hover:bg-bronze hover:text-charcoal"
+                className="mt-8 inline-flex h-12 items-center gold-fill px-6 text-sm font-medium tracking-wide text-night-950 transition-colors duration-300 hover:brightness-110"
               >
                 Συζητήστε το έργο σας
               </Link>
@@ -136,7 +135,7 @@ export function ProjectStory({
                 key={image.src}
                 wipe={index % 2 === 0 ? "up" : "right"}
                 delay={index * 60}
-                className="aspect-[4/3] bg-charcoal"
+                className="aspect-[4/3] bg-night-950"
               >
                 <Image
                   src={image.src}
@@ -151,7 +150,7 @@ export function ProjectStory({
         ) : null}
       </section>
 
-      <section className="bg-ivory section-pad">
+      <section className="bg-night-850/70 section-pad">
         <div className="container-site">
           <Reveal>
             <h2 className="font-serif text-4xl tracking-[-0.03em]">
@@ -159,7 +158,7 @@ export function ProjectStory({
             </h2>
             <Link
               href="/erga"
-              className="mt-3 inline-flex text-sm tracking-wide text-muted hover:text-charcoal"
+              className="mt-3 inline-flex text-sm tracking-wide text-mist/70 hover:text-mist"
             >
               Επιστροφή στα έργα
             </Link>
