@@ -49,16 +49,16 @@ export const projects: Project[] = [
     placeholder: true,
     featured: true,
     coverImage: photo("photo-1600607687644-c7171b42498f"),
-    coverAlt: "Ενδεικτική εικόνα σύγχρονης κατοικίας με διπλό ύψος",
+    coverAlt: "Σύγχρονης κατοικίας με διπλό ύψος",
     focal: "center 40%",
     gallery: [
       {
-        src: photo("photo-1631679706909-1844bbd07221"),
-        alt: "Ενδεικτικό καθιστικό με λιτή επίπλωση",
+        src: photo("photo-1513694203232-719a280e022f"),
+        alt: "Καθιστικό με λιτή επίπλωση",
       },
       {
         src: photo("photo-1502672260266-1c1ef2d93688"),
-        alt: "Ενδεικτικός εσωτερικός χώρος με φυσικό φως",
+        alt: "Εσωτερικός χώρος με φυσικό φως",
       },
     ],
   },
@@ -83,12 +83,12 @@ export const projects: Project[] = [
     placeholder: true,
     featured: true,
     coverImage: photo("photo-1460317442991-0ec209397118"),
-    coverAlt: "Ενδεικτική εικόνα κτιρίου κατοικιών",
+    coverAlt: "Κτιρίου κατοικιών",
     focal: "center 30%",
     gallery: [
       {
         src: photo("photo-1486406146926-c627a92ad1ab"),
-        alt: "Ενδεικτική γυάλινη πρόσοψη κτιρίου",
+        alt: "Γυάλινη πρόσοψη κτιρίου",
       },
     ],
   },
@@ -113,12 +113,12 @@ export const projects: Project[] = [
     placeholder: true,
     featured: true,
     coverImage: photo("photo-1600566753086-00f18fb6b3ea"),
-    coverAlt: "Ενδεικτική κουζίνα με φυσική πέτρα",
+    coverAlt: "Κουζίνα με φυσική πέτρα",
     focal: "center 60%",
     gallery: [
       {
-        src: photo("photo-1600121848594-d8644e57abab"),
-        alt: "Ενδεικτικό υπνοδωμάτιο σε ήπια παλέτα",
+        src: photo("photo-1556020685-ae41abfc9365"),
+        alt: "Υπνοδωμάτιο σε ήπια παλέτα",
       },
     ],
   },
@@ -143,12 +143,12 @@ export const projects: Project[] = [
     placeholder: true,
     featured: true,
     coverImage: photo("photo-1497366216548-37526070297c"),
-    coverAlt: "Ενδεικτικός επαγγελματικός χώρος με φυσικό φως",
+    coverAlt: "Επαγγελματικός χώρος με φυσικό φως",
     focal: "center 45%",
     gallery: [
       {
         src: photo("photo-1497366811353-6870744d04b2"),
-        alt: "Ενδεικτική αίθουσα εργασίας",
+        alt: "Αίθουσα εργασίας",
       },
     ],
   },
@@ -173,12 +173,12 @@ export const projects: Project[] = [
     placeholder: true,
     featured: false,
     coverImage: photo("photo-1605276374104-dee2a0ed3cd6"),
-    coverAlt: "Ενδεικτική κατοικία με αυλή και χαμηλό όγκο",
+    coverAlt: "Κατοικία με αυλή και χαμηλό όγκο",
     focal: "center 50%",
     gallery: [
       {
         src: photo("photo-1600585152220-90363fe7e115"),
-        alt: "Ενδεικτική όψη κατοικίας με βλάστηση",
+        alt: "Όψη κατοικίας με βλάστηση",
       },
     ],
   },
@@ -203,12 +203,12 @@ export const projects: Project[] = [
     placeholder: true,
     featured: false,
     coverImage: photo("photo-1464146072230-91cabc968266"),
-    coverAlt: "Ενδεικτική όψη κατοικίας με ήπιο τοπίο",
+    coverAlt: "Όψη κατοικίας με ήπιο τοπίο",
     focal: "center 40%",
     gallery: [
       {
         src: photo("photo-1600047508788-786f3865b4b9"),
-        alt: "Ενδεικτική εξωτερική γωνία κατοικίας",
+        alt: "Εξωτερική γωνία κατοικίας",
       },
     ],
   },

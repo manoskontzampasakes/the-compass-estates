@@ -307,20 +307,20 @@ export const services: Service[] = [
       },
     ],
     ctaLabel: "Αναβαθμίστε τον χώρο σας",
-    image: photo("photo-1600210492493-0946911123ea"),
+    image: photo("photo-1493663284031-b7e3aefcae8e"),
     imageAlt: "Ανακαινισμένο καθιστικό με ζεστό ξύλο και λιτά έπιπλα",
     focal: "center 50%",
     gallery: [
       {
-        src: photo("photo-1600489000022-c2086d79f9d4"),
-        alt: "Κουζίνα με δρύινα ντουλάπια και πέτρινο πάγκο",
+        src: photo("photo-1484154218962-a197022b5858"),
+        alt: "Λευκή κουζίνα με νησίδα και φυσικό φως",
       },
       {
-        src: photo("photo-1618221195710-dd6b41faaea6"),
-        alt: "Υλικά εσωτερικού χώρου σε ήπια παλέτα",
+        src: photo("photo-1522708323590-d24dbb6b0267"),
+        alt: "Φωτεινό διαμέρισμα με ανοιχτή κάτοψη",
       },
       {
-        src: photo("photo-1600121848594-d8644e57abab"),
+        src: photo("photo-1556020685-ae41abfc9365"),
         alt: "Υπνοδωμάτιο σε ήπια παλέτα με φυσικό φως",
       },
     ],
@@ -499,7 +499,7 @@ export const services: Service[] = [
     focal: "center 50%",
     gallery: [
       {
-        src: photo("photo-1600210492486-724fe5c67fb0"),
+        src: photo("photo-1554995207-c18c203602cb"),
         alt: "Καθιστικό με ήρεμη επίπλωση και φυσικό φως",
       },
       {

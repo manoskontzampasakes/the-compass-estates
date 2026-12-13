@@ -7,7 +7,7 @@ export function photo(id: string, width = 2000) {
 export const images = {
   hero: photo("photo-1600585154340-be6161a56a0c", 2400),
   intro: photo("photo-1600607687939-ce8a6c25118c", 2000),
-  editorial: photo("photo-1600210492486-724fe5c67fb0", 2200),
+  editorial: photo("photo-1554995207-c18c203602cb", 2200),
   closing: photo("photo-1572120360610-d971b9d7767c", 2000),
   about: photo("photo-1600585154526-990dced4db0d", 1800),
   aboutWide: photo("photo-1523217582562-09d0def993a6", 2000),
@@ -19,10 +19,10 @@ export const images = {
   companyHero: photo("photo-1564013799919-ab600027ffc6", 2000),
 } as const;
 
-/** Homepage imagery. Hero and intro come from the approved comps; the rest is licensed photography (Unsplash License). */
+/** Homepage imagery: licensed photography (Unsplash License). */
 export const homeImages = {
-  hero: "/images/home/hero.jpg",
-  about: "/images/home/about.jpg",
+  hero: photo("photo-1580587771525-78b9dba3b914", 2400),
+  about: photo("photo-1600047509807-ba8f99d2cdde", 1800),
   lifecycle: photo("photo-1786624828906-4d18ef19db66", 1600),
   homes: photo("photo-1762180075273-0527bdc7fa85", 1200),
   apartments: photo("photo-1757780993465-7f1923296763", 1200),
