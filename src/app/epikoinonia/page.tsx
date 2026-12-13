@@ -15,8 +15,8 @@ export const metadata = createMetadata({
 
 export default function ContactPage() {
   return (
-    <section className="bg-night-900/60 pb-20 pt-28 sm:pt-32">
-      <div className="container-site">
+    <section className="seam pb-20 pt-28 sm:pt-32">
+      <div data-reveal className="container-site">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold">
           Contact
         </p>

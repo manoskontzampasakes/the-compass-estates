@@ -21,20 +21,20 @@ export function ProjectStory({
 
   return (
     <>
-      <section className="relative min-h-[70vh] overflow-hidden bg-night-950">
+      <section className="relative min-h-[56vh] overflow-hidden bg-night-950 sm:min-h-[70vh]">
         <Image
           src={project.coverImage}
           alt={project.coverAlt}
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="hero-settle object-cover"
           style={{ objectPosition: project.focal }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/20 to-night-950/25" />
       </section>
 
-      <section className="bg-night-900/60 section-pad">
+      <section className="seam section-pad">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <Breadcrumbs
@@ -150,7 +150,7 @@ export function ProjectStory({
         ) : null}
       </section>
 
-      <section className="bg-night-850/70 section-pad">
+      <section className="seam bg-night-850/45 section-pad">
         <div className="container-site">
           <Reveal>
             <h2 className="font-serif text-4xl tracking-[-0.03em]">

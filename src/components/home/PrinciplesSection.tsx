@@ -44,7 +44,7 @@ export function PrinciplesSection() {
     <section
       id="proseggisi"
       ref={sectionRef}
-      className="scroll-mt-24 overflow-hidden bg-night-900/60 section-pad"
+      className="seam scroll-mt-24 overflow-hidden section-pad"
     >
       <div className="container-site">
         <div

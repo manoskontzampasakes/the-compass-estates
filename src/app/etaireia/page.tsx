@@ -30,8 +30,8 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="bg-night-900/60 section-pad">
-        <div className="container-site grid items-start gap-12 lg:grid-cols-12">
+      <section className="seam section-pad">
+        <div data-reveal className="container-site grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="font-serif text-3xl leading-snug tracking-[-0.03em] sm:text-4xl">
               Ποιοι είμαστε, με λίγα λόγια.
@@ -75,7 +75,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="container-site mt-16 grid gap-4 lg:mt-24 lg:grid-cols-12">
+        <div data-reveal className="container-site mt-16 grid gap-4 lg:mt-24 lg:grid-cols-12">
           <figure className="relative aspect-[4/5] overflow-hidden bg-night-950 lg:col-span-5">
             <Image
               src={images.about}
@@ -101,8 +101,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-night-850/70 section-pad">
-        <div className="container-site grid gap-10 lg:grid-cols-12">
+      <section className="seam bg-night-850/45 section-pad">
+        <div data-reveal className="container-site grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="display text-[clamp(2.1rem,4vw,3.6rem)]">
               Δεν ξεκινάμε από μια έτοιμη λύση. Ξεκινάμε από τις σωστές
@@ -127,12 +127,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-night-900/60 section-pad">
-        <div className="container-site">
+      <section className="seam section-pad">
+        <div data-reveal className="container-site">
           <h2 className="display max-w-2xl text-[clamp(2.1rem,4vw,3.4rem)]">
             Τι μας καθοδηγεί
           </h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {aboutGuides.map((item) => (
               <div key={item.title}>
                 <h3 className="font-serif text-2xl tracking-[-0.03em]">
@@ -149,8 +149,8 @@ export default function AboutPage() {
 
       <PrinciplesSection />
 
-      <section className="bg-night-900/60 section-pad">
-        <div className="container-site max-w-3xl">
+      <section className="seam section-pad">
+        <div data-reveal className="container-site max-w-3xl">
           <h2 className="display text-[clamp(2.1rem,4vw,3.5rem)]">
             Η κατεύθυνση έχει σημασία. Το αποτέλεσμα ακόμη περισσότερο.
           </h2>

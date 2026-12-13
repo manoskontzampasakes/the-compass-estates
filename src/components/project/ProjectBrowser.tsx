@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { projectFilters, projects } from "@/data/projects";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/shared/Reveal";
 
 export function ProjectBrowser() {
   const [filter, setFilter] = useState("all");
@@ -38,8 +39,10 @@ export function ProjectBrowser() {
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:gap-5">
-        {filtered.map((project) => (
-          <ProjectCard key={project.slug} project={project} className="min-h-[24rem]" />
+        {filtered.map((project, index) => (
+          <Reveal key={`${filter}-${project.slug}`} delay={(index % 2) * 110}>
+            <ProjectCard project={project} className="min-h-[24rem]" />
+          </Reveal>
         ))}
       </div>
     </div>

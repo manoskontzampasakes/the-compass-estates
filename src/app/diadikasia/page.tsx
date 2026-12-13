@@ -36,8 +36,8 @@ export default function ProcessPage() {
         ]}
       />
 
-      <section className="bg-night-900/60 section-pad">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
+      <section className="seam section-pad">
+        <div data-reveal className="container-site grid gap-12 lg:grid-cols-12">
           <div className="relative min-h-[24rem] overflow-hidden bg-night-950 lg:col-span-5">
             <Image
               src={images.study}

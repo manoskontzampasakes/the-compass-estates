@@ -16,7 +16,7 @@ export function ProcessSection({
   const [ref, active] = useInViewOnce<HTMLDivElement>(0.18, "0px 0px -8% 0px");
 
   return (
-    <section id={id} className="scroll-mt-24 bg-night-850/70 section-pad">
+    <section id={id} className="seam scroll-mt-24 bg-night-850/45 section-pad">
       <div className="container-site">
         {showIntro ? (
           <Reveal>

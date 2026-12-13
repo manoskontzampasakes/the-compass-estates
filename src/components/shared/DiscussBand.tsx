@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cta } from "@/data/company";
+import { Reveal } from "@/components/shared/Reveal";
 
 export function DiscussBand({
   title = "Η επόμενη ιδέα σας μπορεί να ξεκινήσει εδώ.",
@@ -13,12 +14,12 @@ export function DiscussBand({
   href?: string;
 }) {
   return (
-    <section className="bg-night-850/70 text-mist">
+    <section className="seam bg-night-850/45 text-mist">
       <div className="container-site grid items-end gap-10 py-20 lg:grid-cols-12 lg:py-28">
-        <h2 className="display text-[clamp(2.2rem,4.4vw,4rem)] lg:col-span-7">
-          {title}
-        </h2>
-        <div className="lg:col-span-4 lg:col-start-9">
+        <Reveal className="lg:col-span-7">
+          <h2 className="display text-[clamp(2.2rem,4.4vw,4rem)]">{title}</h2>
+        </Reveal>
+        <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
           <p className="max-w-sm text-base leading-relaxed text-mist/70">{text}</p>
           <Link
             href={href}
@@ -26,7 +27,7 @@ export function DiscussBand({
           >
             {ctaLabel}
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

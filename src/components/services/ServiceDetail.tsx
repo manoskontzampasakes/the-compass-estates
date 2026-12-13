@@ -35,7 +35,7 @@ export function ServiceDetail({
         ]}
       />
 
-      <section className="bg-night-900/60 section-pad">
+      <section className="seam section-pad">
         <div className="container-site grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
             <p className="font-serif text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.25] tracking-[-0.03em] text-mist">
@@ -90,7 +90,7 @@ export function ServiceDetail({
 
       <ServiceProcess steps={service.process} />
 
-      <section className="bg-night-900/60 section-pad">
+      <section className="seam section-pad">
         <div className="container-site">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -138,7 +138,7 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="bg-night-850/70 section-pad">
+      <section className="seam bg-night-850/45 section-pad">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 className="display text-[clamp(2rem,3.5vw,3.25rem)]">
@@ -155,7 +155,7 @@ export function ServiceDetail({
         </div>
       </section>
 
-      <section className="bg-night-900/60 section-pad">
+      <section className="seam section-pad">
         <div className="container-site">
           <Reveal>
             <div className="flex items-end justify-between gap-6">

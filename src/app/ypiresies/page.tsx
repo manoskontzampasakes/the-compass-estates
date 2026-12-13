@@ -6,6 +6,8 @@ import { DiscussBand } from "@/components/shared/DiscussBand";
 import { images } from "@/data/images";
 import { services } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
+import { Reveal } from "@/components/shared/Reveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 
 export const metadata = createMetadata({
   title: "Υπηρεσίες: Κατασκευή, Ανακαίνιση, Αξιοποίηση και Διαχείριση Ακινήτων",
@@ -30,7 +32,7 @@ export default function ServicesPage() {
         ]}
       />
 
-      <section className="bg-night-900/60 section-pad">
+      <section className="seam section-pad">
         <div className="container-site space-y-20 lg:space-y-28">
           {services.map((service, index) => {
             const reversed = index % 2 === 1;
@@ -39,10 +41,14 @@ export default function ServicesPage() {
                 key={service.slug}
                 className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
               >
+                <ImageReveal
+                  wipe={reversed ? "right" : "left"}
+                  className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
+                >
                 <Link
                   href={service.href}
                   aria-label={`Προβολή λεπτομερειών υπηρεσίας: ${service.title}`}
-                  className={`group relative block aspect-[4/5] overflow-hidden bg-night-950 sm:aspect-[16/11] lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
+                  className="group relative block aspect-[4/5] overflow-hidden bg-night-950 sm:aspect-[16/11]"
                 >
                   <Image
                     src={service.image}
@@ -53,7 +59,8 @@ export default function ServicesPage() {
                     style={{ objectPosition: service.focal }}
                   />
                 </Link>
-                <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
+                </ImageReveal>
+                <Reveal delay={140} className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
                   <p className="font-serif text-3xl text-gold">{service.index}</p>
                   <h2 className="display mt-4 text-4xl sm:text-5xl">
                     <Link href={service.href} className="hover:text-gold">
@@ -70,7 +77,7 @@ export default function ServicesPage() {
                     Δείτε την υπηρεσία
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.25} />
                   </Link>
-                </div>
+                </Reveal>
               </article>
             );
           })}

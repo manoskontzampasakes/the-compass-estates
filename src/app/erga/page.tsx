@@ -3,6 +3,7 @@ import { DiscussBand } from "@/components/shared/DiscussBand";
 import { ProjectBrowser } from "@/components/project/ProjectBrowser";
 import { images } from "@/data/images";
 import { createMetadata } from "@/lib/seo";
+import { Reveal } from "@/components/shared/Reveal";
 
 export const metadata = createMetadata({
   title: "Τύποι Έργων: Κατοικίες, Πολυκατοικίες, Ανακαινίσεις",
@@ -27,12 +28,14 @@ export default function ProjectsPage() {
         ]}
       />
 
-      <section className="bg-night-900/60 section-pad">
+      <section className="seam section-pad">
         <div className="container-site">
-          <p className="max-w-2xl text-base leading-relaxed text-mist/70">
-            Διαφορετικοί χώροι, διαφορετικές δυνατότητες. Δείτε πώς
-            προσεγγίζουμε κάθε τύπο έργου, από την ιδέα ως την παράδοση.
-          </p>
+          <Reveal>
+            <p className="max-w-2xl text-base leading-relaxed text-mist/70">
+              Διαφορετικοί χώροι, διαφορετικές δυνατότητες. Δείτε πώς
+              προσεγγίζουμε κάθε τύπο έργου, από την ιδέα ως την παράδοση.
+            </p>
+          </Reveal>
           <div className="mt-10">
             <ProjectBrowser />
           </div>

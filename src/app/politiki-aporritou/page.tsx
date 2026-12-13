@@ -13,13 +13,13 @@ export default function PrivacyPage() {
   const email = company.email ?? "μέσω της φόρμας επικοινωνίας";
 
   return (
-    <article className="bg-night-900/60 pb-24 pt-28 sm:pt-32">
+    <article className="pb-24 pt-28 sm:pt-32">
       <div className="container-site">
         <div className="max-w-3xl">
           <h1 className="display text-[clamp(2.4rem,5vw,4.2rem)]">
             Πολιτική Απορρήτου
           </h1>
-          <div className="mt-10 space-y-8 text-base leading-relaxed text-mist/70">
+          <div data-reveal className="mt-10 space-y-8 text-base leading-relaxed text-mist/70">
             <p>
               Η προστασία των προσωπικών σας δεδομένων είναι σημαντική. Η
               παρούσα πολιτική περιγράφει τον τρόπο με τον οποίο συλλέγονται και

@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CompassBackdrop } from "@/components/compass/CompassBackdrop";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { company } from "@/data/company";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
@@ -47,6 +48,7 @@ export default function RootLayout({
           Μετάβαση στο περιεχόμενο
         </a>
         <CompassBackdrop />
+        <ScrollReveal />
         <Navbar />
         <main id="content">{children}</main>
         <Footer />

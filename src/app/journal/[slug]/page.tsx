@@ -47,17 +47,17 @@ export default async function JournalArticlePage({ params }: { params: Promise<{
           ]),
         )}
       />
-      <div className="container-site max-w-3xl">
+      <div data-reveal className="container-site max-w-3xl">
         <Eyebrow>{article.kicker} · {article.readingMinutes} λεπτά ανάγνωση</Eyebrow>
         <h1 className="h-display mt-5 text-[clamp(2.2rem,4.4vw,3.6rem)]">{article.title}</h1>
         <p className="mt-6 text-lg leading-relaxed text-mist/75">{article.excerpt}</p>
       </div>
-      <div className="container-site mt-12">
+      <div data-reveal className="container-site mt-12">
         <div className="relative aspect-[16/8] overflow-hidden">
-          <Image src={article.image} alt={article.imageAlt} fill priority sizes="100vw" className="object-cover" />
+          <Image src={article.image} alt={article.imageAlt} fill priority sizes="100vw" className="hero-settle object-cover" />
         </div>
       </div>
-      <div className="container-site mt-14 max-w-3xl space-y-12">
+      <div data-reveal className="container-site mt-14 max-w-3xl space-y-12">
         {article.sections.map((section) => (
           <section key={section.heading}>
             <h2 className="font-display text-2xl font-light text-mist">{section.heading}</h2>
