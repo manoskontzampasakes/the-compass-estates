@@ -49,6 +49,7 @@ export function QuoteRequestForm({
     try {
       const res = await fetch("/api/quote", {
         method: "POST",
+        headers: { "x-compass-fetch": "1" },
         body: formData,
       });
       const data = (await res.json()) as {
@@ -110,6 +111,9 @@ export function QuoteRequestForm({
 
   return (
     <form
+      method="post"
+      action="/api/quote"
+      encType="multipart/form-data"
       onSubmit={onSubmit}
       className={cn(
         "relative border border-white/10 bg-night-900/60 p-5 sm:p-8",

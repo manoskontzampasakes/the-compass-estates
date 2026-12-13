@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -15,13 +15,6 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const display = EB_Garamond({
-  variable: "--font-display",
-  subsets: ["latin", "greek"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.siteUrl),
@@ -44,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="el" className={`${manrope.variable} ${display.variable}`}>
+    <html lang="el" className={manrope.variable}>
       <body className="bg-night-900 font-sans text-mist antialiased">
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
         <a

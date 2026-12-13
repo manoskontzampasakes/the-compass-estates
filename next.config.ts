@@ -27,6 +27,9 @@ const nextConfig = {
     ]);
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    // Unsplash photo URLs never change content, so optimized copies can be cached for a month.
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",

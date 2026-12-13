@@ -17,8 +17,8 @@ const cardinal = [
  * content; static when reduced motion is requested.
  */
 export function CompassBackdrop() {
-  const rose = useRef<SVGGElement>(null);
-  const needle = useRef<SVGGElement>(null);
+  const rose = useRef<HTMLDivElement>(null);
+  const needle = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
 
@@ -32,8 +32,9 @@ export function CompassBackdrop() {
       const turn = t * 1.2 + scroll * 0.035;
       // The needle hunts for north, settling then drifting again.
       const swing = Math.sin(t * 0.45) * 9 + Math.sin(t * 1.3) * 2.5 - scroll * 0.01;
-      rose.current?.setAttribute("transform", `rotate(${turn % 360} 500 500)`);
-      needle.current?.setAttribute("transform", `rotate(${swing} 500 500)`);
+      // CSS transforms on their own layers: the GPU rotates the cached image, nothing repaints.
+      if (rose.current) rose.current.style.transform = `rotate(${(turn % 360).toFixed(2)}deg)`;
+      if (needle.current) needle.current.style.transform = `rotate(${swing.toFixed(2)}deg)`;
       if (grid.current) {
         grid.current.style.transform = `translate3d(0, ${-(scroll * 0.08) % 120}px, 0)`;
       }
@@ -62,12 +63,10 @@ export function CompassBackdrop() {
       />
 
       {/* Compass rose */}
-      <svg
-        viewBox="0 0 1000 1000"
-        className="absolute left-1/2 top-1/2 h-[150vmax] w-[150vmax] -translate-x-[22%] -translate-y-1/2 opacity-[0.11] sm:h-[120vmax] sm:w-[120vmax] lg:h-[110vmax] lg:w-[110vmax]"
-        fill="none"
-      >
-        <g ref={rose}>
+      <div className="absolute left-1/2 top-1/2 h-[150vmax] w-[150vmax] -translate-x-[22%] -translate-y-1/2 opacity-[0.11] sm:h-[120vmax] sm:w-[120vmax] lg:h-[110vmax] lg:w-[110vmax]">
+      <div ref={rose} className="absolute inset-0 will-change-transform">
+      <svg viewBox="0 0 1000 1000" className="h-full w-full" fill="none">
+        <g>
           <circle cx="500" cy="500" r="470" stroke="#C9A675" strokeWidth="0.8" />
           <circle cx="500" cy="500" r="440" stroke="#C9A675" strokeWidth="0.5" strokeDasharray="2 6" />
           <circle cx="500" cy="500" r="300" stroke="#ECE7DE" strokeWidth="0.5" />
@@ -110,12 +109,18 @@ export function CompassBackdrop() {
             </text>
           ))}
         </g>
-        <g ref={needle}>
+      </svg>
+      </div>
+      <div ref={needle} className="absolute inset-0 will-change-transform">
+      <svg viewBox="0 0 1000 1000" className="h-full w-full" fill="none">
+        <g>
           <path d="M500 170 L518 500 L500 520 L482 500 Z" fill="#C9A675" fillOpacity="0.35" stroke="#E2C89F" strokeWidth="1" />
           <path d="M500 830 L514 500 L500 480 L486 500 Z" stroke="#ECE7DE" strokeWidth="0.8" />
           <circle cx="500" cy="500" r="7" fill="#C9A675" />
         </g>
       </svg>
+      </div>
+      </div>
 
       {/* Grain to keep large dark fields from banding */}
       <div className="grain absolute inset-0" />

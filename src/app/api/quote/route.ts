@@ -28,6 +28,17 @@ function clientIp(request: Request) {
 }
 
 export async function POST(request: Request) {
+  // The form posts with fetch and this header. A plain browser submit (before the page's
+  // script has loaded) gets a redirect back to the contact page instead of raw JSON.
+  const viaScript = request.headers.get("x-compass-fetch") === "1";
+  const respond = (body: { ok: boolean } & Record<string, unknown>, init?: { status: number }) =>
+    viaScript
+      ? NextResponse.json(body, init)
+      : NextResponse.redirect(
+          new URL(`/epikoinonia?apostoli=${body.ok ? "ok" : "sfalma"}`, request.url),
+          303,
+        );
+
   try {
     // A storage outage must not lock visitors out, so the limiter fails open.
     const rate = await checkQuoteRateLimit(clientIp(request)).catch((limitError: unknown) => {
@@ -35,7 +46,7 @@ export async function POST(request: Request) {
       return { allowed: true, remaining: 0 };
     });
     if (!rate.allowed) {
-      return NextResponse.json(
+      return respond(
         {
           ok: false,
           error:
@@ -48,7 +59,7 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     const honeypot = String(formData.get("website") ?? "");
     if (honeypot) {
-      return NextResponse.json({
+      return respond({
         ok: true,
         reference: createReference(),
       });
@@ -74,7 +85,7 @@ export async function POST(request: Request) {
         const key = String(issue.path[0] ?? "form");
         if (!fieldErrors[key]) fieldErrors[key] = issue.message;
       }
-      return NextResponse.json(
+      return respond(
         {
           ok: false,
           error: "Ελέγξτε τα πεδία της φόρμας.",
@@ -90,7 +101,7 @@ export async function POST(request: Request) {
 
     const attachmentResult = validateAttachments(files);
     if (!attachmentResult.ok) {
-      return NextResponse.json(
+      return respond(
         {
           ok: false,
           error: attachmentResult.error,
@@ -173,14 +184,14 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({
+    return respond({
       ok: true,
       reference,
       emailStatus: emailResult.status,
     });
   } catch (error) {
     console.error("quote_submit_error", error instanceof Error ? error.message : "unknown");
-    return NextResponse.json(
+    return respond(
       {
         ok: false,
         error: "Δεν ήταν δυνατή η καταχώρηση. Δοκιμάστε ξανά αργότερα.",
