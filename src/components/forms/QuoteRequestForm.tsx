@@ -35,7 +35,6 @@ export function QuoteRequestForm({
 }) {
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState<string | null>(null);
-  const [reference, setReference] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -69,7 +68,6 @@ export function QuoteRequestForm({
         return;
       }
 
-      setReference(data.reference ?? null);
       setState("success");
       form.reset();
     } catch {
@@ -97,18 +95,11 @@ export function QuoteRequestForm({
           Σας ευχαριστούμε για την επικοινωνία. Το μήνυμά σας παραλήφθηκε και θα
           εξετάσουμε τις πληροφορίες που μας στείλατε.
         </p>
-        {reference ? (
-          <p className="mt-3 text-sm text-mist/70">
-            Αριθμός αναφοράς:{" "}
-            <span className="font-semibold text-mist">{reference}</span>
-          </p>
-        ) : null}
         <Button
           type="button"
           className="mt-6"
           onClick={() => {
             setState("idle");
-            setReference(null);
           }}
         >
           Νέο αίτημα
