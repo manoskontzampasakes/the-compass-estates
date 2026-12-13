@@ -227,45 +227,6 @@ function buildBusinessEmail(payload: QuoteEmailPayload) {
   };
 }
 
-function buildCustomerEmail(payload: QuoteEmailPayload) {
-  const firstName = payload.customerName.trim().split(/\s+/)[0] || payload.customerName;
-  const service = labelFrom(projectTypeOptions, payload.serviceCategory);
-
-  const body = `
-    <tr><td style="padding:18px 34px 0;font-size:15px;line-height:1.8;color:${C.soft};">
-      <p style="margin:0 0 14px;">${escapeHtml(firstName)}, σας ευχαριστούμε που επικοινωνήσατε μαζί μας.</p>
-      <p style="margin:0 0 14px;">Λάβαμε το αίτημά σας${service ? ` για «${escapeHtml(service)}»` : ""} και θα το εξετάσουμε προσεκτικά. Θα επικοινωνήσουμε μαζί σας στο τηλέφωνο ή στο email που μας δώσατε.</p>
-      <p style="margin:0;">Αν θέλετε να προσθέσετε κάτι, όπως φωτογραφίες ή σχέδια, απαντήστε σε αυτό το email.</p>
-    </td></tr>
-    <tr><td style="padding:24px 34px 34px;">
-      <div style="padding:16px 20px;background:${C.panel};border-left:2px solid ${C.gold};">
-        <div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:${C.gold};">Αριθμός αναφοράς</div>
-        <div style="margin-top:6px;font-size:18px;letter-spacing:0.04em;color:${C.text};">${escapeHtml(payload.reference)}</div>
-      </div>
-      <p style="margin:24px 0 0;font-size:15px;line-height:1.7;color:${C.soft};">Με εκτίμηση,<br /><span style="color:${C.text};">${escapeHtml(company.name)}</span></p>
-    </td></tr>`;
-
-  const html = shell({
-    preheader: `Λάβαμε το αίτημά σας ${payload.reference}.`,
-    eyebrow: "Επιβεβαίωση αιτήματος",
-    title: "Λάβαμε το αίτημά σας",
-    body,
-  });
-
-  const text = [
-    `${firstName}, σας ευχαριστούμε που επικοινωνήσατε μαζί μας.`,
-    "",
-    `Λάβαμε το αίτημά σας${service ? ` για «${service}»` : ""} και θα επικοινωνήσουμε μαζί σας στο τηλέφωνο ή στο email που μας δώσατε.`,
-    "",
-    `Αριθμός αναφοράς: ${payload.reference}`,
-    "",
-    "Με εκτίμηση,",
-    company.name,
-  ].join("\n");
-
-  return { html, text, subject: `Λάβαμε το αίτημά σας (${payload.reference})` };
-}
-
 export async function sendQuoteNotification(
   payload: QuoteEmailPayload,
 ): Promise<EmailSendResult> {
@@ -292,20 +253,6 @@ export async function sendQuoteNotification(
 
     if (sent.error) {
       return { status: "FAILED", error: sent.error.message };
-    }
-
-    // Confirmation to the visitor. Its failure must not hide a delivered notification.
-    const customer = buildCustomerEmail(payload);
-    const confirmation = await resend.emails.send({
-      from,
-      to: payload.email,
-      replyTo: to,
-      subject: customer.subject,
-      html: customer.html,
-      text: customer.text,
-    });
-    if (confirmation.error) {
-      console.warn("quote_confirmation_failed", confirmation.error.message);
     }
 
     return { status: "SENT" };
