@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { getArticle, journal } from "@/data/journal";
 import { Eyebrow, GoldButton } from "@/components/compass/ui";
 import { createMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { breadcrumbSchema, graph } from "@/lib/schema";
+import { company } from "@/data/company";
 
 export function generateStaticParams() {
   return journal.map((article) => ({ slug: article.slug }));
@@ -26,6 +29,24 @@ export default async function JournalArticlePage({ params }: { params: Promise<{
 
   return (
     <article className="pb-24 pt-32 text-mist sm:pt-40">
+      <JsonLd
+        data={graph(
+          {
+            "@type": "Article",
+            headline: article.title,
+            description: article.excerpt,
+            image: article.image,
+            inLanguage: "el-GR",
+            url: `${company.siteUrl}/journal/${article.slug}`,
+            author: { "@id": `${company.siteUrl}/#organization` },
+            publisher: { "@id": `${company.siteUrl}/#organization` },
+          },
+          breadcrumbSchema([
+            { name: "Αρχική", path: "/" },
+            { name: article.title, path: `/journal/${article.slug}` },
+          ]),
+        )}
+      />
       <div className="container-site max-w-3xl">
         <Eyebrow>{article.kicker} · {article.readingMinutes} λεπτά ανάγνωση</Eyebrow>
         <h1 className="h-display mt-5 text-[clamp(2.2rem,4.4vw,3.6rem)]">{article.title}</h1>

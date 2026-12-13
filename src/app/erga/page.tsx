@@ -5,7 +5,7 @@ import { images } from "@/data/images";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Έργα",
+  title: "Τύποι Έργων: Κατοικίες, Πολυκατοικίες, Ανακαινίσεις",
   description:
     "Οι τύποι έργων που αναλαμβάνει η THE COMPASS ESTATES: κατοικίες, κτίρια κατοικιών, αναβαθμίσεις και επαγγελματικοί χώροι.",
   path: "/erga",

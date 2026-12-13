@@ -6,9 +6,9 @@ import { formatPhoneHref } from "@/lib/utils";
 import { ContactFormWithQuery } from "./ContactFormWithQuery";
 
 export const metadata = createMetadata({
-  title: "Επικοινωνία",
+  title: "Επικοινωνία: Συζητήστε το Έργο ή το Ακίνητό σας",
   description:
-    "Επικοινωνήστε με το THE COMPASS ESTATES και συζητήστε τις ανάγκες και τις δυνατότητες του ακινήτου σας.",
+    "Στείλτε μας το έργο ή το ακίνητό σας: κατασκευή, ανακαίνιση, αξιοποίηση οικοπέδου, αναζήτηση ή διαχείριση ακινήτου στην Αττική. Η φόρμα παίρνει λίγα λεπτά.",
   path: "/epikoinonia",
   image: images.contact,
 });

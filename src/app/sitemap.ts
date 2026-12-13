@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { company } from "@/data/company";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { journal } from "@/data/journal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -29,6 +30,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.5,
+    });
+  }
+
+  for (const article of journal) {
+    pages.push({
+      url: `${company.siteUrl}/journal/${article.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
     });
   }
 

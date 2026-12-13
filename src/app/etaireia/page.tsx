@@ -4,13 +4,13 @@ import { PageHero } from "@/components/shared/PageHero";
 import { DiscussBand } from "@/components/shared/DiscussBand";
 import { PrinciplesSection } from "@/components/home/PrinciplesSection";
 import { images } from "@/data/images";
-import { aboutGuides, company, cta } from "@/data/company";
+import { aboutGuides, company, corporate, cta } from "@/data/company";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Η Εταιρεία",
   description:
-    "Γνωρίστε τη φιλοσοφία και την προσέγγιση του THE COMPASS ESTATES στη δημιουργία, την κατασκευή και την αναβάθμιση χώρων.",
+    "Η THE COMPASS ESTATES ΜΟΝΟΠΡΟΣΩΠΗ Α.Ε. είναι κατασκευαστική εταιρεία και εταιρεία ανάπτυξης ακινήτων με έδρα το Χαϊδάρι Αττικής. Δείτε τι κάνουμε, πού δραστηριοποιούμαστε και πώς δουλεύουμε.",
   path: "/etaireia",
   image: images.companyHero,
 });
@@ -19,7 +19,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About The Compass Estates"
+        eyebrow="Η Εταιρεία"
         title="Δημιουργούμε χώρους με προοπτική."
         lede="Πιστεύουμε ότι κάθε ακίνητο μπορεί να εξελιχθεί όταν αντιμετωπίζεται με κατανόηση, σωστή κατεύθυνση και προσοχή στις λεπτομέρειες που κάνουν τη διαφορά."
         image={images.companyHero}
@@ -34,25 +34,44 @@ export default function AboutPage() {
         <div className="container-site grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="font-serif text-3xl leading-snug tracking-[-0.03em] sm:text-4xl">
-              Η αξία ενός χώρου βρίσκεται στον τρόπο που λειτουργεί για τους
-              ανθρώπους του.
+              Ποιοι είμαστε, με λίγα λόγια.
             </h2>
           </div>
           <div className="space-y-5 text-base leading-[1.75] text-mist/70 lg:col-span-6 lg:col-start-7">
-            <p>
-              Ένας χώρος δεν είναι απλώς μια κατασκευή. Είναι το περιβάλλον
-              μέσα στο οποίο εκτυλίσσεται η καθημερινότητα, η εργασία και η ζωή.
+            <p className="text-mist/85">
+              Η {corporate.legalName} είναι κατασκευαστική εταιρεία και εταιρεία
+              ανάπτυξης ακινήτων με έδρα το Χαϊδάρι Αττικής. Κατασκευάζουμε
+              κατοικίες και κτίρια, αναπτύσσουμε και αγοραπωλούμε ακίνητα, και
+              αναλαμβάνουμε τη μίσθωση και τη διαχείρισή τους.
             </p>
             <p>
-              Αυτή η σκέψη βρίσκεται στο επίκεντρο της προσέγγισής μας. Μας
-              ενδιαφέρει να κατανοούμε τον σκοπό κάθε έργου πριν εξετάσουμε τις
-              πιθανές λύσεις.
+              Είμαστε νέα εταιρεία. Γι' αυτό δεν παρουσιάζουμε αριθμούς ή έργα
+              που δεν μπορούμε να τεκμηριώσουμε. Αυτό που δεσμευόμαστε είναι ο
+              τρόπος δουλειάς: κατανοούμε πρώτα τον σκοπό κάθε έργου και μετά
+              εξετάζουμε τις λύσεις.
             </p>
             <p>
               Είτε πρόκειται για μια νέα κατοικία είτε για την αναβάθμιση ενός
               υφιστάμενου ακινήτου, η αφετηρία είναι η ίδια: να αναγνωρίσουμε τι
               χρειάζεται ο χώρος και τι θέλουμε να πετύχουμε μέσα από αυτόν.
             </p>
+            <dl className="mt-8 grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] text-sm sm:grid-cols-2">
+              {[
+                ["Επωνυμία", corporate.legalName],
+                ["Έδρα", corporate.seat],
+                ["Ίδρυση", "4 Δεκεμβρίου 2026"],
+                ["Περιοχή δραστηριότητας", "Αττική"],
+                ["Αντικείμενο", corporate.activity],
+              ].map(([term, value]) => (
+                <div
+                  key={term}
+                  className={`bg-night-900 px-5 py-4 ${term === "Αντικείμενο" ? "sm:col-span-2" : ""}`}
+                >
+                  <dt className="text-xs uppercase tracking-[0.16em] text-gold">{term}</dt>
+                  <dd className="mt-1.5 leading-relaxed text-mist/85">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
 

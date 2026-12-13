@@ -5,6 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CompassBackdrop } from "@/components/compass/CompassBackdrop";
 import { company } from "@/data/company";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -41,29 +43,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: company.name,
-    description: company.aboutShort,
-    url: company.siteUrl,
-  };
-  if (company.email) jsonLd.email = company.email;
-  if (company.phone) jsonLd.telephone = company.phone;
-  if (company.address) {
-    jsonLd.address = {
-      "@type": "PostalAddress",
-      streetAddress: company.address,
-    };
-  }
-
   return (
     <html lang="el" className={`${manrope.variable} ${display.variable}`}>
       <body className="bg-night-900 font-sans text-mist antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={graph(organizationSchema(), websiteSchema())} />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:bg-night-950 focus:px-4 focus:py-2"

@@ -8,9 +8,9 @@ import { services } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Υπηρεσίες",
+  title: "Υπηρεσίες: Κατασκευή, Ανακαίνιση, Αξιοποίηση και Διαχείριση Ακινήτων",
   description:
-    "Κατασκευή κατοικιών και κτιρίων, ανακαινίσεις και αναβαθμίσεις ακινήτων. Ανακαλύψτε τις υπηρεσίες του THE COMPASS ESTATES.",
+    "Οι υπηρεσίες της THE COMPASS ESTATES στην Αττική: κατασκευή κατοικιών και πολυκατοικιών, ανακαινίσεις, αξιοποίηση οικοπέδων και ακινήτων, μίσθωση και διαχείριση.",
   path: "/ypiresies",
   image: images.servicesHero,
 });

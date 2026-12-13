@@ -6,11 +6,14 @@ import { Owners } from "@/components/compass/Owners";
 import { AtticaMap } from "@/components/compass/AtticaMap";
 import { Approach, Faq, FinalCta, Journal } from "@/components/compass/Closing";
 import { createMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { homeFaqs } from "@/data/faq";
+import { faqSchema, graph } from "@/lib/schema";
 
 export const metadata = createMetadata({
-  title: "THE COMPASS ESTATES | Κατασκευές & Ανάπτυξη Ακινήτων",
+  title: "THE COMPASS ESTATES | Κατασκευαστική Εταιρεία & Ανάπτυξη Ακινήτων στην Αττική",
   description:
-    "Η THE COMPASS ESTATES – Constructions & Developments δραστηριοποιείται στην κατασκευή κτιρίων, στην ανάπτυξη και αγοραπωλησία ακινήτων και στην εκμίσθωση και διαχείριση ακινήτων στην Αττική.",
+    "Κατασκευαστική εταιρεία και εταιρεία ανάπτυξης ακινήτων με έδρα το Χαϊδάρι. Κατασκευή κατοικιών και πολυκατοικιών, ανακαινίσεις, αντιπαροχή, αξιοποίηση οικοπέδων, μίσθωση και διαχείριση ακινήτων στην Αττική.",
   path: "/",
   absolute: true,
 });
@@ -18,6 +21,7 @@ export const metadata = createMetadata({
 export default function HomePage() {
   return (
     <div className="text-mist">
+      <JsonLd data={graph(faqSchema(homeFaqs))} />
       <Hero />
       <WhoWeAre />
       <VisitorPaths />

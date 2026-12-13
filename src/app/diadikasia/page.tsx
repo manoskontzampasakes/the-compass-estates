@@ -7,9 +7,9 @@ import { images } from "@/data/images";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Η Διαδικασία",
+  title: "Πώς Ξεκινά ένα Έργο: η Διαδικασία Συνεργασίας",
   description:
-    "Ανακαλύψτε τα βασικά στάδια από την πρώτη επικοινωνία έως την υλοποίηση ενός έργου.",
+    "Τα τέσσερα στάδια συνεργασίας με την THE COMPASS ESTATES: πρώτη επικοινωνία, κατανόηση του έργου, πρόταση κατεύθυνσης και υλοποίηση. Τι χρειάζεται σε κάθε βήμα.",
   path: "/diadikasia",
   image: images.process,
 });
