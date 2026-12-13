@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, KeyRound, Layers, MoveRight } from "lucide-react";
+import { Building2, ChartColumnIncreasing, KeyRound, Layers, MoveRight } from "lucide-react";
 import { homeImages } from "@/data/images";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { GoldButton, LineButton } from "@/components/compass/ui";
@@ -14,20 +14,26 @@ import { motion } from "@/lib/motion";
 const pillars = [
   {
     icon: Building2,
-    title: "Κατασκευή Κτιρίων",
-    text: "Κατοικίες & Επαγγελματικά Ακίνητα",
+    title: "Κατασκευές",
+    text: "Κτιριακά έργα υψηλών προδιαγραφών",
     href: "/ypiresies/kataskevi-ktirion",
   },
   {
     icon: Layers,
     title: "Ανάπτυξη Ακινήτων",
-    text: "Επενδύσεις με Προοπτική",
+    text: "Επενδύσεις και αξιοποίηση γης",
     href: "/ypiresies/anaptyxi-akiniton",
   },
   {
     icon: KeyRound,
+    title: "Αγοραπωλησίες",
+    text: "Απόκτηση και διάθεση ακινήτων",
+    href: "/epikoinonia?service=anazitisi",
+  },
+  {
+    icon: ChartColumnIncreasing,
     title: "Διαχείριση Ακινήτων",
-    text: "Εκμίσθωση & Αξιοποίηση",
+    text: "Εκμίσθωση και ολοκληρωμένη διαχείριση",
     href: "/ypiresies/diacheirisi-akiniton",
   },
 ] as const;
@@ -155,9 +161,10 @@ export function Hero() {
       <div className="relative z-10 -mt-24 sm:-mt-28">
         <div className="container-site">
           <ul
+            aria-label="Δραστηριότητες"
             {...fade(
               860,
-              "grid border-y border-white/[0.08] bg-night-900/85 backdrop-blur-md sm:grid-cols-3",
+              "grid border border-white/[0.1] bg-night-900/85 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4",
             )}
           >
             {pillars.map((pillar, index) => {
@@ -166,24 +173,29 @@ export function Hero() {
                 <li
                   key={pillar.title}
                   className={cn(
+                    "relative",
+                    index > 0 && "border-t border-white/[0.08]",
+                    index === 1 && "sm:border-t-0",
+                    index % 2 === 1 && "sm:border-l",
+                    "lg:border-l-0 lg:border-t-0",
                     index > 0 &&
-                      "border-t border-white/[0.08] sm:border-l sm:border-t-0",
+                      "lg:before:absolute lg:before:inset-y-7 lg:before:left-0 lg:before:w-px lg:before:bg-white/[0.12]",
                   )}
                 >
                   <Link
                     href={pillar.href}
-                    className="group flex h-full items-center gap-5 px-5 py-6 transition-colors duration-200 hover:bg-white/[0.03] sm:px-5 lg:px-10 lg:py-8"
+                    className="group flex h-full items-center gap-5 px-6 py-6 transition-colors duration-300 ease-premium hover:bg-white/[0.03] lg:px-7 lg:py-8 xl:px-9"
                   >
                     <Icon
-                      className="h-10 w-10 shrink-0 text-gold transition-transform duration-300 ease-premium group-hover:-translate-y-0.5 lg:h-12 lg:w-12"
+                      className="h-10 w-10 shrink-0 text-gold transition-transform duration-300 ease-premium group-hover:-translate-y-0.5 xl:h-11 xl:w-11"
                       strokeWidth={1}
                       aria-hidden
                     />
-                    <span>
-                      <span className="block text-[1.02rem] font-medium text-mist lg:text-lg">
+                    <span className="min-w-0">
+                      <span className="block text-[1.02rem] font-medium text-mist transition-colors duration-300 group-hover:text-gold-light lg:text-[1.08rem]">
                         {pillar.title}
                       </span>
-                      <span className="mt-1 block text-[13px] text-mist/60">
+                      <span className="mt-1 block text-[13px] leading-snug text-mist/60">
                         {pillar.text}
                       </span>
                     </span>

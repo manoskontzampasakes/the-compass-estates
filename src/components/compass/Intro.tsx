@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowUpRight,
+  ArrowRight,
   ChartColumnIncreasing,
+  DraftingCompass,
   Handshake,
   HardHat,
-  KeyRound,
-  Search,
-  Building,
+  Leaf,
+  ShieldCheck,
 } from "lucide-react";
-import { homeImages } from "@/data/images";
+import { homeImages, photo } from "@/data/images";
 import { Reveal } from "@/components/shared/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Eyebrow, GoldRule, LineButton } from "@/components/compass/ui";
+import { cn } from "@/lib/utils";
 
 const values = [
   { icon: HardHat, label: ["Κατασκευαστική", "Εξειδίκευση"] },
@@ -20,71 +21,143 @@ const values = [
   { icon: Handshake, label: ["Αξιοπιστία", "& Συνέπεια"] },
 ] as const;
 
-const paths = [
+const principles = [
   {
-    icon: Search,
+    icon: ShieldCheck,
+    title: "Αξιοπιστία",
+    text: "Συνέπεια σε κάθε στάδιο του έργου.",
+  },
+  {
+    icon: DraftingCompass,
+    title: "Τεχνική Εξειδίκευση",
+    text: "Οργάνωση και ποιοτική κατασκευή.",
+  },
+  {
+    icon: Leaf,
+    title: "Προοπτική",
+    text: "Ανάπτυξη με στόχο τη διαχρονική αξία.",
+  },
+] as const;
+
+const journeys = [
+  {
     audience: "Αγοραστές",
     statement: "Αναζητώ ακίνητο",
     action: "Δείτε ακίνητα",
     href: "#akinita",
+    image: homeImages.homes,
+    alt: "Σύγχρονη κατοικία με μεγάλα ανοίγματα",
+    position: "center 45%",
   },
   {
-    icon: KeyRound,
     audience: "Ιδιοκτήτες",
     statement: "Έχω ακίνητο",
     action: "Συζητήστε μαζί μας",
     href: "/epikoinonia?service=idioktitis",
+    image: homeImages.about,
+    alt: "Λεπτομέρεια σύγχρονου κτιρίου με πέτρα και υαλοπίνακες",
+    position: "center 40%",
   },
   {
-    icon: Building,
     audience: "Συνεργάτες",
     statement: "Έχω κατασκευαστικό έργο",
     action: "Παρουσιάστε το έργο",
     href: "/epikoinonia?service=synergasia",
+    image: photo("photo-1788163474900-3ef3152d27dc", 1200),
+    alt: "Γερανός πάνω από κτίριο υπό κατασκευή",
+    position: "center 35%",
   },
 ] as const;
 
-export function VisitorPaths() {
+/** Company identity: one statement on the left, three principles on the right. */
+export function WhoWeAre() {
   return (
-    <section aria-label="Πώς μπορούμε να βοηθήσουμε" className="pb-6 pt-14 sm:pt-16">
-      <div className="container-site">
-        <ul className="grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
-          {paths.map((path, index) => {
-            const Icon = path.icon;
+    <section
+      aria-labelledby="poioi-eimaste"
+      className="pb-12 pt-16 sm:pb-14 sm:pt-20 lg:pt-24"
+    >
+      <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-0">
+        <Reveal className="lg:col-span-5 lg:pr-12">
+          <Eyebrow>Ποιοι είμαστε</Eyebrow>
+          <h2
+            id="poioi-eimaste"
+            className="h-display mt-5 text-[clamp(1.9rem,2.6vw,2.45rem)] text-mist"
+          >
+            Ολοκληρωμένες λύσεις στον χώρο του ακινήτου.
+          </h2>
+          <GoldRule className="mt-7" />
+        </Reveal>
+
+        <ul className="grid gap-0 sm:grid-cols-3 lg:col-span-7">
+          {principles.map((item, index) => {
+            const Icon = item.icon;
             return (
-              <li key={path.audience} className="bg-night-900">
-                <Reveal delay={index * 90} className="h-full">
-                  <Link
-                    href={path.href}
-                    className="group relative flex h-full flex-col gap-6 p-7 transition-colors duration-300 ease-premium hover:bg-night-850 lg:p-9"
-                  >
-                    <span className="flex items-center justify-between">
-                      <span className="eyebrow text-[10px]">{path.audience}</span>
-                      <ArrowUpRight
-                        className="h-5 w-5 text-mist/40 transition-[color,transform] duration-300 ease-premium group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
-                        strokeWidth={1.25}
-                      />
-                    </span>
-                    <span className="flex items-center gap-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-gold/40">
-                        <Icon className="h-5 w-5 text-gold" strokeWidth={1.25} aria-hidden />
-                      </span>
-                      <span className="font-display text-[1.35rem] font-light leading-tight text-mist lg:text-[1.55rem]">
-                        {path.statement}
-                      </span>
-                    </span>
-                    <span className="mt-auto inline-flex items-center gap-2 text-sm text-gold-light">
-                      <span className="relative">
-                        {path.action}
-                        <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300 ease-premium group-hover:scale-x-100" />
-                      </span>
-                      <span aria-hidden>→</span>
-                    </span>
-                  </Link>
+              <li
+                key={item.title}
+                className={cn(
+                  "border-white/[0.1] py-6 sm:py-1 sm:pl-6 lg:pl-8",
+                  index > 0 ? "border-t sm:border-l sm:border-t-0" : "sm:border-l-0 sm:pl-0 lg:border-l lg:pl-8",
+                )}
+              >
+                <Reveal delay={90 + index * 90}>
+                  <Icon className="h-9 w-9 text-gold lg:h-10 lg:w-10" strokeWidth={1} aria-hidden />
+                  <h3 className="mt-5 text-[1.1rem] font-medium text-mist lg:text-[1.2rem]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 max-w-[22ch] text-[0.95rem] leading-relaxed text-mist/65">
+                    {item.text}
+                  </p>
                 </Reveal>
               </li>
             );
           })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Three image-led entry points for buyers, owners and partners. */
+export function VisitorPaths() {
+  return (
+    <section aria-label="Πώς μπορούμε να βοηθήσουμε" className="pb-16 pt-4 sm:pb-20">
+      <div className="container-site">
+        <ul className="grid gap-5 md:grid-cols-3 lg:gap-6">
+          {journeys.map((item, index) => (
+            <li key={item.audience}>
+              <Reveal delay={index * 110} className="h-full">
+                <Link
+                  href={item.href}
+                  className="group relative flex h-[220px] overflow-hidden border border-white/[0.1] transition-colors duration-500 ease-premium hover:border-gold/70 focus-visible:border-gold sm:h-[240px] lg:h-[250px]"
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-[1100ms] ease-premium group-hover:scale-[1.06]"
+                    style={{ objectPosition: item.position }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night-950/95 via-night-950/55 to-night-950/15" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-night-950/60 to-transparent" />
+                  <div className="relative mt-auto flex w-full items-end justify-between gap-4 p-6 lg:p-7">
+                    <div className="min-w-0">
+                      <p className="eyebrow text-[10px]">{item.audience}</p>
+                      <h3 className="mt-2 font-display text-[1.5rem] font-light leading-tight text-mist lg:text-[clamp(1.45rem,1.75vw,1.7rem)]">
+                        {item.statement}
+                      </h3>
+                      <p className="mt-2 text-[13px] text-mist/70 transition-colors duration-300 group-hover:text-gold-light">
+                        {item.action}
+                      </p>
+                    </div>
+                    <span className="gold-fill flex h-11 w-11 shrink-0 items-center justify-center text-night-950 transition-transform duration-300 ease-premium group-hover:translate-x-1">
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
