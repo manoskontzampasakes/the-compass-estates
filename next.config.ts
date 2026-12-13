@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
+  // The local PGlite fallback reads its schema at runtime, so ship it with the route.
+  outputFileTracingIncludes: {
+    "/api/quote": ["./migrations/**/*"],
+  },
   agentRules: false,
   async redirects() {
     return [

@@ -29,7 +29,11 @@ function clientIp(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const rate = await checkQuoteRateLimit(clientIp(request));
+    // A storage outage must not lock visitors out, so the limiter fails open.
+    const rate = await checkQuoteRateLimit(clientIp(request)).catch((limitError: unknown) => {
+      console.error("quote_rate_limit_error", limitError instanceof Error ? limitError.message : "unknown");
+      return { allowed: true, remaining: 0 };
+    });
     if (!rate.allowed) {
       return NextResponse.json(
         {
