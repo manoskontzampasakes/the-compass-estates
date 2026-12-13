@@ -29,7 +29,7 @@ export default function ProcessPage() {
         title="Από την πρώτη συζήτηση στην υλοποίηση."
         lede="Κάθε έργο έχει τη δική του πορεία. Η διαδικασία μας βασίζεται στην κατανόηση των αναγκών, στη σαφή διαμόρφωση του αντικειμένου και στην οργανωμένη μετάβαση από την ιδέα στις εργασίες."
         image={images.process}
-        imageAlt="Σύγχρονη κατοικία μέσα σε δέντρα"
+        imageAlt="Μεταλλικός σκελετός κτιρίου υπό κατασκευή"
         crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Διαδικασία" },
@@ -41,7 +41,7 @@ export default function ProcessPage() {
           <div className="relative min-h-[24rem] overflow-hidden bg-night-950 lg:col-span-5">
             <Image
               src={images.study}
-              alt="Καθιστικό με μεγάλα υαλοστάσια και ήσυχη επίπλωση"
+              alt="Ανοιχτή κουζίνα και καθιστικό με τουβλότοιχο"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"

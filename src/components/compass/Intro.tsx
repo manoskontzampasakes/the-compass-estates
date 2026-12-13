@@ -55,7 +55,7 @@ const journeys = [
     action: "Συζητήστε μαζί μας",
     href: "/epikoinonia?service=idioktitis",
     image: homeImages.about,
-    alt: "Σύγχρονη κατοικία με ξύλινη επένδυση και λευκούς όγκους",
+    alt: "Αυλή σύγχρονης κατοικίας με πισίνα το σούρουπο",
     position: "center 40%",
   },
   {
@@ -174,7 +174,7 @@ export function Intro() {
         >
           <Image
             src={homeImages.about}
-            alt="Σύγχρονη κατοικία με ξύλινη επένδυση, λευκούς όγκους και κήπο"
+            alt="Αυλή σύγχρονης κατοικίας με πισίνα και μεγάλα συρόμενα υαλοστάσια"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[center_40%]"

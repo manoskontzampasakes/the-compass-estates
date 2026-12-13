@@ -100,7 +100,7 @@ export default function ContactPage() {
             <figure className="relative mt-10 aspect-[4/5] overflow-hidden bg-night-950">
               <Image
                 src={images.contact}
-                alt="Σύγχρονη κατοικία με ξύλινη επένδυση και μεγάλα ανοίγματα"
+                alt="Πεζόδρομος με νεοκλασικά κτίρια"
                 fill
                 sizes="(max-width: 1024px) 100vw, 30vw"
                 className="object-cover"

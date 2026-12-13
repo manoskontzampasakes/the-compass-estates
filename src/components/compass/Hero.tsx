@@ -102,7 +102,7 @@ export function Hero() {
           >
             <Image
               src={homeImages.hero}
-              alt="Σύγχρονη διώροφη κατοικία με πισίνα και μεγάλα υαλοστάσια"
+              alt="Σύγχρονη κατοικία με λευκούς όγκους και φωτισμένη είσοδο το σούρουπο"
               fill
               priority
               sizes="100vw"

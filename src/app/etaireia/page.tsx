@@ -23,7 +23,7 @@ export default function AboutPage() {
         title="Δημιουργούμε χώρους με προοπτική."
         lede="Πιστεύουμε ότι κάθε ακίνητο μπορεί να εξελιχθεί όταν αντιμετωπίζεται με κατανόηση, σωστή κατεύθυνση και προσοχή στις λεπτομέρειες που κάνουν τη διαφορά."
         image={images.companyHero}
-        imageAlt="Σύγχρονη κατοικία με ήρεμη πρόσοψη και κήπο"
+        imageAlt="Πανοραμική θέα της Αθήνας"
         crumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Εταιρεία" },
@@ -60,7 +60,7 @@ export default function AboutPage() {
           <figure className="relative aspect-[4/5] overflow-hidden bg-night-950 lg:col-span-5">
             <Image
               src={images.about}
-              alt="Εσωτερικό κατοικίας με ξύλο, ουδέτερα υφάσματα και φυσικό φως"
+              alt="Πρόσοψη κατοικίας με ξύλινες περσίδες"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"
@@ -69,7 +69,7 @@ export default function AboutPage() {
           <figure className="relative flex aspect-[4/5] items-end overflow-hidden bg-night-950 lg:col-span-7 lg:aspect-auto">
             <Image
               src={images.aboutWide}
-              alt="Κατοικία με μεγάλα υαλοστάσια και ήσυχη γεωμετρία"
+              alt="Λευκό κτίριο κατοικιών με μπαλκόνια"
               fill
               sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover"
