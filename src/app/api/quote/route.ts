@@ -105,29 +105,36 @@ export async function POST(request: Request) {
       ? `Στάδιο έργου: ${sanitizeText(data.projectStage)}\n\n${sanitizeText(data.description)}`
       : sanitizeText(data.description);
 
-    await sql(
-      `INSERT INTO quotation_requests (
-        id, reference, customer_name, email, phone, service_category,
-        project_location, description, budget, attachments, privacy_consent,
-        status, email_status, created_at, updated_at
-      ) VALUES (
-        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,'NEW','PENDING',$12,$12
-      )`,
-      [
-        id,
-        reference,
-        sanitizeText(data.customerName),
-        sanitizeText(data.email.toLowerCase()),
-        sanitizeText(data.phone),
-        data.serviceCategory,
-        sanitizeText(data.projectLocation),
-        descriptionWithStage,
-        data.budget ? sanitizeText(data.budget) : null,
-        JSON.stringify(attachments),
-        true,
-        createdAt,
-      ],
-    );
+    // Storage must not block the notification: the email is the primary channel.
+    let stored = true;
+    try {
+      await sql(
+        `INSERT INTO quotation_requests (
+          id, reference, customer_name, email, phone, service_category,
+          project_location, description, budget, attachments, privacy_consent,
+          status, email_status, created_at, updated_at
+        ) VALUES (
+          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,'NEW','PENDING',$12,$12
+        )`,
+        [
+          id,
+          reference,
+          sanitizeText(data.customerName),
+          sanitizeText(data.email.toLowerCase()),
+          sanitizeText(data.phone),
+          data.serviceCategory,
+          sanitizeText(data.projectLocation),
+          descriptionWithStage,
+          data.budget ? sanitizeText(data.budget) : null,
+          JSON.stringify(attachments),
+          true,
+          createdAt,
+        ],
+      );
+    } catch (dbError) {
+      stored = false;
+      console.error("quote_store_error", dbError instanceof Error ? dbError.message : "unknown");
+    }
 
     const emailResult = await sendQuoteNotification({
       reference,
@@ -136,13 +143,16 @@ export async function POST(request: Request) {
       phone: data.phone,
       serviceCategory: data.serviceCategory,
       projectLocation: data.projectLocation,
-      description: descriptionWithStage,
+      projectStage: data.projectStage || null,
+      description: sanitizeText(data.description),
       budget: data.budget || null,
       attachments,
       createdAt,
     });
 
-    if (emailResult.status === "SENT") {
+    if (!stored) {
+      // Nothing to update.
+    } else if (emailResult.status === "SENT") {
       await sql(
         `UPDATE quotation_requests SET email_status = 'SENT', updated_at = now() WHERE id = $1`,
         [id],
